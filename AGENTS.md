@@ -271,6 +271,30 @@ DesktopCommanderMCP `src/utils/open-browser.ts`).
   leave the site. Links to the platform carry `utm_source=dc_welcome` for when it does.
 - `/welcome2` is not this page: it is a redirect to `/` (retired Oct 2026, still has search traffic).
 
+## Ad tracking and consent (branch `feat/google-ads-tracking`, 2026-11-26)
+
+All in `astro-src/layouts/Layout.astro`. `BlogLayout.astro` has none of it.
+
+- **Order in `<head>` matters:** Google Consent Mode defaults, then GTM (`GTM-M2ZJHRS8`), then
+  Cookiebot. The first two carry `data-cookieconsent="ignore"` so Cookiebot's auto blocking leaves
+  them alone. Defaults are denied in the EU/EEA and granted elsewhere, mirroring the Cookiebot
+  territory setting "EU and EEA only". Change both together.
+- **GTM** belongs to the Google Ads / Microsoft Ads agency (Camel Digital). Marketing site only,
+  never on mcp.desktopcommander.app. No `<noscript>` iframe on purpose (it would load without consent).
+- **GA4** (`G-HXL4Y3Y62N`) is still hard coded behind Cookiebot statistics consent. If GA4 is
+  ever added in GTM, remove the hard coded block in the same deploy or page views count twice.
+- **Click id cookies**, both on `.desktopcommander.app`, both only with marketing consent, read by
+  remote-dc-mcp at signup to report conversions server side:
+  - `dc_oppref` (ChatGPT Ads, 30 days).
+  - `dc_adclick` (Google / Microsoft Ads, 90 days): URL encoded query string with one of `gclid`,
+    `gbraid`, `wbraid`, `msclkid`, plus `utm_*`, `lp` (landing path) and `ts`. Written only when
+    the URL has a click id, so ordinary visits never overwrite it.
+- **`dc_install_cta_click`** dataLayer event fires on any click to the ChatGPT app page, a Claude
+  connector page or the Remote MCP dashboard (`cta_target`: chatgpt, claude, dashboard). GTM uses
+  it as the trigger for the "Add to ChatGPT" secondary conversion.
+- Pages with `advertisingMeasurement={false}` (context-commander) get the consent defaults but no
+  GTM, no ChatGPT Ads pixel, no click id cookies and no CTA event.
+
 ## Working rules
 
 1. **Never push without explicit user approval** (see AI_WORKFLOW.md deploy protocol).

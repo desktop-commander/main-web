@@ -5,7 +5,7 @@ interface Props {
   ogImage?: string;
   robots?: string;
   googlebot?: string;
-  /** Skip the shared advertising pixel and ad-click cookie on unlisted product pages. */
+  /** Skip the advertising tags (ChatGPT Ads pixel, GTM), ad click cookies and CTA click events on unlisted product pages. */
   advertisingMeasurement?: boolean;
   /** Replace the Desktop Commander favicons, e.g. on a separate product page. */
   icons?: { png32: string; png16: string; appleTouch: string };
@@ -103,7 +103,59 @@ import '../../src/index.css';
       <script type="application/ld+json" set:html={JSON.stringify(node)} />
     ))}
     
-    <!-- Cookiebot - MUST be first script in head -->
+    <!--
+      Google Consent Mode defaults. Must run before Google Tag Manager and before
+      Cookiebot, which then sends the visitor's actual choice as a consent update.
+      Marked data-cookieconsent="ignore" so Cookiebot's auto blocking leaves it alone.
+
+      The split mirrors the Cookiebot territory setting ("EU and EEA only"): only
+      visitors there see the banner, so only there does everything start denied.
+      Everywhere else Cookiebot shows no banner and treats the visit as consented.
+      If that territory setting changes, change the region list here with it.
+    -->
+    <script is:inline data-cookieconsent="ignore">
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+        functionality_storage: 'denied',
+        personalization_storage: 'denied',
+        security_storage: 'granted',
+        wait_for_update: 500,
+        region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO']
+      });
+      gtag('consent', 'default', {
+        ad_storage: 'granted',
+        ad_user_data: 'granted',
+        ad_personalization: 'granted',
+        analytics_storage: 'granted',
+        functionality_storage: 'granted',
+        personalization_storage: 'granted',
+        security_storage: 'granted'
+      });
+      gtag('set', 'ads_data_redaction', true);
+    </script>
+
+    {advertisingMeasurement && (<>
+    <!--
+      Google Tag Manager (GTM-M2ZJHRS8), for the Google Ads and Microsoft Ads tags
+      the ads agency manages. Marketing site only: never add it to
+      mcp.desktopcommander.app, where people sign in.
+      Order matters: after the consent defaults above, before Cookiebot.
+    -->
+    <script is:inline data-cookieconsent="ignore">
+      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+      'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+      })(window,document,'script','dataLayer','GTM-M2ZJHRS8');
+    </script>
+    </>)}
+
+    <!-- Cookiebot. Only the consent defaults and GTM above may come before it. -->
     <script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="83cceb09-32d2-409b-ada6-17cc28478ba6" data-blockingmode="auto" type="text/javascript" async></script>
     
     <!-- Google tag (gtag.js) - blocked until statistics consent -->
@@ -179,7 +231,110 @@ import '../../src/index.css';
         window.addEventListener("CookiebotOnAccept", store, false);
       })();
     </script>
-    
+
+    <!--
+      Bank the Google Ads (and Microsoft Ads) click for the rest of the journey.
+
+      Same reason and same rules as dc_oppref above: the click id is only in the
+      URL of this first page, the person then installs the app in ChatGPT or Claude
+      and signs up on mcp.desktopcommander.app, and the server reads this cookie at
+      signup to report conversions back to the ad network.
+
+      Value: URL encoded query string, e.g. gclid=…&utm_campaign=…&lp=/…&ts=…
+      (server side: new URLSearchParams(req.cookies.dc_adclick)). Only a visit
+      carrying a click id writes it, so an ordinary later visit never wipes a click.
+      90 days because Google accepts conversions for a click for up to 90 days.
+      Written only with marketing consent, re-checked on Cookiebot's accept event.
+    -->
+    <script is:inline>
+      (function () {
+        var COOKIE = "dc_adclick";
+        var MAX_AGE = 60 * 60 * 24 * 90;
+        var CLICK_IDS = ["gclid", "gbraid", "wbraid", "msclkid"];
+        var CAMPAIGN = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"];
+        var SAFE_ID = /^[\w.-]{1,256}$/;
+
+        function adClick() {
+          try {
+            var params = new URLSearchParams(window.location.search);
+            var out = new URLSearchParams();
+            CLICK_IDS.forEach(function (key) {
+              var v = params.get(key);
+              if (v && SAFE_ID.test(v)) out.set(key, v);
+            });
+            if (!out.toString()) return null;
+            CAMPAIGN.forEach(function (key) {
+              var v = params.get(key);
+              if (v) out.set(key, v.slice(0, 200));
+            });
+            out.set("lp", window.location.pathname.slice(0, 200));
+            out.set("ts", String(Date.now()));
+            return out.toString();
+          } catch (e) {
+            return null;
+          }
+        }
+
+        function hasMarketingConsent() {
+          var cb = window.Cookiebot;
+          return Boolean(cb && cb.consent && cb.consent.marketing);
+        }
+
+        var value = adClick();
+
+        function store() {
+          if (!value || !hasMarketingConsent()) return;
+          try {
+            document.cookie =
+              COOKIE + "=" + encodeURIComponent(value) +
+              ";domain=.desktopcommander.app;path=/;max-age=" + MAX_AGE +
+              ";SameSite=Lax;Secure";
+          } catch (e) {
+            /* storage blocked: the conversion just goes unattributed */
+          }
+        }
+
+        store();
+        window.addEventListener("CookiebotOnAccept", store, false);
+      })();
+    </script>
+
+    <!--
+      Tell GTM when someone clicks through to install: the ChatGPT app page, a
+      Claude connector page, or the Remote MCP dashboard. One listener for the whole
+      page, so every CTA counts without each button needing its own code.
+      GTM trigger: Custom Event "dc_install_cta_click" (cta_target: chatgpt,
+      claude or dashboard).
+    -->
+    <script is:inline>
+      (function () {
+        var TARGETS = [
+          ["chatgpt", /^https:\/\/chatgpt\.com\/plugins\//],
+          ["claude", /^https:\/\/claude\.ai\/(directory|customize|settings)\/connectors/],
+          ["dashboard", /^https:\/\/mcp\.desktopcommander\.app\/?(\?|#|$)/]
+        ];
+
+        document.addEventListener("click", function (event) {
+          var el = event.target;
+          var link = el && el.closest ? el.closest("a[href]") : null;
+          if (!link) return;
+          var href = link.href || "";
+          for (var i = 0; i < TARGETS.length; i++) {
+            if (TARGETS[i][1].test(href)) {
+              window.dataLayer = window.dataLayer || [];
+              window.dataLayer.push({
+                event: "dc_install_cta_click",
+                cta_target: TARGETS[i][0],
+                cta_url: href.split("?")[0],
+                page_path: window.location.pathname
+              });
+              return;
+            }
+          }
+        }, true);
+      })();
+    </script>
+
     </>)}
 
     <!-- Inject base path for React components -->
