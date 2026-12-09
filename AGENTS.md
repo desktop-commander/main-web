@@ -32,6 +32,10 @@ The intended model is "GitHub Pages serves `main` / `docs`." **Reality as of 202
   `gh api repos/desktop-commander/main-web/pages`, which reports
   `source: { branch: "feat/blog-migration", path: "/docs" }`, cname `desktopcommander.app`.
   GitHub Pages is the origin and Cloudflare sits in front of it.
+- **2026-12-09:** `feat/community-stories` (the new `/stories/` section, the S-Sport story and the
+  Resources menu change) is deployed by fast-forwarding `feat/blog-migration`, commit
+  **"Static website changes: Community stories"**. Before it: `e39b6efd` ("Static website changes:
+  Google Ads tracking ...", 2026-12-01).
 - Live since 2026-11-13, the second deploy of that day: the tip of `feat/blog-migration`, the
   commit **"Static website changes: VAT note on the Pro price"**. A commit cannot name its own
   hash, so look it up: `git log -1 origin/feat/blog-migration`. Before it, earlier the same day:
@@ -160,6 +164,9 @@ The live `/blog` is **static Astro** (paths `/blog/media/...`, `/blog/assets/...
 - `fix/pricing-vat-note`: cut from the live tip `bb7fcedc` on 2026-11-13: the VAT note on the Pro
   price (see "Pricing copy"). Deployed the same day, again by fast-forwarding
   `feat/blog-migration`.
+- `feat/community-stories`: cut from the live tip `e39b6efd` on 2026-12-09: the Community stories
+  section (`/stories/`), the S-Sport story and the Resources menu change (see "Community stories").
+  Deployed the same day by fast-forwarding `feat/blog-migration`.
 - `welcome-team-agent-lp` — welcome page v3 (team-agent pitch + HubSpot waitlist); source-only, not
   built into `docs/`, not deployed.
 - `gh-pages` — **stale/abandoned** (old Vite/React + `deploy:` commits, last touched 2025-09-19). Not used.
@@ -294,6 +301,63 @@ All in `astro-src/layouts/Layout.astro`. `BlogLayout.astro` has none of it.
   it as the trigger for the "Add to ChatGPT" secondary conversion.
 - Pages with `advertisingMeasurement={false}` (context-commander) get the consent defaults but no
   GTM, no ChatGPT Ads pixel, no click id cookies and no CTA event.
+
+## Community stories (`/stories/`)
+
+Success stories from Desktop Commander users, in the blog's light style (they use `BlogLayout`).
+Added 2026-12-09. Named **"Community stories"** in the menu and breadcrumbs (not "User stories",
+which reads as the agile term, and not "Customer stories", since most users are on the free plan);
+the list page headline is **"Built with Desktop Commander"**. The URL stays `/stories/`.
+
+- **Files:** list page `astro-src/pages/stories/index.astro`; story template
+  `astro-src/pages/stories/[slug].astro` (all story-only CSS lives at the bottom of it, scoped to
+  `.single-story`, so blog posts are not affected); story data (titles, meta, "At a glance" facts
+  and stats, line breaks for the H1) in `astro-src/data/stories.ts`; each story's body HTML in
+  `astro-src/stories-content/<slug>.html`; images in `public/stories/`.
+- **Menu:** "Community stories" sits in the "Community & dev" column of the Resources menu (at the top, with the description "Real stories from Desktop Commander users"); it first replaced "AI value comparison" in the Resources column, which now has no AI value comparison link. Defined in both
+  `astro-src/data/navigation.ts` and `astro-src/components/blog/BlogHeader.astro` (desktop + mobile).
+  The site footer (`src/components/Footer.tsx`) still links "AI value comparison".
+- **List page (`/stories/`):** hero with a "Community stories" label, the heading "Built with
+  Desktop Commander" and the line "See how people like you use Desktop Commander every
+  day." on a full-width tinted band (a row of download / GitHub-star numbers was tried and
+  removed); the stories sit on the plain page background, no extra grey section tint; the newest story (first in
+  `stories.ts`) as a wide featured card with its `highlight` chip (the person's name and photo are only in the thumbnail, not repeated in the text); any
+  further stories in a grid below; a "Send us your story" invite at the bottom (emails ks@desktopcommander.app, subject prefilled). (A large
+  pull quote between the stories and the invite was tried and removed as too much.)
+- **Mega-menu columns stack independently** (headings and first items line up across the top;
+  rows below don't, because items with a description are taller). Matching rows across columns
+  with CSS subgrid was tried on 2026-12-09 and reverted: it left an odd gap under "Best MCP
+  servers" in the middle column, which has no descriptions.
+- **Body HTML conventions:** quotes are `<blockquote class="wp-block-quote">` with the quote in one
+  `<p>` and the attribution in `<p class="story-quote-attr"><span class="story-quote-name">Name</span>
+  · Role, Company</p>`. Numbered use cases are `<h3 class="wp-block-heading story-step" data-step="1">`
+  (the number is drawn by CSS, so keep it out of the heading text). Closing takeaways use
+  `.story-takeaways` cards. Images go in `<figure class="wp-block-image">` with a `<figcaption>`.
+- **CTAs:** two per story. A light, slim one mid-article (`dc-app-cta dc-app-cta-minimal
+  story-cta-mid`, title as a `<p>` so it stays out of the table of contents), placed after the first
+  use case and pointing to the setup the person in the story uses (S-Sport: `/mcp/chatgpt/`). The
+  dark box at the end stays the standard single "Download for free" button (a two-button version
+  was tried and reverted on 2026-12-09). Note `public/blog/blog.css` forces white text and a
+  blue button background on every `.dc-app-cta` with `!important`, so story overrides need it too.
+
+**Checklist for every new story page — remind the user about these (they asked for it):**
+
+1. **Search engine and AI readability.** Key numbers must be real text in the HTML (never in images
+   only). Keep stats as `<dl>` pairs (value + label), not headings; headings are for sections.
+   "At a glance" is a real `<h2>`. Do not add `data-pagefind-ignore` to content that matters.
+2. **Structured data.** `storyGraph()` in `stories.ts` emits WebPage + Article + BreadcrumbList
+   JSON-LD with the stats and facts as the article's `abstract`. Set `date` (and `modified` on later
+   edits) in `stories.ts` when publishing (S-Sport: 2026-12-09). Set
+   `companyUrl` only when the customer's main site is confirmed.
+3. **Images.** Real alt text that describes the image (translate foreign-language text in it),
+   a short caption, WebP around 1,600px wide, `width`/`height` attributes, `loading="lazy"`.
+4. **Meta.** Meta title, meta description and slug come from the story doc. Story pages use the
+   meta title exactly as written, with no " | Desktop Commander" suffix (keep it under ~60 characters). The card on
+   `/stories/` and the share image use `image` in `stories.ts` (falls back to the generic image).
+5. **Stats.** Pick numbers that show what Desktop Commander did, without jargon, and that make
+   sense without caveats. Keep narrower figures in the body text where their context is.
+6. **Quotes.** Changes to a customer's words need their OK; editorial additions can go in
+   [square brackets].
 
 ## Working rules
 

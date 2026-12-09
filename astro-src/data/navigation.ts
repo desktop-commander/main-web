@@ -112,11 +112,6 @@ export const resourcesMenu: MegaMenu = {
         { label: 'All articles', href: '/blog/' },
         { label: 'Prompt Library', href: '/library/prompts/' },
         { label: 'MCP server', href: '/mcp/' },
-        {
-          label: 'AI value comparison',
-          href: '/best-value-ai/',
-          description: 'Which AI models and providers are best value?',
-        },
       ],
     },
     {
@@ -132,12 +127,16 @@ export const resourcesMenu: MegaMenu = {
     {
       heading: 'Community & dev',
       links: [
+        {
+          label: 'Community stories',
+          href: '/stories/',
+          description: 'Real stories from Desktop Commander users',
+        },
         { label: 'Discord', href: 'https://discord.gg/UHDxhz49AT', external: true },
         {
           label: 'GitHub',
           href: 'https://github.com/wonderwhy-er/DesktopCommanderMCP',
           external: true,
-          badge: 'MCP',
         },
         { label: 'Careers', href: '/careers/' },
         { label: 'About', href: '/blog/about/' },
