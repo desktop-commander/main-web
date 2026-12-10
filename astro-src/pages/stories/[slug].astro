@@ -169,6 +169,11 @@ const jsonLd = [storyGraph(story, story.image || OG_FALLBACK)];
     width: 16px;
     height: 16px;
   }
+  /* Hover: a slightly lighter blue (the blog's shared style goes darker, which on the dark box
+     makes the button sink into the background). blog.css forces the colour with !important. */
+  .single-story .dc-app-cta .dc-app-cta-btn:hover {
+    background: #5592f7 !important;
+  }
   /* Mid-article soft CTA: the blog's light "minimal" box, slimmer */
   .single-story .dc-app-cta.dc-app-cta-minimal.story-cta-mid {
     margin: 2rem 0 2.5rem;

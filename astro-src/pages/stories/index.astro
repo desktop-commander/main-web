@@ -5,7 +5,7 @@ import { stories } from '../../data/stories';
 
 const canonical = 'https://desktopcommander.app/stories/';
 const title = 'Community stories | Desktop Commander';
-const description = 'Real stories from the Desktop Commander community: how people use AI to test, build and automate work on their computer, straight from chat.';
+const description = 'Real stories from the Desktop Commander community: how people use AI to test, build, and automate work on their computer, straight from chat.';
 
 const [featured, ...rest] = stories;
 const STORY_MAILTO = 'mailto:ks@desktopcommander.app?subject=' + encodeURIComponent('My Desktop Commander story');
@@ -199,10 +199,14 @@ const arrow = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" strok
 
   /* Share your story */
   .stories-share {
-    margin-top: 3.5rem;
+    /* sized to its content: a centred box instead of a full-width band */
+    max-width: 720px;
+    margin: 3.5rem auto 0;
     display: flex;
+    flex-direction: row;
     align-items: center;
     justify-content: space-between;
+    text-align: left;
     gap: 1.5rem;
     padding: 1.75rem 2rem;
     border-radius: 16px;
@@ -229,17 +233,22 @@ const arrow = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" strok
     font-size: 0.875rem;
     font-weight: 600;
     text-decoration: none;
-    transition: background 0.2s ease;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
   .stories-share-btn svg, .story-feature-more svg { flex-shrink: 0; }
-  .stories-share-btn:hover { background: #e8eefc; }
+  /* Hover: stay white (no darkening), lift slightly with a soft glow; the arrow nudges right */
+  .stories-share-btn:hover {
+    background: #fff;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(59, 130, 246, 0.35);
+  }
   .stories-share-btn:hover svg { transform: translateX(3px); }
 
   @media (max-width: 860px) {
     .story-feature-link { grid-template-columns: 1fr; }
     .story-feature-body { padding: 1.5rem; }
     .story-feature-title { font-size: 1.375rem; }
-    .stories-share { flex-direction: column; align-items: stretch; padding: 1.5rem; }
+    .stories-share { flex-direction: column; text-align: center; padding: 2rem 1.5rem; gap: 1.25rem; }
     .stories-share-btn { justify-content: center; white-space: nowrap; }
   }
 </style>

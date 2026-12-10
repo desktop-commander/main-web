@@ -358,6 +358,8 @@ the list page headline is **"Built with Desktop Commander"**. The URL stays `/st
    sense without caveats. Keep narrower figures in the body text where their context is.
 6. **Quotes.** Changes to a customer's words need their OK; editorial additions can go in
    [square brackets].
+7. **Oxford comma.** Lists of three or more take a comma before "and"/"or" ("testing, quotes, and
+   checks") everywhere: body, quotes, "At a glance", cards, CTAs, alt text, and meta descriptions.
 
 ## Working rules
 

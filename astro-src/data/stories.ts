@@ -32,7 +32,7 @@ export const stories: Story[] = [
     description:
       'Small business automation without a dev team: S-Sport uses Desktop Commander and ChatGPT for store testing, quotes, and data checks. 10+ hours saved weekly.',
     excerpt:
-      'S-Sport’s CEO uses Desktop Commander with ChatGPT for store testing, customer quotes and data checks, saving more than 10 hours a week.',
+      'S-Sport’s CEO uses Desktop Commander with ChatGPT for store testing, customer quotes, and data checks, saving more than 10 hours a week.',
     company: 'S-Sport International',
     person: 'Márk Papp-Zea',
     personRole: 'CEO, S-Sport International',
@@ -41,9 +41,9 @@ export const stories: Story[] = [
     imageAlt: 'Márk Papp-Zea, CEO of S-Sport International, next to the headline “Small business automation, no coding required”',
     glance: [
       { label: 'Company', value: 'S-Sport International, a family-owned sporting goods business in Hungary' },
-      { label: 'Markets', value: 'Hungary, Slovakia and other European countries' },
+      { label: 'Markets', value: 'Hungary, Slovakia, and other European countries' },
       { label: 'Setup', value: 'Desktop Commander Remote + ChatGPT on a Windows PC' },
-      { label: 'Used for', value: 'Store testing, customer quotes and data checks' },
+      { label: 'Used for', value: 'Store testing, customer quotes, and data checks' },
     ],
     stats: [
       { value: '10+ hours', label: 'saved every week' },
