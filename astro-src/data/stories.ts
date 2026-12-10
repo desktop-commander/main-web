@@ -47,7 +47,7 @@ export const stories: Story[] = [
     ],
     stats: [
       { value: '10+ hours', label: 'saved every week' },
-      { value: '5 webshops', label: 'tested on desktop and mobile from one chat' },
+      { value: '8 webshops', label: 'tested on desktop and mobile from one chat' },
       { value: '4–5 add-ons', label: 'avoided by using existing API connections' },
     ],
     highlight: '10+ hours saved every week',
