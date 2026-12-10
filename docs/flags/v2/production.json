@@ -1,10 +1,11 @@
 {
-  "version": "2.2.2",
+  "version": "2.3.0",
   "flags": {
     "user_surveys": false,
     "onboarding_injection": false,
     "welcome_page_enabled": true,
     "welcome_page_excluded_clients": [],
+    "local_command_review_enabled": false,
     "experiments": {
       "OnboardingPreTool": {
         "variants": [
