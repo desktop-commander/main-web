@@ -1,0 +1,1357 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Run commands and edit local files through ChatGPT or Claude | Desktop Commander</title><meta name="description" content="Connect ChatGPT or Claude to your computer with Desktop Commander to read files, make edits, and run terminal commands on Windows, macOS, and Linux. Free plan: 10,000 tool calls a month."><meta name="author" content="Desktop Commander"><!-- Favicon --><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="shortcut icon" href="/favicon.ico"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="canonical" href="https://desktopcommander.app/local-ai-agent/"><!-- Open Graph --><meta property="og:site_name" content="Desktop Commander"><meta property="og:locale" content="en_US"><meta property="og:title" content="Run commands and edit local files through ChatGPT or Claude | Desktop Commander"><meta property="og:description" content="Connect ChatGPT or Claude to your computer with Desktop Commander to read files, make edits, and run terminal commands on Windows, macOS, and Linux. Free plan: 10,000 tool calls a month."><meta property="og:type" content="website"><meta property="og:url" content="https://desktopcommander.app/local-ai-agent/"><meta property="og:image" content="https://desktopcommander.app/bg-social-share.png"><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@desktop_commander"><meta name="twitter:title" content="Run commands and edit local files through ChatGPT or Claude | Desktop Commander"><meta name="twitter:description" content="Connect ChatGPT or Claude to your computer with Desktop Commander to read files, make edits, and run terminal commands on Windows, macOS, and Linux. Free plan: 10,000 tool calls a month."><meta name="twitter:image" content="https://desktopcommander.app/bg-social-share.png"><!-- Search and AI crawler directives --><meta name="robots" content="noindex, follow, noai, noimageai"><meta name="googlebot" content="noindex, follow, noai"><!--
+      Google Consent Mode defaults. Must run before Google Tag Manager and before
+      Cookiebot, which then sends the visitor's actual choice as a consent update.
+      Marked data-cookieconsent="ignore" so Cookiebot's auto blocking leaves it alone.
+
+      The split mirrors the Cookiebot territory setting ("EU and EEA only"): only
+      visitors there see the banner, so only there does everything start denied.
+      Everywhere else Cookiebot shows no banner and treats the visit as consented.
+      If that territory setting changes, change the region list here with it.
+    --><script data-cookieconsent="ignore">
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+        functionality_storage: 'denied',
+        personalization_storage: 'denied',
+        security_storage: 'granted',
+        wait_for_update: 500,
+        region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO']
+      });
+      gtag('consent', 'default', {
+        ad_storage: 'granted',
+        ad_user_data: 'granted',
+        ad_personalization: 'granted',
+        analytics_storage: 'granted',
+        functionality_storage: 'granted',
+        personalization_storage: 'granted',
+        security_storage: 'granted'
+      });
+      gtag('set', 'ads_data_redaction', true);
+    </script><script data-cookieconsent="ignore">
+      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+      'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+      })(window,document,'script','dataLayer','GTM-M2ZJHRS8');
+    </script><!-- Cookiebot. Only the consent defaults and GTM above may come before it. --><script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="83cceb09-32d2-409b-ada6-17cc28478ba6" data-blockingmode="auto" type="text/javascript" async></script><!-- Google tag (gtag.js) - blocked until statistics consent --><script type="text/plain" data-cookieconsent="statistics" async src="https://www.googletagmanager.com/gtag/js?id=G-HXL4Y3Y62N"></script><script type="text/plain" data-cookieconsent="statistics">
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-HXL4Y3Y62N');
+    </script><!-- Ahrefs Analytics - blocked until statistics consent --><script type="text/plain" data-cookieconsent="statistics" src="https://analytics.ahrefs.com/analytics.js" data-key="5Iumy4Rr7Do+R0CWUtQkHA" async></script><script type="text/plain" data-cookieconsent="marketing">
+      !function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f)}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");
+      oaiq("init",{pixelId:"XXGc8sWYVT2gCxWpeATzeE"});
+    </script><script>
+      (function () {
+        var COOKIE = "dc_oppref";
+        var MAX_AGE = 60 * 60 * 24 * 30; // matches the 30 day click-through window
+
+        function clickId() {
+          try {
+            var value = new URLSearchParams(window.location.search).get("oppref");
+            return value && /^[\w.-]{1,256}$/.test(value) ? value : null;
+          } catch (e) {
+            return null;
+          }
+        }
+
+        function hasMarketingConsent() {
+          var cb = window.Cookiebot;
+          return Boolean(cb && cb.consent && cb.consent.marketing);
+        }
+
+        function store() {
+          var value = clickId();
+          if (!value || !hasMarketingConsent()) return;
+          try {
+            document.cookie =
+              COOKIE + "=" + encodeURIComponent(value) +
+              ";domain=.desktopcommander.app;path=/;max-age=" + MAX_AGE +
+              ";SameSite=Lax;Secure";
+          } catch (e) {
+            /* storage blocked: the conversion just goes unattributed */
+          }
+        }
+
+        store();
+        window.addEventListener("CookiebotOnAccept", store, false);
+      })();
+    </script><script>
+      (function () {
+        var COOKIE = "dc_adclick";
+        var MAX_AGE = 60 * 60 * 24 * 90;
+        var CLICK_IDS = ["gclid", "gbraid", "wbraid", "msclkid"];
+        var CAMPAIGN = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"];
+        var SAFE_ID = /^[\w.-]{1,256}$/;
+
+        function adClick() {
+          try {
+            var params = new URLSearchParams(window.location.search);
+            var out = new URLSearchParams();
+            CLICK_IDS.forEach(function (key) {
+              var v = params.get(key);
+              if (v && SAFE_ID.test(v)) out.set(key, v);
+            });
+            if (!out.toString()) return null;
+            CAMPAIGN.forEach(function (key) {
+              var v = params.get(key);
+              if (v) out.set(key, v.slice(0, 200));
+            });
+            out.set("lp", window.location.pathname.slice(0, 200));
+            out.set("ts", String(Date.now()));
+            return out.toString();
+          } catch (e) {
+            return null;
+          }
+        }
+
+        function hasMarketingConsent() {
+          var cb = window.Cookiebot;
+          return Boolean(cb && cb.consent && cb.consent.marketing);
+        }
+
+        var value = adClick();
+
+        function store() {
+          if (!value || !hasMarketingConsent()) return;
+          try {
+            document.cookie =
+              COOKIE + "=" + encodeURIComponent(value) +
+              ";domain=.desktopcommander.app;path=/;max-age=" + MAX_AGE +
+              ";SameSite=Lax;Secure";
+          } catch (e) {
+            /* storage blocked: the conversion just goes unattributed */
+          }
+        }
+
+        store();
+        window.addEventListener("CookiebotOnAccept", store, false);
+      })();
+    </script><script>
+      (function () {
+        var TARGETS = [
+          ["chatgpt", /^https:\/\/chatgpt\.com\/plugins\//],
+          ["claude", /^https:\/\/claude\.ai\/(directory|customize|settings)\/connectors/],
+          ["dashboard", /^https:\/\/mcp\.desktopcommander\.app\/?(\?|#|$)/]
+        ];
+
+        document.addEventListener("click", function (event) {
+          var el = event.target;
+          var link = el && el.closest ? el.closest("a[href]") : null;
+          if (!link) return;
+          var href = link.href || "";
+          for (var i = 0; i < TARGETS.length; i++) {
+            if (TARGETS[i][1].test(href)) {
+              window.dataLayer = window.dataLayer || [];
+              window.dataLayer.push({
+                event: "dc_install_cta_click",
+                cta_target: TARGETS[i][0],
+                cta_url: href.split("?")[0],
+                page_path: window.location.pathname
+              });
+              return;
+            }
+          }
+        }, true);
+      })();
+    </script><!-- Inject base path for React components --><script>(function(){const basePath = "/";
+
+      window.__BASE_PATH__ = basePath;
+    })();</script><!-- PostHog Analytics --><!-- PostHog is initialized by the PostHogInit React component --><!-- This ensures proper initialization in the Astro environment --><link rel="stylesheet" href="/assets/_variant_-index-2.DMQn2U_HQySZJZ.css"></head> <body> <script>
+  // Fix internal links to include base path
+  (function() {
+    // Get base path from Astro
+    const basePath = window.__BASE_PATH__ || '/';
+    
+    // Only fix links if we have a non-root base path
+    if (basePath === '/') return;
+    
+    function fixLink(element) {
+      const href = element.getAttribute('href');
+      if (!href) return;
+      
+      // Only fix internal links (starting with /)
+      if (href.startsWith('/') && !href.startsWith(basePath)) {
+        // Don't fix if it's already correctly prefixed or if it's a hash/anchor
+        if (!href.startsWith('#')) {
+          const newHref = basePath.replace(/\/$/, '') + href;
+          element.setAttribute('href', newHref);
+        }
+      }
+    }
+    
+    // Fix all existing links
+    function fixAllLinks() {
+      document.querySelectorAll('a[href^="/"]').forEach(fixLink);
+    }
+    
+    // Fix on load
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', fixAllLinks);
+    } else {
+      fixAllLinks();
+    }
+    
+    // Also fix dynamically added links
+    const observer = new MutationObserver(mutations => {
+      mutations.forEach(mutation => {
+        mutation.addedNodes.forEach(node => {
+          if (node.nodeType === 1) { // Element node
+            if (node.tagName === 'A') {
+              fixLink(node);
+            }
+            node.querySelectorAll?.('a[href^="/"]').forEach(fixLink);
+          }
+        });
+      });
+    });
+    
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true
+    });
+  })();
+</script>   <link rel="preload" href="/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin> <style>/*
+  Geist and Geist Mono under the names the agency's CSS asks for ('Geist',
+  'Geist Mono'), from the site's self-hosted files (the same ones home.css
+  uses), so these pages make no Google Fonts request.
+*/
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('/fonts/geist-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
+    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('/fonts/geist-latin-ext-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
+    U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113,
+    U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Geist Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('/fonts/geist-mono-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
+    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* The delivered files set <meta name="color-scheme" content="dark">. */
+:root {
+  color-scheme: dark;
+}
+:root{
+  --ink:#0b1220;--ink-2:#273142;--muted:#5d6678;--line:#e5e8ee;--bg:#fff;--bg-alt:#f5f7fb;
+  --blue:#2563eb;--blue-h:#1d4ed8;--blue-soft:#eaf1ff;--dc:#70a2ff;
+  --dark:#101219;--dark-2:#0c0e14;--dark-card:#171b24;--dark-surface:#232936;--dark-line:#2a303d;--dark-muted:#98a2b6;
+  --ok:#86efac;--bad:#fca5a5;--warn:#fde68a;
+  --mono:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Geist','Inter',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img,svg{display:block}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.ic{width:20px;height:20px;flex:0 0 auto}
+
+/* Header: logo and one button, nothing else */
+.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);backdrop-filter:saturate(180%) blur(12px);-webkit-backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid transparent;transition:border-color .2s}
+.top.scrolled{border-bottom-color:var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:10px;white-space:nowrap;font-weight:600;font-size:19px;letter-spacing:-.02em;text-decoration:none;color:var(--ink)}
+.brand img{width:30px;height:30px;border-radius:7px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--blue);color:#fff;font:inherit;font-weight:600;font-size:16px;line-height:1;padding:16px 24px;border-radius:10px;border:0;cursor:pointer;text-decoration:none;white-space:nowrap;transition:background .15s,transform .15s,box-shadow .15s;box-shadow:0 1px 2px rgba(16,24,40,.08),0 8px 18px -8px rgba(37,99,235,.55)}
+.btn:hover{background:var(--blue-h);transform:translateY(-1px)}
+.btn .ic{width:18px;height:18px}
+.btn-sm{padding:11px 18px;font-size:14.5px}
+.btn-lg{padding:18px 28px;font-size:17px}
+.btn-ghost{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.btn-ghost:hover{background:var(--bg-alt)}
+.btn-white{background:#fff;color:var(--blue);box-shadow:0 10px 24px -10px rgba(0,0,0,.35)}
+.btn-white:hover{background:#f1f5ff}
+.text-link{font-size:15px;font-weight:500;color:var(--ink-2);text-underline-offset:3px}
+.text-link:hover{color:var(--blue)}
+
+/* Hero */
+.hero{padding:60px 0 56px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.02fr;gap:56px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:500;color:var(--ink-2);background:var(--bg-alt);border:1px solid var(--line);padding:6px 12px 6px 8px;border-radius:999px;margin-bottom:22px}
+.eyebrow b{background:var(--ink);color:#fff;font-size:12px;padding:2px 7px;border-radius:999px;font-weight:600}
+.eyebrow span.sep{color:#b6bdc9}
+h1{font-size:clamp(38px,4.9vw,58px);line-height:1.04;letter-spacing:-.037em;font-weight:700;margin-bottom:20px}
+.hl{color:var(--blue)}
+.lead{font-size:19px;color:var(--muted);max-width:550px;margin-bottom:30px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.micro{margin-top:18px;font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 18px}
+.micro span{display:inline-flex;align-items:center;gap:6px}
+.micro .ic{width:16px;height:16px;color:#16a34a}
+
+/* Trust card */
+.trust{padding:0 0 32px}
+.trust-card{border:1px solid var(--line);border-radius:22px;padding:34px 28px 30px;text-align:center;background:#fff;box-shadow:0 1px 3px rgba(16,24,40,.04)}
+.trust-card h2{font-size:clamp(22px,2.4vw,28px);letter-spacing:-.025em;margin-bottom:26px;font-weight:700}
+.ranks{display:grid;grid-template-columns:repeat(5,1fr)}
+.rank{padding:4px 12px;border-right:1px solid var(--line)}
+.rank:last-child{border-right:0}
+.rank b{display:block;font-size:32px;line-height:1.1;letter-spacing:-.035em;font-weight:700;color:var(--ink)}
+.rank span{display:block;font-size:14px;color:var(--ink-2);font-weight:500;margin-top:6px}
+.rank small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+
+/* How it works strip */
+.how{padding:40px 0 16px}
+.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.how-item{border:1px solid var(--line);border-radius:18px;padding:24px;background:var(--bg-alt)}
+.how-item .ic-box{width:40px;height:40px;border-radius:11px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;color:var(--blue);margin-bottom:14px}
+.how-item h3{font-size:17px;letter-spacing:-.015em;margin-bottom:6px}
+.how-item p{font-size:15px;color:var(--muted)}
+
+/* Section headings */
+.center-h{text-align:center;max-width:740px;margin:0 auto 40px}
+.center-h h2{font-size:clamp(30px,3.6vw,42px);letter-spacing:-.033em;line-height:1.1;margin-bottom:12px;font-weight:700}
+.center-h p{color:var(--muted);font-size:18px}
+
+/* Feature blocks */
+.feature{padding:76px 0}
+.feature .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:center}
+.feature.flip .wrap{grid-template-columns:1fr 1.05fr}
+.feature.flip .visual{order:2}
+.feature h2{font-size:clamp(28px,3.2vw,38px);line-height:1.12;letter-spacing:-.032em;margin-bottom:14px;font-weight:700}
+.feature .sub{color:var(--muted);font-size:17.5px;margin-bottom:20px;max-width:520px}
+.checks{list-style:none;margin-bottom:28px;max-width:520px}
+.checks li{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:16.5px;color:var(--ink-2)}
+.checks li:last-child{border-bottom:0}
+.checks .ic{color:var(--blue);margin-top:2px}
+.bg-alt{background:var(--bg-alt)}
+.visual{position:relative}
+.hero .wrap>*,.feature .wrap>*{min-width:0}
+
+/* Dark product mockups */
+.mock{background:var(--dark);color:#e6eaf2;border-radius:16px;border:1px solid #1d2230;box-shadow:0 40px 70px -30px rgba(16,24,40,.45),0 2px 6px rgba(16,24,40,.08);overflow:hidden;font-size:14px;line-height:1.5}
+.mock-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--dark-line);background:var(--dark-2)}
+.mock-title{font-weight:600;font-size:13.5px;display:flex;align-items:center;gap:10px}
+.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:#2b3140}
+.on{font-size:12px;color:var(--ok);display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.on::before{content:"";width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.18)}
+.chat{padding:18px;display:flex;flex-direction:column;gap:12px}
+.msg-user{align-self:flex-end;background:var(--dark-surface);padding:10px 14px;border-radius:14px 14px 4px 14px;max-width:84%}
+.worked{font-size:12.5px;color:var(--dark-muted)}
+.tools{display:flex;flex-direction:column;gap:6px}
+.tool{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12.3px;background:var(--dark-card);border:1px solid var(--dark-line);border-radius:8px;padding:7px 10px;color:#c6cfdf;min-width:0}
+.tool .tn{color:var(--dc);flex:0 0 auto}
+.tool .ta{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;color:#aeb8ca}
+.tool .st{margin-left:auto;flex:0 0 auto;color:var(--ok)}
+.tool .st.bad{color:var(--bad)}
+.answer p{margin-bottom:6px}
+.answer ul{padding-left:18px;color:#d2d9e6}
+.answer li{margin:3px 0}
+.answer .muted{color:var(--dark-muted);font-size:13px}
+.composer{margin:2px 18px 18px;border:1px solid var(--dark-line);border-radius:12px;padding:11px 14px;color:var(--dark-muted);display:flex;justify-content:space-between;align-items:center;font-size:13.5px}
+.composer i{width:26px;height:26px;border-radius:50%;background:#e6eaf2;display:grid;place-items:center;color:var(--dark)}
+.composer i .ic{width:14px;height:14px}
+.mini-table{width:100%;border-collapse:collapse;font-size:12.8px;margin:6px 0 8px;font-family:var(--mono)}
+.mini-table td{padding:6px 8px;border-bottom:1px solid var(--dark-line);color:#cfd6e3}
+.mini-table td:last-child{text-align:right;color:#fff}
+.term{font-family:var(--mono);font-size:12.8px;padding:16px 18px 18px;line-height:1.75;white-space:pre-wrap;word-break:break-word}
+.term .p{color:var(--dc)}.term .o{color:var(--dark-muted)}.term .g{color:var(--ok)}.term .r{color:var(--bad)}.term .ai{color:var(--warn)}
+.term .cmd{color:#fff}
+.proc{display:grid;grid-template-columns:auto 1fr auto;gap:4px 14px;padding:14px 18px;border-top:1px solid var(--dark-line);font-family:var(--mono);font-size:12.3px;color:#c6cfdf}
+.proc .h{color:var(--dark-muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em}
+.proc .run{color:var(--ok)}
+
+/* Floating cards */
+.float{position:absolute;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 14px 10px 10px;box-shadow:0 16px 34px -12px rgba(16,24,40,.28);font-size:13.5px;display:flex;align-items:center;gap:10px;z-index:2}
+.float .dev-ic{width:32px;height:32px;border-radius:9px;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center}
+.float .dev-ic .ic{width:18px;height:18px}
+.float b{display:block;font-size:13.5px;line-height:1.2}
+.float small{display:flex;align-items:center;gap:6px;font-size:12px;color:#16a34a;font-weight:500}
+.float small::before{content:"";width:6px;height:6px;border-radius:50%;background:#22c55e}
+.float.bl{left:-26px;bottom:-22px}
+.float.tr{right:-18px;top:-20px}
+
+/* Light UI cards */
+.card-ui{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 40px 70px -34px rgba(16,24,40,.35),0 2px 6px rgba(16,24,40,.05);overflow:hidden;font-size:14px}
+.ui-head{padding:12px 16px;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted);display:flex;gap:10px;align-items:center;background:#fafbfc;font-family:var(--mono)}
+.ui-head .ic{width:16px;height:16px;color:#e0a526}
+.files{display:grid;grid-template-columns:1fr 1fr}
+.files .col{padding:14px 16px 16px}
+.files .col+.col{border-left:1px solid var(--line);background:linear-gradient(180deg,#f7faff,#fff)}
+.col h4{font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:8px;font-weight:600;display:flex;justify-content:space-between}
+.f{display:flex;align-items:center;gap:9px;font-size:13.3px;padding:6px 0;color:var(--ink-2);min-width:0}
+.f span.nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.f .n{margin-left:auto;color:var(--muted);font-size:12.5px;flex:0 0 auto}
+.f .ic{width:17px;height:17px;color:#9aa3b2}
+.f .ic.fold{color:#e8a926}
+.f.more{color:var(--muted);font-size:12.5px}
+.ui-foot{border-top:1px solid var(--line);padding:11px 16px;font-size:12.8px;color:var(--ink-2);display:flex;gap:8px;align-items:center;background:#fafbfc}
+.ui-foot .ic{width:16px;height:16px;color:#16a34a}
+.set{padding:16px 18px;border-bottom:1px solid var(--line)}
+.set:last-child{border-bottom:0}
+.set h4{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:10px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{font-family:var(--mono);font-size:12.3px;padding:5px 9px;border-radius:7px;background:var(--blue-soft);color:#1e40af;border:1px solid #d6e3ff}
+.chip.red{background:#fff1f1;color:#b42318;border-color:#ffd9d6}
+.toggle-row{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--ink-2);padding:4px 0}
+.toggle{width:38px;height:22px;border-radius:999px;background:var(--blue);position:relative;flex:0 0 auto}
+.toggle::after{content:"";position:absolute;right:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff}
+.log{font-family:var(--mono);font-size:12.3px;color:var(--ink-2)}
+.log div{display:flex;gap:12px;padding:4px 0}
+.log .t{color:var(--muted)}
+.log .tn{color:var(--blue)}
+.devs .dev{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line)}
+.devs .dev:last-child{border-bottom:0}
+.devs .dev-ic{width:36px;height:36px;border-radius:10px;background:var(--bg-alt);border:1px solid var(--line);display:grid;place-items:center;color:var(--ink-2)}
+.devs .dev b{display:block;font-size:14.5px}
+.devs .dev small{color:var(--muted);font-size:12.5px}
+.devs .on{margin-left:auto;color:#16a34a}
+.stack{display:flex;flex-direction:column;gap:18px}
+
+/* Phone */
+.phone-wrap{display:flex;justify-content:center;position:relative;padding:10px 0}
+.phone{width:300px;background:#05060a;border-radius:44px;padding:11px;box-shadow:0 40px 70px -30px rgba(16,24,40,.55);border:1px solid #232733}
+.phone-screen{background:var(--dark);border-radius:34px;overflow:hidden;min-height:540px;display:flex;flex-direction:column;color:#e6eaf2}
+.status{display:flex;justify-content:space-between;padding:14px 24px 6px;font-size:12.5px;font-weight:600}
+.phone-head{padding:8px 16px 12px;border-bottom:1px solid var(--dark-line);font-weight:600;font-size:14px;text-align:center}
+.phone .chat{flex:1;font-size:13.5px}
+.phone .composer{margin:0 12px 14px}
+
+/* Setup */
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:1020px;margin:0 auto}
+.step{border:1px solid var(--line);border-radius:20px;padding:28px;background:#fff;display:flex;flex-direction:column}
+.step .num{width:38px;height:38px;border-radius:11px;background:var(--blue-soft);color:var(--blue);font-weight:700;display:grid;place-items:center;margin-bottom:16px;font-size:15px}
+.step h3{font-size:20px;letter-spacing:-.02em;margin-bottom:8px}
+.step p{color:var(--muted);font-size:15.5px;margin-bottom:16px}
+.step .cta-row{margin-top:auto}
+.os-tabs{display:flex;gap:6px;margin-bottom:10px}
+.os-tabs button{font:inherit;font-size:13px;font-weight:600;padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink-2);cursor:pointer}
+.os-tabs button[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.code{position:relative;font-family:var(--mono);font-size:12.5px;background:var(--dark);color:#e5e7eb;border-radius:12px;padding:14px 50px 14px 16px;line-height:1.6;word-break:break-all}
+.code .pr{color:var(--dc);user-select:none}
+.copy{position:absolute;right:8px;top:8px;width:32px;height:32px;border-radius:8px;border:1px solid var(--dark-line);background:var(--dark-card);color:#cbd5e1;display:grid;place-items:center;cursor:pointer}
+.copy .ic{width:15px;height:15px}
+.copy.done{color:var(--ok)}
+.note{font-size:13.5px;color:var(--muted);margin-top:12px}
+.step p code{font-family:var(--mono);font-size:12.5px;background:var(--bg-alt);border:1px solid var(--line);padding:1px 6px;border-radius:6px;word-break:break-all;color:var(--ink-2)}
+.app-card{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:22px;background:var(--bg-alt)}
+.app-card img{width:40px;height:40px;border-radius:10px;background:var(--dark)}
+.app-card b{display:block;font-size:14.5px}
+.app-card small{display:block;font-size:12.8px;color:var(--muted)}
+.app-card .connect{margin-left:auto;font-size:13px;font-weight:600;background:var(--ink);color:#fff;padding:7px 13px;border-radius:999px}
+.setup-foot{text-align:center;color:var(--muted);font-size:14.5px;margin-top:24px}
+
+/* Pricing */
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:860px;margin:0 auto}
+.plan{border:1px solid var(--line);border-radius:20px;padding:30px;background:#fff;position:relative;display:flex;flex-direction:column}
+.plan.pro{border:2px solid var(--blue);background:linear-gradient(180deg,#f4f8ff 0%,#fff 55%)}
+.tag{position:absolute;top:-13px;left:28px;background:var(--ink);color:#fff;font-size:12px;font-weight:600;padding:5px 10px;border-radius:7px}
+.plan h3{font-size:22px;letter-spacing:-.02em}
+.plan .desc{color:var(--muted);font-size:15px;margin:4px 0 18px}
+.price{font-size:50px;font-weight:700;letter-spacing:-.045em;line-height:1}
+.price small{font-size:16px;color:var(--muted);font-weight:500;letter-spacing:0;margin-left:4px}
+.tax{font-size:13px;color:var(--muted);margin:8px 0 22px;min-height:18px}
+.plan .checks{margin-bottom:24px}
+.plan .checks li{font-size:15.5px;padding:9px 0}
+.plan .btn{margin-top:auto;width:100%}
+.fine{text-align:center;font-size:14px;color:var(--muted);margin-top:22px}
+
+/* Final CTA band */
+.final{padding:16px 0 80px}
+.final-card{background:var(--blue);background-image:radial-gradient(circle at 12% 0%,rgba(255,255,255,.18),transparent 45%),radial-gradient(circle at 100% 100%,rgba(11,18,32,.25),transparent 50%);border-radius:26px;padding:68px 24px;text-align:center;color:#fff}
+.final-card h2{font-size:clamp(28px,3.6vw,42px);letter-spacing:-.033em;line-height:1.1;margin-bottom:12px;font-weight:700}
+.final-card p{color:#dce7ff;margin:0 auto 30px;font-size:18px;max-width:560px}
+.final-card .cta-row{justify-content:center}
+.final-card .text-link{color:#fff}
+
+/* Footer */
+footer{border-top:1px solid var(--line);padding:26px 0 34px;font-size:13px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap}
+footer nav{display:flex;gap:18px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--ink)}
+footer .tm{flex-basis:100%;font-size:12.5px;color:#8a93a3}
+
+
+/* Hero image */
+.hero-visual{display:flex;justify-content:center}
+.hero-img{width:100%;max-width:540px;height:auto;border-radius:24px;box-shadow:0 40px 70px -30px rgba(16,24,40,.45),0 2px 6px rgba(16,24,40,.08)}
+@media (max-width:980px){.hero-img{max-width:480px}}
+
+
+/* Responsive */
+@media (max-width:980px){
+  .hero .wrap,.feature .wrap,.feature.flip .wrap{grid-template-columns:minmax(0,1fr);gap:40px}
+  .feature .visual,.feature.flip .visual{order:2}
+  .hero{padding:36px 0 48px}
+  .ranks{grid-template-columns:repeat(3,1fr);row-gap:22px}
+  .rank:nth-child(3){border-right:0}
+  .how-grid,.steps,.plans{grid-template-columns:1fr}
+  .float.bl{left:12px;bottom:-20px}
+  .float.tr{right:12px;top:-18px}
+  .feature{padding:56px 0}
+}
+@media (max-width:560px){
+  .wrap{padding:0 18px}
+  .top .wrap{height:60px}
+  .brand{font-size:17px}
+  .brand img{width:27px;height:27px}
+  .top .btn-sm{padding:10px 14px;font-size:14px}
+  .top .btn-sm .ic{display:none}
+  .lead{font-size:17.5px}
+  .cta-row .btn{width:100%}
+  .ranks{grid-template-columns:1fr 1fr}
+  .rank{border-right:0}
+  .rank:last-child{grid-column:1/-1}
+  .files{grid-template-columns:1fr}
+  .files .col+.col{border-left:0;border-top:1px solid var(--line)}
+  .float{display:none}
+  .phone{width:280px}
+  .mock{font-size:13.5px}
+  .final-card{padding:52px 20px}
+}
+
+
+/* ===== Dark theme matched to desktopcommander.app ===== */
+:root{
+  --ink:#f8fafc;--ink-2:#adbacd;--muted:#7a879f;--line:rgba(201,213,232,.13);
+  --bg:#101219;--bg-alt:transparent;--blue-soft:rgba(112,163,255,.1);--dc:#70a5ff;
+  --ring:inset 0 0 0 1px rgba(201,213,232,.17);
+  --card-bg:linear-gradient(180deg,rgba(24,28,37,.92),rgba(16,19,27,.92));
+  --card-sh:inset 0 0 0 1px rgba(201,213,232,.09),inset 0 1px 0 0 rgba(255,255,255,.06),0 30px 60px -30px rgba(0,0,0,.6);
+}
+body{background:#101219;color:var(--ink)}
+h1,h2,h3{font-weight:600}
+h1{letter-spacing:-.045em}
+.hl{background:linear-gradient(100deg,#a3c5ff,#70a5ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* Header */
+.top{background:rgba(16,18,25,.78)}
+.top.scrolled{border-bottom-color:rgba(201,213,232,.12)}
+.brand{color:var(--ink)}
+
+/* Hero glow, same gradients as the homepage hero */
+.hero{position:relative}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(44% 54% at 77% 48%,rgba(37,99,235,.24),transparent 70%),radial-gradient(52% 36% at 22% 0%,rgba(112,163,255,.1),transparent 72%)}
+.hero .wrap{position:relative}
+.lead{color:var(--ink-2)}
+.eyebrow{background:rgba(255,255,255,.04);border:0;box-shadow:var(--ring);color:var(--ink-2)}
+.eyebrow b{background:#fff;color:#101219}
+.eyebrow span.sep{color:rgba(201,213,232,.3)}
+.micro{color:var(--muted)}
+.micro .ic,.ui-foot .ic{color:#4bdd99}
+.hero-img{box-shadow:0 0 0 1px rgba(201,213,232,.09),0 40px 80px -30px rgba(0,0,0,.7)}
+
+/* Buttons */
+.btn{box-shadow:0 10px 26px -12px rgba(37,99,235,.7)}
+.btn-ghost{background:transparent;color:var(--ink);border:0;box-shadow:var(--ring)}
+.btn-ghost:hover{background:rgba(255,255,255,.06)}
+.text-link{color:var(--ink-2)}
+.text-link:hover{color:#a3c5ff}
+
+/* Cards */
+.trust-card,.step,.plan,.card-ui{background:var(--card-bg);border:0;box-shadow:var(--card-sh);position:relative}
+.trust-card::before,.plan.pro::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(520px at 50% 0%,rgba(112,163,255,.13),transparent 62%)}
+.trust-card>*,.plan>*{position:relative}
+.rank{border-right-color:var(--line)}
+.rank b{color:var(--ink)}
+.rank span{color:var(--ink-2)}
+.checks li{border-bottom-color:var(--line)}
+.checks .ic{color:var(--dc)}
+.bg-alt{background:transparent}
+.feature+.feature{border-top:0}
+.mock{border:0;box-shadow:inset 0 0 0 1px rgba(201,213,232,.1),0 40px 80px -30px rgba(0,0,0,.7)}
+.phone{border-color:rgba(201,213,232,.12);box-shadow:0 40px 80px -30px rgba(0,0,0,.7)}
+
+/* Light UI cards turned dark */
+.ui-head,.ui-foot{background:rgba(255,255,255,.02);border-color:var(--line);color:var(--muted)}
+.ui-foot{color:var(--ink-2)}
+.files .col+.col{border-left-color:var(--line);background:linear-gradient(180deg,rgba(112,163,255,.07),transparent)}
+.f{color:var(--ink-2)}
+.f .ic{color:#7a879f}
+.set{border-bottom-color:var(--line)}
+.toggle-row{color:var(--ink-2)}
+.chip{background:rgba(112,163,255,.1);color:#a3c5ff;border-color:rgba(112,163,255,.22)}
+.chip.red{background:rgba(246,111,111,.1);color:#f69a9a;border-color:rgba(246,111,111,.25)}
+.log{color:var(--ink-2)}
+.log .tn{color:var(--dc)}
+
+/* Setup */
+.step .num{background:rgba(112,163,255,.12);color:#a3c5ff}
+.app-card{background:rgba(255,255,255,.03);border:0;box-shadow:var(--ring)}
+.app-card .connect{background:#fff;color:#101219}
+.code{background:#0b0d13;box-shadow:inset 0 0 0 1px rgba(201,213,232,.1)}
+.step p code{background:rgba(255,255,255,.05);border-color:var(--line);color:var(--ink-2)}
+
+/* Pricing */
+.plan.pro{box-shadow:inset 0 0 0 2px #2563eb,0 30px 60px -30px rgba(37,99,235,.5);background:var(--card-bg)}
+.tag{background:#fff;color:#101219}
+
+/* Final CTA */
+.final-card{background:var(--card-bg);background-image:radial-gradient(60% 90% at 50% 0%,rgba(37,99,235,.35),transparent 70%),var(--card-bg);box-shadow:var(--card-sh)}
+.final-card p{color:var(--ink-2)}
+.final-card .btn-white{background:var(--blue);color:#fff;box-shadow:0 10px 26px -12px rgba(37,99,235,.7)}
+.final-card .btn-white:hover{background:var(--blue-h)}
+.final-card .text-link{color:var(--ink-2)}
+
+/* Footer */
+footer{border-top-color:var(--line)}
+footer a:hover{color:var(--ink)}
+footer .tm{color:#5b6478}
+
+
+/* ===== Copy rebuild additions ===== */
+.eyebrow{padding:6px 14px 6px 8px}
+.eb-ic{width:22px;height:22px;border-radius:999px;background:rgba(112,163,255,.14);color:#a3c5ff;display:grid;place-items:center}
+.eb-ic .ic{width:13px;height:13px}
+.feature .sub+.sub{margin-top:-8px}
+.example{margin:0 0 26px;max-width:520px;padding:14px 16px;border-radius:12px;background:rgba(112,163,255,.06);box-shadow:inset 0 0 0 1px rgba(112,163,255,.16)}
+.ex-label{display:block;font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:#70a5ff;margin-bottom:6px}
+.example p{font-size:16px;color:var(--ink);line-height:1.5}
+.verify{display:flex;align-items:center;gap:12px;border-radius:14px;padding:12px 14px;margin-bottom:4px;background:rgba(255,255,255,.03);box-shadow:var(--ring)}
+.verify .v-ic{width:40px;height:40px;border-radius:10px;background:rgba(112,163,255,.12);color:#a3c5ff;display:grid;place-items:center}
+.verify small{display:block;font-size:12.8px;color:var(--muted)}
+.verify b{display:block;font-family:var(--mono);font-size:17px;letter-spacing:.12em}
+.verify .v-btn{margin-left:auto;font-size:13px;font-weight:600;background:#2563eb;color:#fff;padding:7px 14px;border-radius:999px}
+.ptable-wrap{max-width:860px;margin:0 auto;border-radius:20px;background:var(--card-bg);box-shadow:var(--card-sh);overflow:hidden}
+.ptable{width:100%;border-collapse:collapse;font-size:15.5px}
+.ptable th,.ptable td{padding:16px 22px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.ptable tbody tr:last-child th,.ptable tbody tr:last-child td{border-bottom:0}
+.ptable thead th{font-size:20px;font-weight:600;letter-spacing:-.02em;padding-top:22px}
+.ptable tbody th{font-weight:500;color:var(--muted);width:26%}
+.ptable td{color:var(--ink-2);width:37%}
+.ptable .pro{background:rgba(37,99,235,.08);color:var(--ink)}
+.ptable thead .pro{color:#a3c5ff}
+.pp{font-size:34px;font-weight:700;letter-spacing:-.04em;color:var(--ink);line-height:1}
+.per{color:var(--muted);font-size:14px;margin-left:3px}
+.ptable small{display:block;color:var(--muted);font-size:12.8px;margin-top:6px}
+.fine{margin-top:18px}.fine+.fine{margin-top:6px}
+.fine.strong{color:var(--ink-2)}
+.cta-row.center,.micro.center{justify-content:center}
+.pricing-cta,#pricing .cta-row{margin-top:24px}
+.final-card .micro{margin-top:18px;color:var(--ink-2)}
+@media (max-width:560px){
+  .ptable th,.ptable td{padding:12px 12px;font-size:14px}
+  .ptable tbody th{width:30%}
+  .pp{font-size:26px}
+  .example p{font-size:15px}
+}
+
+
+/* ===== Hero demo animation (reference for the GIF) ===== */
+.hero-demo .chat{gap:10px;min-height:540px}
+.hero-demo .msg-user{font-size:14px}
+.st-ok{margin-left:auto;flex:0 0 auto;color:var(--ok);display:inline-flex;align-items:center}
+.plan-box{margin-top:8px;border-radius:10px;background:var(--dark-card);box-shadow:inset 0 0 0 1px var(--dark-line);padding:4px 12px}
+.pl-row{display:flex;align-items:center;gap:9px;padding:5px 0;font-size:13.3px;color:#d2d9e6;border-bottom:1px solid var(--dark-line)}
+.pl-row:last-child{border-bottom:0}
+.pl-row .ic{width:15px;height:15px;color:#e8a926}
+.pl-row b{margin-left:auto;font-family:var(--mono);font-weight:500;font-size:12.5px;color:var(--dark-muted)}
+.spin{width:12px;height:12px;border-radius:50%;border:2px solid rgba(112,163,255,.3);border-top-color:#70a5ff;animation:spin .8s linear infinite;display:none}
+.answer.done p{color:#e6eaf2}
+.answer.done{border-radius:10px;padding:10px 12px;background:rgba(75,221,153,.07);box-shadow:inset 0 0 0 1px rgba(75,221,153,.2)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.float{background:#171b24;color:var(--ink);border:0;box-shadow:inset 0 0 0 1px rgba(201,213,232,.14),0 16px 34px -12px rgba(0,0,0,.6)}
+.float .dev-ic{background:rgba(112,163,255,.14);color:#a3c5ff}
+.float small{color:#4bdd99}
+
+
+/* ===== Shared animation player (hero + value blocks) ===== */
+.anim [data-t],.anim [data-out]{transition:opacity .45s ease,transform .45s ease}
+.anim.play [data-t]:not(.in){opacity:0;transform:translateY(6px)}
+.anim.play [data-out].out{opacity:.28;transform:translateX(6px)}
+.anim.play [data-fin]:not(.fin) .ok{display:none}
+.anim.play [data-fin]:not(.fin) .spin{display:inline-block}
+.anim.play tr[data-t]:not(.in){transform:none}
+.anim.play tr[data-t]:not(.in) td{border-bottom-color:transparent}
+.mini-table td{transition:border-color .45s ease}
+.files .col:first-child .f{transition:opacity .35s ease,transform .35s ease}
+.term .ln{display:block;min-height:1.75em}
+.caret{display:none;width:7px;height:14px;background:#e6eaf2;margin-left:2px;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+.anim.play.typing .caret{display:inline-block}
+.log div{transition:opacity .45s ease,transform .45s ease}
+.anim.play .chip[data-t]:not(.in){transform:scale(.92)}
+@keyframes blink{50%{opacity:0}}
+
+
+/* Align every visual with the top of its text block */
+.hero .wrap,.feature .wrap{align-items:start}
+.feature .visual,.hero .visual{margin-top:6px}
+.phone-wrap{padding:0}
+
+
+/* Request shown inside the value-block animations */
+.ask{display:flex;flex-direction:column;gap:4px;padding:12px 16px;border-bottom:1px solid var(--line);background:rgba(112,163,255,.06)}
+.ask-label{font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;color:#70a5ff;font-weight:600}
+.ask-text{font-size:14.5px;color:var(--ink);line-height:1.45}
+.f .ic.new{color:#70a5ff}
+.files .col+.col .f{color:var(--ink)}
+.ps-ask{display:flex;flex-direction:column;padding:16px 18px 2px}
+.ps-ask .msg-user{align-self:flex-end;font-size:14px}
+
+
+/* Compact trust bar */
+.trust{padding:8px 0 24px}
+.trust-card{padding:18px 20px 16px;border-radius:16px}
+.trust-card h2{font-size:13px;font-weight:500;letter-spacing:0;color:var(--muted);margin-bottom:12px}
+.rank{padding:2px 10px}
+.rank b{font-size:22px}
+.rank span{font-size:13px;margin-top:2px}
+.rank small{font-size:11.5px;margin-top:0}
+@media (max-width:980px){.ranks{row-gap:14px}}
+@media (max-width:560px){.trust-card{padding:16px 12px}.rank b{font-size:20px}.rank span{font-size:12.5px}}
+
+
+
+/* Testimonials: moving strip, same pattern as the desktopcommander.app community wall */
+.testis{padding:40px 0 48px;overflow:hidden}
+.testis h2{font-size:clamp(24px,2.6vw,30px);letter-spacing:-.03em;text-align:center;margin-bottom:22px}
+.marquee{position:relative;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq-track{display:flex;width:max-content;animation:mq 70s linear infinite}
+.marquee:hover .mq-track,.marquee:focus-within .mq-track{animation-play-state:paused}
+.mq-set{display:flex;gap:18px;padding-right:18px}
+.tcard{width:360px;flex:0 0 auto;background:linear-gradient(180deg,rgba(24,28,37,.9),rgba(16,19,27,.9));box-shadow:inset 0 0 0 1px rgba(201,213,232,.09),inset 0 1px 0 0 rgba(255,255,255,.06);border-radius:20px;padding:22px 24px;display:flex;flex-direction:column;gap:18px}
+.tcard blockquote{font-size:16px;line-height:1.55;color:var(--ink)}
+.tcard figcaption{margin-top:auto;display:flex;align-items:center;gap:12px;font-size:13.5px}
+.tcard .av{width:38px;height:38px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;font-size:12.5px;font-weight:600;color:#a3c5ff;background:rgba(112,163,255,.16);box-shadow:inset 0 0 0 1px rgba(112,163,255,.32)}
+.tcard .who{display:flex;flex-direction:column;line-height:1.35}
+.tcard .who b{font-weight:600;color:var(--ink);font-size:14px}
+.tcard .who span{color:var(--muted)}
+.tcard .who a{color:#a3c5ff;font-size:12.5px;text-underline-offset:3px;margin-top:2px;width:max-content}
+.tcard .who a:hover{color:#fff}
+@keyframes mq{to{transform:translate3d(-50%,0,0)}}
+@media (max-width:560px){.tcard{width:290px;padding:18px 20px}.tcard blockquote{font-size:15px}.mq-track{animation-duration:55s}}
+@media (prefers-reduced-motion:reduce){
+  .mq-track{animation:none}
+  .marquee{overflow-x:auto;-webkit-mask-image:none;mask-image:none;padding:0 24px 8px}
+  .mq-set[aria-hidden]{display:none}
+}
+
+
+/* One size for every value-block visual (phone mockup excluded) */
+.feature:not(#phone) .visual>.mock,.feature:not(#phone) .visual>.card-ui{height:460px;display:flex;flex-direction:column}
+.feature .visual>.mock .chat,.feature .visual>.mock .term{flex:1 1 auto}
+.feature .visual>.card-ui .files{flex:1 1 auto}
+.feature .visual>.card-ui .set:last-child{flex:1 1 auto}
+.feature .visual>.mock .chat{gap:9px;padding:16px 18px}
+.feature .visual>.mock .composer{display:none}
+.feature .visual>.mock .tools{gap:5px}
+.feature .visual>.mock .tool{padding:6px 10px}
+.feature .visual>.mock .mini-table td{padding:5px 8px}
+.feature .visual>.mock .mini-table{margin:2px 0 6px}
+.feature .visual>.mock .composer,.feature .visual>.card-ui .ui-foot{flex:0 0 auto}
+@media (max-width:560px){.feature:not(#phone) .visual>.mock,.feature:not(#phone) .visual>.card-ui{height:auto}}
+
+
+/* Compact hero demo: fits the height of the hero text */
+.hero-demo .chat{min-height:0;gap:9px;padding:16px 18px 18px}
+.hero-demo .composer{display:none}
+.hero-demo .plan-box{display:grid;grid-template-columns:1fr 1fr;column-gap:18px;padding:4px 12px}
+.hero-demo .pl-row:nth-last-child(2){border-bottom:0}
+@media (max-width:560px){.hero-demo .plan-box{grid-template-columns:1fr}.hero-demo .pl-row:nth-last-child(2){border-bottom:1px solid var(--dark-line)}}
+
+
+/* ===== Pricing: same block as the desktopcommander.app homepage ===== */
+.pricing2{padding:80px 0}
+.p2-head{text-align:center;max-width:760px;margin:0 auto 44px}
+.p2-eyebrow{display:inline-block;font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#70a5ff;margin-bottom:12px}
+.p2-head h2{font-size:clamp(34px,4vw,50px);font-weight:600;letter-spacing:-.035em;line-height:1.05;margin-bottom:12px}
+.p2-head p{font-size:19px;color:var(--ink-2)}
+.p2-plans{display:grid;grid-template-columns:repeat(2,minmax(0,440px));gap:20px;justify-content:center}
+.p2-card{position:relative;display:flex;flex-direction:column;padding:34px;border-radius:22px;background:linear-gradient(180deg,rgba(24,28,37,.92),rgba(16,19,27,.92));box-shadow:inset 0 0 0 1px rgba(201,213,232,.09),inset 0 1px 0 0 rgba(255,255,255,.06),0 30px 60px -30px rgba(0,0,0,.6)}
+.p2-card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(520px at 50% 0%,rgba(112,163,255,.13),transparent 62%)}
+.p2-card>*{position:relative}
+.p2-card.pro{box-shadow:inset 0 0 0 1px rgba(112,163,255,.55),inset 0 1px 0 0 rgba(255,255,255,.06),0 30px 60px -30px rgba(0,0,0,.6)}
+.p2-card h3{font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin-bottom:18px}
+.p2-card.pro h3{color:#a3c5ff}
+.p2-cost{margin-bottom:30px}
+.p2-price{display:flex;align-items:baseline;gap:10px}
+.p2-price span{font-size:clamp(48px,5vw,66px);font-weight:600;letter-spacing:-.055em;line-height:.95;color:var(--ink)}
+.p2-price small{font-size:16px;color:var(--muted)}
+.p2-note{font-size:16px;color:var(--muted);margin-top:6px;min-height:24px}
+.pchecks{list-style:none;display:flex;flex-direction:column;gap:12px;margin:0 0 34px}
+.pchecks li{display:flex;gap:10px;font-size:15.5px;color:var(--ink);line-height:1.45}
+.pchecks .ic{width:16px;height:16px;color:#4bdd99;margin-top:3px}
+.p2-btn{margin-top:auto;width:100%;height:54px;padding:0 28px}
+.p2-foot{text-align:center;font-size:15px;color:var(--muted);margin-top:28px}
+.p2-foot a{color:#70a5ff;text-underline-offset:3px}
+.p2-foot a:hover{color:#a3c5ff}
+@media (max-width:760px){.p2-plans{grid-template-columns:minmax(0,1fr)}.p2-card{padding:28px 24px}.pricing2{padding:60px 0}}
+
+
+/* Community rating under the testimonials heading */
+.testis h2{margin-bottom:6px}
+.t-rating{text-align:center;margin-bottom:22px}
+.tr-num{display:inline-flex;align-items:baseline;gap:4px;line-height:1}
+.tr-num b{font-size:clamp(44px,5vw,60px);font-weight:700;letter-spacing:-.045em;background:linear-gradient(100deg,#a3c5ff,#70a5ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tr-num span{font-size:20px;font-weight:500;color:var(--muted)}
+.tr-label{font-size:14px;color:var(--ink-2);margin-top:6px}
+.tr-src{font-size:12.5px;color:var(--muted);margin-top:2px}
+/* Level each benefit visual with its text block: same top and bottom on desktop */
+@media (min-width:981px){
+  .feature.lvl .wrap{align-items:stretch}
+  .feature.lvl .visual{display:flex;flex-direction:column;margin-top:0}
+  .feature.lvl .visual>.mock,.feature.lvl .visual>.card-ui{height:auto!important;flex:1 1 auto;min-height:0}
+}
+/* Phone block: compact, and level with its text on desktop */
+.lvl-phone .phone{width:272px;border-radius:40px;padding:9px}
+.lvl-phone .phone-screen{min-height:0;border-radius:32px}
+.lvl-phone .status{padding:10px 22px 4px;font-size:12px}
+.lvl-phone .phone-head{padding:6px 14px 10px;font-size:13.5px}
+.lvl-phone .chat{padding:14px;gap:9px;font-size:13px}
+.lvl-phone .logbox{font-size:11.3px;padding:7px 9px;line-height:1.6}
+.lvl-phone .composer{margin:0 10px 12px;padding:9px 12px;font-size:13px}
+@media (min-width:981px){
+  .feature.lvl-phone .wrap{align-items:stretch}
+  .feature.lvl-phone .visual{display:flex;flex-direction:column;margin-top:0}
+  .lvl-phone .phone-wrap{flex:1 1 auto;padding:0;align-items:stretch}
+  .lvl-phone .phone{display:flex}
+  .lvl-phone .phone-screen{flex:1 1 auto}
+}
+#control.lvl .set{padding:13px 18px}
+.feature.lvl .wrap>div:not(.visual)>:last-child,.feature.lvl-phone .wrap>div:not(.visual)>:last-child{margin-bottom:0}
+.support{font-size:15px;color:var(--muted);margin:-8px 0 24px;max-width:520px;padding-left:12px;border-left:2px solid rgba(112,163,255,.35)}
+#phone.lvl-phone .status{padding:8px 22px 3px}#phone.lvl-phone .phone-head{padding:4px 14px 8px}#phone.lvl-phone .chat{gap:7px;padding:12px 14px}
+
+/* Windows phone block: real phone proportions; text centred beside it */
+#phone.lvl-phone .phone{width:272px;height:585px;aspect-ratio:auto;display:flex}
+#phone.lvl-phone .phone-screen{flex:1 1 auto;display:flex;flex-direction:column}
+#phone.lvl-phone .phone-screen .chat{flex:1 1 auto}
+#phone.lvl-phone .status{padding:12px 24px 4px}
+#phone.lvl-phone .phone-head{padding:6px 14px 10px}
+#phone.lvl-phone .chat{gap:10px;padding:16px 14px}
+@media (min-width:981px){
+  .feature#phone.lvl-phone .wrap{align-items:center}
+  #phone.lvl-phone .phone-wrap{flex:0 0 auto}
+}
+
+/* ===== Audit fixes ===== */
+.ex-tag{font-size:10.5px;font-weight:500;color:var(--dark-muted);border:1px solid var(--dark-line);border-radius:999px;padding:1px 8px;margin-left:4px;letter-spacing:.02em}
+.ex-tag.light{margin-left:auto;font-family:var(--font,inherit)}
+.mock-bar .on{max-width:55%;overflow:hidden;text-overflow:ellipsis}
+/* Proof strip */
+.proof{padding:8px 0 20px}
+.proof-card{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-radius:16px;background:var(--card-bg);box-shadow:var(--card-sh);padding:26px 8px}
+.pm{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 10px;border-right:1px solid var(--line);text-decoration:none;color:inherit}
+.pm:last-child{border-right:0}
+.pm b{font-size:22px;letter-spacing:-.03em;line-height:1.15}
+.pm span{font-size:13px;color:var(--ink-2);margin-top:2px}
+.pm small{font-size:12px;color:var(--muted)}
+.pm:hover span{color:#a3c5ff;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:860px){.proof-card{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:18px}.pm:nth-child(3){border-right:0}}
+@media (max-width:560px){.proof-card{grid-template-columns:1fr 1fr;padding:22px 6px}.pm{border-right:0}.pm:last-child{grid-column:1/-1}}
+
+/* Testimonial pause control */
+.t-head{display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:22px;position:relative}
+.t-head h2{margin:0}
+.mq-btn{position:absolute;right:24px;display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;font-weight:500;color:var(--ink-2);background:transparent;border:0;box-shadow:var(--ring);border-radius:999px;padding:6px 12px;cursor:pointer}
+.mq-btn:hover{background:rgba(255,255,255,.06)}
+.mq-btn:focus-visible,.pm:focus-visible,.btn:focus-visible,.os-tabs button:focus-visible,.copy:focus-visible{outline:2px solid #70a5ff;outline-offset:2px}
+.mq-btn .ic{width:14px;height:14px}
+.marquee.paused .mq-track{animation-play-state:paused}
+.t-note{text-align:center;font-size:12.5px;color:var(--muted);margin-top:14px}
+@media (max-width:640px){.mq-btn{right:14px;padding:8px}.mq-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+@media (prefers-reduced-motion:reduce){.mq-btn{display:none}}
+
+.set-note{font-size:12.8px;color:var(--muted);margin-top:10px}
+.t-head{margin-bottom:6px}
+.t-rating{text-align:center;margin-bottom:22px}
+
+/* Phone mockup: identical on both pages — 272 × 585 at every width, real status icons */
+#phone.lvl-phone .phone{width:272px;height:585px;aspect-ratio:auto;display:flex}
+#phone.lvl-phone .phone-screen{flex:1 1 auto;display:flex;flex-direction:column}
+#phone.lvl-phone .phone-screen .chat{flex:1 1 auto}
+.status{align-items:center}
+.sb-ic{display:inline-flex;align-items:center;gap:5px;color:#e6eaf2}
+.sb-ic svg{display:block}
+
+/* Setup: same two-step block on all three pages */
+#setup .step .cta-row{margin-top:4px}
+#setup .step .note{margin-top:14px}
+section#setup.feature .verify{margin-top:4px}
+
+/* ===== Local AI agent page additions ===== */
+.ex-tag{font-size:10.5px;font-weight:500;color:var(--dark-muted);border:1px solid var(--dark-line);border-radius:999px;padding:1px 8px;margin-left:4px;letter-spacing:.02em}
+.ex-tag.light{margin-left:auto;font-family:var(--font,inherit)}
+.mock-bar .on{max-width:55%;overflow:hidden;text-overflow:ellipsis}
+.diff{display:block;margin-top:8px;border-radius:8px;background:#0b0d13;box-shadow:inset 0 0 0 1px var(--dark-line);font-family:var(--mono);font-size:12.3px;padding:8px 10px;line-height:1.6;overflow-wrap:anywhere}
+.diff>*{display:block}
+.d-file{color:var(--dark-muted);font-size:11.5px;margin-bottom:2px}
+.d-del{color:#fca5a5;background:rgba(246,111,111,.08);border-radius:4px;padding:0 4px}
+.d-add{color:#86efac;background:rgba(75,221,153,.08);border-radius:4px;padding:0 4px}
+.term .diff-wrap{min-height:0}
+.term .diff{margin:2px 0 4px;white-space:normal}
+.bad-txt{color:var(--bad)}
+.hero-demo .tool .st-ok .ok.bad-txt{color:#fca5a5}
+.term{overflow-wrap:anywhere}
+.term .ln{min-height:1.6em}
+.f.sum{color:var(--ink-2);border-top:1px solid var(--line);margin-top:6px;padding-top:8px}
+.kv{display:flex;justify-content:space-between;gap:10px;font-size:13.3px;padding:7px 0;color:var(--ink-2);border-bottom:1px solid var(--line)}
+.kv b{color:var(--ink);font-weight:600}
+.kv code{font-family:var(--mono);font-size:12px;color:#a3c5ff}
+.warn-txt{color:#fbbb4b!important}
+.devrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px 16px 0}
+.dv{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:10px;background:var(--dark-card);box-shadow:inset 0 0 0 1px var(--dark-line);min-width:0}
+.dv.sel{box-shadow:inset 0 0 0 1px rgba(112,163,255,.6);background:rgba(37,99,235,.12)}
+.dv-ic{width:28px;height:28px;border-radius:8px;background:rgba(112,163,255,.12);color:#a3c5ff;display:grid;place-items:center;flex:0 0 auto}
+.dv-ic .ic{width:15px;height:15px}
+.dv b{display:block;font-size:12.5px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dv small{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--dark-muted);white-space:nowrap}
+.dv small::before{content:"";width:6px;height:6px;border-radius:50%;background:#22c55e;flex:0 0 auto}
+.logbox{margin-top:8px;font-family:var(--mono);font-size:11.8px;line-height:1.7;background:#0b0d13;box-shadow:inset 0 0 0 1px var(--dark-line);border-radius:8px;padding:8px 10px;color:var(--dark-muted);overflow-wrap:anywhere}
+.logbox .g{color:var(--ok)}
+.proc{border-top-color:var(--dark-line)}
+.support{font-size:15px;color:var(--muted);margin:-8px 0 24px;max-width:520px;padding-left:12px;border-left:2px solid rgba(112,163,255,.35)}
+.set-note{font-size:12.8px;color:var(--muted);margin-top:10px}
+
+/* Proof strip */
+.proof{padding:8px 0 20px}
+.proof-card{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-radius:16px;background:var(--card-bg);box-shadow:var(--card-sh);padding:26px 8px}
+.pm{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 10px;border-right:1px solid var(--line);text-decoration:none;color:inherit}
+.pm:last-child{border-right:0}
+.pm b{font-size:22px;letter-spacing:-.03em;line-height:1.15}
+.pm span{font-size:13px;color:var(--ink-2);margin-top:2px}
+.pm small{font-size:12px;color:var(--muted)}
+.pm:hover span{color:#a3c5ff;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:860px){.proof-card{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:18px}.pm:nth-child(3){border-right:0}}
+@media (max-width:560px){.proof-card{grid-template-columns:1fr 1fr;padding:22px 6px}.pm{border-right:0}.pm:last-child{grid-column:1/-1}}
+
+/* How it works */
+.how2{padding:44px 0 20px}
+.how2 .center-h{margin-bottom:24px}
+.how2 .center-h h2{font-size:clamp(24px,2.8vw,32px)}
+.how2 .center-h p{font-size:16.5px;color:var(--ink-2)}
+.how-item{background:var(--card-bg);border:0;box-shadow:var(--card-sh);padding:20px 22px;border-radius:16px}
+.how-item .ic-box{background:rgba(112,163,255,.12);border:0;color:#a3c5ff;width:36px;height:36px;margin-bottom:12px}
+.how-item h3{font-size:16.5px}
+.how-item p{color:var(--ink-2);font-size:14.5px}
+.how-note{text-align:center;font-size:13.5px;color:var(--muted);margin-top:16px}
+
+/* Testimonial pause control */
+.t-head{display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:22px;position:relative}
+.t-head h2{margin:0}
+.mq-btn{position:absolute;right:24px;display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;font-weight:500;color:var(--ink-2);background:transparent;border:0;box-shadow:var(--ring);border-radius:999px;padding:6px 12px;cursor:pointer}
+.mq-btn:hover{background:rgba(255,255,255,.06)}
+.mq-btn:focus-visible,.pm:focus-visible,.btn:focus-visible,.os-tabs button:focus-visible,.copy:focus-visible{outline:2px solid #70a5ff;outline-offset:2px}
+.mq-btn .ic{width:14px;height:14px}
+.marquee.paused .mq-track{animation-play-state:paused}
+.t-note{text-align:center;font-size:12.5px;color:var(--muted);margin-top:14px}
+@media (max-width:640px){.mq-btn{right:14px;padding:8px}.mq-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+@media (prefers-reduced-motion:reduce){.mq-btn{display:none}}
+
+/* Setup tabs on dark */
+.os-tabs button{background:transparent;color:var(--ink-2);border:0;box-shadow:var(--ring)}
+.os-tabs button[aria-selected="true"]{background:#fff;color:#101219;box-shadow:none}
+.step .cta-row{gap:10px}
+.step .note+.note{margin-top:4px}
+.code code{overflow-wrap:anywhere;word-break:break-all}
+/* Benefit visuals: one size; access visual follows its content */
+.feature:not(#phone) .visual>.mock,.feature:not(#phone) .visual>.card-ui{height:480px}
+section#access.feature .visual>.card-ui{height:auto}
+@media (max-width:560px){.feature:not(#phone) .visual>.mock,.feature:not(#phone) .visual>.card-ui{height:auto}}
+#pricing .fine{max-width:760px;margin-left:auto;margin-right:auto}
+.pane-intro{font-size:14px!important;color:var(--ink-2)!important;margin-bottom:8px!important}
+.pane-intro b{color:var(--ink);font-weight:600}
+#setup .verify{margin-top:12px}
+.t-head{flex-wrap:wrap}
+.t-head{margin-bottom:6px}
+.t-rating{text-align:center;margin-bottom:22px}
+.tr-num{display:inline-flex;align-items:baseline;gap:4px;line-height:1}
+.tr-num b{font-size:clamp(44px,5vw,60px);font-weight:700;letter-spacing:-.045em;background:linear-gradient(100deg,#a3c5ff,#70a5ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tr-num span{font-size:20px;font-weight:500;color:var(--muted)}
+.tr-label{font-size:14px;color:var(--ink-2);margin-top:6px}
+.tr-src{font-size:12.5px;color:var(--muted);margin-top:2px}
+/* Level each benefit visual with its text block: same top and bottom on desktop */
+@media (min-width:981px){
+  .feature.lvl .wrap{align-items:stretch}
+  .feature.lvl .visual{display:flex;flex-direction:column;margin-top:0}
+  .feature.lvl .visual>.mock,.feature.lvl .visual>.card-ui{height:auto!important;flex:1 1 auto;min-height:0}
+}
+/* Phone block: compact, and level with its text on desktop */
+.lvl-phone .phone{width:272px;border-radius:40px;padding:9px}
+.lvl-phone .phone-screen{min-height:0;border-radius:32px}
+.lvl-phone .status{padding:10px 22px 4px;font-size:12px}
+.lvl-phone .phone-head{padding:6px 14px 10px;font-size:13.5px}
+.lvl-phone .chat{padding:14px;gap:9px;font-size:13px}
+.lvl-phone .logbox{font-size:11.3px;padding:7px 9px;line-height:1.6}
+.lvl-phone .composer{margin:0 10px 12px;padding:9px 12px;font-size:13px}
+@media (min-width:981px){
+  .feature.lvl-phone .wrap{align-items:stretch}
+  .feature.lvl-phone .visual{display:flex;flex-direction:column;margin-top:0}
+  .lvl-phone .phone-wrap{flex:1 1 auto;padding:0;align-items:stretch}
+  .lvl-phone .phone{display:flex}
+  .lvl-phone .phone-screen{flex:1 1 auto}
+}
+.feature.lvl .wrap>div:not(.visual)>:last-child,.feature.lvl-phone .wrap>div:not(.visual)>:last-child{margin-bottom:0}
+.hero-note{margin-top:14px;font-size:13.5px;color:var(--muted);max-width:520px}
+.pcap{caption-side:top;text-align:left;font-size:13px;color:var(--muted);padding:14px 22px 0}
+
+/* ===== Pricing: same block as the desktopcommander.app homepage ===== */
+.pricing2{padding:80px 0}
+.p2-head{text-align:center;max-width:760px;margin:0 auto 44px}
+.p2-eyebrow{display:inline-block;font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#70a5ff;margin-bottom:12px}
+.p2-head h2{font-size:clamp(34px,4vw,50px);font-weight:600;letter-spacing:-.035em;line-height:1.05;margin-bottom:12px}
+.p2-head p{font-size:19px;color:var(--ink-2)}
+.p2-plans{display:grid;grid-template-columns:repeat(2,minmax(0,440px));gap:20px;justify-content:center}
+.p2-card{position:relative;display:flex;flex-direction:column;padding:34px;border-radius:22px;background:linear-gradient(180deg,rgba(24,28,37,.92),rgba(16,19,27,.92));box-shadow:inset 0 0 0 1px rgba(201,213,232,.09),inset 0 1px 0 0 rgba(255,255,255,.06),0 30px 60px -30px rgba(0,0,0,.6)}
+.p2-card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(520px at 50% 0%,rgba(112,163,255,.13),transparent 62%)}
+.p2-card>*{position:relative}
+.p2-card.pro{box-shadow:inset 0 0 0 1px rgba(112,163,255,.55),inset 0 1px 0 0 rgba(255,255,255,.06),0 30px 60px -30px rgba(0,0,0,.6)}
+.p2-card h3{font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin-bottom:18px}
+.p2-card.pro h3{color:#a3c5ff}
+.p2-cost{margin-bottom:30px}
+.p2-price{display:flex;align-items:baseline;gap:10px}
+.p2-price span{font-size:clamp(48px,5vw,66px);font-weight:600;letter-spacing:-.055em;line-height:.95;color:var(--ink)}
+.p2-price small{font-size:16px;color:var(--muted)}
+.p2-note{font-size:16px;color:var(--muted);margin-top:6px;min-height:24px}
+.pchecks{list-style:none;display:flex;flex-direction:column;gap:12px;margin:0 0 34px}
+.pchecks li{display:flex;gap:10px;font-size:15.5px;color:var(--ink);line-height:1.45}
+.pchecks .ic{width:16px;height:16px;color:#4bdd99;margin-top:3px}
+.p2-btn{margin-top:auto;width:100%;height:54px;padding:0 28px}
+.p2-foot{text-align:center;font-size:15px;color:var(--muted);margin-top:28px}
+.p2-foot a{color:#70a5ff;text-underline-offset:3px}
+.p2-foot a:hover{color:#a3c5ff}
+@media (max-width:760px){.p2-plans{grid-template-columns:minmax(0,1fr)}.p2-card{padding:28px 24px}.pricing2{padding:60px 0}}
+</style> <style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(()=>{var l=(n,t)=>{let i=async()=>{await(await n())()},e=typeof t.value=="object"?t.value:void 0,s={timeout:e==null?void 0:e.timeout};"requestIdleCallback"in window?window.requestIdleCallback(i,s):setTimeout(i,s.timeout||200)};(self.Astro||(self.Astro={})).idle=l;window.dispatchEvent(new Event("astro:idle"));})();</script><script>(()=>{var A=Object.defineProperty;var g=(i,o,a)=>o in i?A(i,o,{enumerable:!0,configurable:!0,writable:!0,value:a}):i[o]=a;var d=(i,o,a)=>g(i,typeof o!="symbol"?o+"":o,a);{let i={0:t=>m(t),1:t=>a(t),2:t=>new RegExp(t),3:t=>new Date(t),4:t=>new Map(a(t)),5:t=>new Set(a(t)),6:t=>BigInt(t),7:t=>new URL(t),8:t=>new Uint8Array(t),9:t=>new Uint16Array(t),10:t=>new Uint32Array(t),11:t=>1/0*t},o=t=>{let[l,e]=t;return l in i?i[l](e):void 0},a=t=>t.map(o),m=t=>typeof t!="object"||t===null?t:Object.fromEntries(Object.entries(t).map(([l,e])=>[l,o(e)]));class y extends HTMLElement{constructor(){super(...arguments);d(this,"Component");d(this,"hydrator");d(this,"hydrate",async()=>{var b;if(!this.hydrator||!this.isConnected)return;let e=(b=this.parentElement)==null?void 0:b.closest("astro-island[ssr]");if(e){e.addEventListener("astro:hydrate",this.hydrate,{once:!0});return}let c=this.querySelectorAll("astro-slot"),n={},h=this.querySelectorAll("template[data-astro-template]");for(let r of h){let s=r.closest(this.tagName);s!=null&&s.isSameNode(this)&&(n[r.getAttribute("data-astro-template")||"default"]=r.innerHTML,r.remove())}for(let r of c){let s=r.closest(this.tagName);s!=null&&s.isSameNode(this)&&(n[r.getAttribute("name")||"default"]=r.innerHTML)}let p;try{p=this.hasAttribute("props")?m(JSON.parse(this.getAttribute("props"))):{}}catch(r){let s=this.getAttribute("component-url")||"<unknown>",v=this.getAttribute("component-export");throw v&&(s+=` (export ${v})`),console.error(`[hydrate] Error parsing props for component ${s}`,this.getAttribute("props"),r),r}let u;await this.hydrator(this)(this.Component,p,n,{client:this.getAttribute("client")}),this.removeAttribute("ssr"),this.dispatchEvent(new CustomEvent("astro:hydrate"))});d(this,"unmount",()=>{this.isConnected||this.dispatchEvent(new CustomEvent("astro:unmount"))})}disconnectedCallback(){document.removeEventListener("astro:after-swap",this.unmount),document.addEventListener("astro:after-swap",this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute("await-children")||document.readyState==="interactive"||document.readyState==="complete")this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener("DOMContentLoaded",e),c.disconnect(),this.childrenConnectedCallback()},c=new MutationObserver(()=>{var n;((n=this.lastChild)==null?void 0:n.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue==="astro:end"&&(this.lastChild.remove(),e())});c.observe(this,{childList:!0}),document.addEventListener("DOMContentLoaded",e)}}async childrenConnectedCallback(){let e=this.getAttribute("before-hydration-url");e&&await import(e),this.start()}async start(){let e=JSON.parse(this.getAttribute("opts")),c=this.getAttribute("client");if(Astro[c]===void 0){window.addEventListener(`astro:${c}`,()=>this.start(),{once:!0});return}try{await Astro[c](async()=>{let n=this.getAttribute("renderer-url"),[h,{default:p}]=await Promise.all([import(this.getAttribute("component-url")),n?import(n):()=>()=>{}]),u=this.getAttribute("component-export")||"default";if(!u.includes("."))this.Component=h[u];else{this.Component=h;for(let f of u.split("."))this.Component=this.Component[f]}return this.hydrator=p,this.hydrate},e,this)}catch(n){console.error(`[astro-island] Error hydrating ${this.getAttribute("component-url")}`,n)}}attributeChangedCallback(){this.hydrate()}}d(y,"observedAttributes",["props"]),customElements.get("astro-island")||customElements.define("astro-island",y)}})();</script><astro-island uid="2izImc" prefix="r1" component-url="/assets/PostHogInit.CU_Kg9WEvwiUcZ.js" component-export="default" renderer-url="/assets/client.B7d6JQ9wox2dGr.js" props="{}" ssr client="idle" opts="{&quot;name&quot;:&quot;PostHogInit&quot;,&quot;value&quot;:true}"></astro-island> <header class="top" id="top">
+  <div class="wrap">
+    <div class="brand"><img src="https://desktopcommander.app/apple-touch-icon.png" alt="" width="30" height="30">Desktop Commander</div>
+    <a class="btn btn-sm" href="https://chatgpt.com/plugins/plugin_asdk_app_6a057d268ebc81919918d37eec718425?category=developer-tools" target="_blank" rel="noopener" data-cta="header" data-target="chatgpt">Add to ChatGPT<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow"><span class="eb-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 17 6-6-6-6M12 19h7"/></svg></span>Local AI agent for your computer</div>
+      <h1>Run commands and edit <span class="hl">local files</span> through ChatGPT or Claude</h1>
+      <p class="lead">Ask your assistant to set up a project, investigate an error, or work through a folder of documents. Desktop Commander connects it to your computer so it can read files, make edits, and run commands in your terminal.</p>
+      <div class="cta-row"><a class="btn btn-lg" href="https://chatgpt.com/plugins/plugin_asdk_app_6a057d268ebc81919918d37eec718425?category=developer-tools" target="_blank" rel="noopener" data-cta="hero" data-target="chatgpt">Add to ChatGPT<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-lg btn-ghost" href="https://claude.ai/directory/connectors/218bbf02-d0dd-4aa9-8bdd-06bb2a8589af" target="_blank" rel="noopener" data-cta="hero_secondary" data-target="claude">Add to Claude</a></div>
+      <div class="micro"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Free plan: 10,000 tool calls a month</span><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Windows, macOS, and Linux</span></div>
+      <p class="hero-note">Commands and file edits run on your connected computer. ChatGPT or Claude provides the AI model through its online service.</p>
+    </div>
+    <div class="visual hero-visual"><div class="mock hero-demo anim" data-loop="16000" role="img" aria-label="Example session: ChatGPT installs dependencies, runs the tests, finds a timezone issue in src/utils/date.ts, proposes an edit, applies it after approval, and all 48 tests pass">
+  <div class="mock-bar"><div class="mock-title"><span class="dots"><i></i><i></i><i></i></span>ChatGPT<span class="ex-tag">Example session</span></div><span class="on">connected to MacBook Pro</span></div>
+  <div class="chat">
+    <div class="msg-user" data-t="300">Install this project’s dependencies and run the tests. Investigate any failures and show me the proposed fix.</div>
+    <div class="tools">
+      <div class="tool" data-t="1300" data-fin="2300"><span class="tn">start_process</span><span class="ta">npm install</span><span class="st"><span class="spin"></span><span class="ok">✓</span></span></div>
+      <div class="tool" data-t="2600" data-fin="3600"><span class="tn">start_process</span><span class="ta">npm test</span><span class="st-ok"><span class="spin"></span><span class="ok bad-txt">47 passed · 1 failed</span></span></div>
+    </div>
+    <div class="answer" data-t="4300"><p>One test fails: <b>formatDate</b> in <b>src/utils/date.ts</b> uses local time, so the expected UTC date shifts by a day. Proposed edit:</p>
+      <div class="diff"><div class="d-file">src/utils/date.ts</div><div class="d-del">- return d.getDate();</div><div class="d-add">+ return d.getUTCDate();</div></div></div>
+    <div class="msg-user" data-t="7300">Looks right. Apply it.</div>
+    <div class="tools">
+      <div class="tool" data-t="8300"><span class="tn">edit_block</span><span class="ta">src/utils/date.ts · 1 change</span><span class="st">✓</span></div>
+      <div class="tool" data-t="9100" data-fin="10300"><span class="tn">start_process</span><span class="ta">npm test</span><span class="st-ok"><span class="spin"></span><span class="ok">48 passed</span></span></div>
+    </div>
+    <div class="answer done" data-t="10700"><p>✓ All 48 tests pass after the change to <b>src/utils/date.ts</b>.</p></div>
+  </div>
+</div></div>
+  </div>
+</section>
+
+<section class="proof" aria-label="Rankings and usage"><div class="wrap"><div class="proof-card"><a class="pm" href="https://chatgpt.com/plugins/plugin_asdk_app_6a057d268ebc81919918d37eec718425?category=developer-tools" target="_blank" rel="noopener"><b>#1</b><span>ChatGPT Developer Tools</span><small>Sep 2026</small></a><a class="pm" href="https://chatgpt.com/plugins/plugin_asdk_app_6a057d268ebc81919918d37eec718425?category=developer-tools" target="_blank" rel="noopener"><b>#1</b><span>ChatGPT Popular list</span><small>Oct 2026</small></a><a class="pm" href="https://claude.ai/directory/connectors/218bbf02-d0dd-4aa9-8bdd-06bb2a8589af" target="_blank" rel="noopener"><b>#3</b><span>Claude Connectors</span><small>Feb 2026</small></a><a class="pm" href="https://www.npmjs.com/package/@wonderwhy-er/desktop-commander" target="_blank" rel="noopener"><b>1M+</b><span>weekly npm downloads</span><small>npm registry</small></a><a class="pm" href="https://github.com/wonderwhy-er/DesktopCommanderMCP" target="_blank" rel="noopener"><b>10k+</b><span>GitHub stars</span><small>open source core</small></a></div></div></section>
+
+<section class="feature lvl" id="projects">
+  <div class="wrap">
+    <div class="visual"><div class="mock anim" data-loop="11000" role="img" aria-label="Example session: npm run build fails with a type error in src/api.ts, the assistant proposes a one-line edit, applies it and the build completes">
+  <div class="mock-bar"><div class="mock-title"><span class="dots"><i></i><i></i><i></i></span>MacBook Pro · zsh<span class="ex-tag">Example session</span></div><span class="on">~/Projects/acme-api</span></div>
+  <div class="term"><span class="ln "><span class="p">$</span> <span class="cmd" data-type data-ty="300">npm run build</span><span class="caret"></span></span><span class="ln r" data-t="1500">src/api.ts:42:5 - error TS2322: Type 'string' is not assignable to type 'Date'.</span><span class="ln o" data-t="1800">Found 1 error in src/api.ts:42</span><span class="ln ">&nbsp;</span><span class="ln ai" data-t="2800">✦ Assistant: createdAt arrives as an ISO string. Proposed edit:</span><span class="ln diff-wrap" data-t="3500"><span class="diff"><span class="d-file">src/api.ts:42</span><span class="d-del">-   createdAt: row.created_at,</span><span class="d-add">+   createdAt: new Date(row.created_at),</span></span></span><span class="ln o" data-t="5600">edit_block  src/api.ts  (1 change)</span><span class="ln ">&nbsp;</span><span class="ln" data-t="6400"><span class="p">$</span> <span class="cmd">npm run build</span></span><span class="ln g" data-t="7400">✓ Build completed. 0 errors.</span></div>
+</div></div>
+    <div>
+      <h2>Run a project, investigate errors, and test the changes</h2>
+      <p class="sub">Give your assistant access to the project folder. It can inspect the code, run the project’s commands, and use the output to investigate problems.</p>
+      <ul class="checks"><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Install dependencies and run builds or tests.</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Search the codebase for relevant files and functions.</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Make targeted edits and rerun checks.</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Review what changed and which checks passed.</span></li></ul>
+      
+      <a class="btn " href="https://chatgpt.com/plugins/plugin_asdk_app_6a057d268ebc81919918d37eec718425?category=developer-tools" target="_blank" rel="noopener" data-cta="projects" data-target="chatgpt">Add to ChatGPT<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+<section class="feature flip bg-alt lvl" id="files">
+  <div class="wrap">
+    <div class="visual"><div class="card-ui anim" data-loop="10000" role="img" aria-label="Example: three CSV files with 412, 538 and 601 rows combined into orders_combined.csv with 1,551 rows, 23 flagged as duplicates">
+  <div class="ui-head"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4.2l2 2.2h8.8A1.5 1.5 0 0 1 21 8.7v9.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5Z"/></svg>~/Projects/acme-api/exports<span class="ex-tag light">Example</span></div>
+  <div class="ask" data-t="300"><span class="ask-label">You asked</span><span class="ask-text">“Find every CSV in this project’s exports folder. Combine them into one file and flag duplicate rows.”</span></div>
+  <div class="files">
+    <div class="col"><h4><span>Source files</span><span>3 found</span></h4><div class="f" data-t="1300"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg><span class="nm">orders_2026-09.csv</span><span class="n">412 rows</span></div><div class="f" data-t="1600"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg><span class="nm">orders_2026-10.csv</span><span class="n">538 rows</span></div><div class="f" data-t="1900"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg><span class="nm">orders_2026-11.csv</span><span class="n">601 rows</span></div><div class="f more sum" data-t="2300"><span>Total</span><span class="n">1,551 rows</span></div></div>
+    <div class="col"><h4><span>Result</span><span>1 file</span></h4>
+      <div class="f" data-t="3200"><svg class="ic new" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg><span class="nm">orders_combined.csv</span><span class="n">1,551 rows</span></div>
+      <div class="kv" data-t="3900"><span>Flagged as duplicate</span><b class="warn-txt">23 rows</b></div>
+      <div class="kv" data-t="4300"><span>Unique rows</span><b>1,528</b></div>
+      <div class="kv" data-t="4700"><span>New column</span><code>is_duplicate</code></div>
+    </div>
+  </div>
+  <div class="ui-foot" data-t="5400"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Saved exports/orders_combined.csv. Source files unchanged.</div>
+</div></div>
+    <div>
+      <h2>Collect and organize information across local files</h2>
+      <p class="sub">Ask your assistant to search documents, combine data, or organize folders. It works with the files already on your connected machine and saves the results there.</p>
+      <ul class="checks"><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Rename and group files in batches.</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Find duplicates for review.</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Collect invoice details into one spreadsheet.</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Search project folders by filename or content.</span></li></ul>
+      
+      <a class="btn " href="https://chatgpt.com/plugins/plugin_asdk_app_6a057d268ebc81919918d37eec718425?category=developer-tools" target="_blank" rel="noopener" data-cta="files" data-target="chatgpt">Add to ChatGPT<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+<section class="feature lvl" id="processes">
+  <div class="wrap">
+    <div class="visual"><div class="mock anim" data-loop="10000" role="img" aria-label="Example session: the assistant starts the development server, confirms it is ready and shows the local URL">
+  <div class="mock-bar"><div class="mock-title"><span class="dots"><i></i><i></i><i></i></span>MacBook Pro · zsh<span class="ex-tag">Example session</span></div><span class="on">~/Projects/acme-web</span></div>
+  <div class="ps-ask"><div class="msg-user" data-t="300">Start the development server. Check that it’s ready and show me the local URL.</div></div>
+  <div class="term"><span class="ln "><span class="p">$</span> <span class="cmd" data-type data-ty="1200">npm run dev</span><span class="caret"></span></span><span class="ln o" data-t="2300">&gt; acme-web@1.4.0 dev</span><span class="ln o" data-t="2450">&gt; vite</span><span class="ln g" data-t="3200">VITE v5.4.10  ready</span><span class="ln o" data-t="3500">➜  Local:   http://localhost:5173/</span><span class="ln ">&nbsp;</span><span class="ln ai" data-t="4400">✦ Assistant: The server is running and ready at http://localhost:5173/. Ask me to check its status or recent output.</span></div>
+  <div class="proc" data-t="5200"><span class="h">PID</span><span class="h">Process</span><span class="h">Status</span><span>4121</span><span>npm run dev</span><span class="run">running</span></div>
+</div></div>
+    <div>
+      <h2>Keep servers and scripts running, then check their progress</h2>
+      <p class="sub">Start a development server, build, or backup script through chat. Return to the conversation to ask for its status or inspect recent output.</p>
+      <ul class="checks"><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Start long-running processes.</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Read output and investigate errors.</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Check whether a process is still running.</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Set up scheduled scripts using tools on the machine.</span></li></ul>
+      <p class="support">Scheduled jobs run through the computer’s scheduler. Your assistant can help configure them and check the results when you ask.</p>
+      <a class="btn " href="https://chatgpt.com/plugins/plugin_asdk_app_6a057d268ebc81919918d37eec718425?category=developer-tools" target="_blank" rel="noopener" data-cta="processes" data-target="chatgpt">Add to ChatGPT<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+<section class="feature flip bg-alt lvl" id="machines">
+  <div class="wrap">
+    <div class="visual"><div class="mock anim" data-loop="11000" role="img" aria-label="Example session: three connected machines; the assistant checks disk usage and the latest backup log on the Linux home server">
+  <div class="mock-bar"><div class="mock-title"><span class="dots"><i></i><i></i><i></i></span>ChatGPT<span class="ex-tag">Example session</span></div><span class="on">3 machines online</span></div>
+  <div class="devrow"><div class="dv"><span class="dv-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg></span><span><b>MacBook Pro</b><small>macOS</small></span></div><div class="dv"><span class="dv-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><span><b>Windows PC</b><small>Windows 11</small></span></div><div class="dv sel"><span class="dv-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="1.5"/><rect x="3" y="14" width="18" height="7" rx="1.5"/><path d="M7 6.5h.01M7 17.5h.01"/></svg></span><span><b>Home server</b><small>Ubuntu 24.04</small></span></div></div>
+  <div class="chat">
+    <div class="msg-user" data-t="300">Use my home server. Check disk usage and show me the latest backup log.</div>
+    <div class="tools">
+      <div class="tool" data-t="1300"><span class="tn">start_process</span><span class="ta">df -h /data</span><span class="st">✓</span></div>
+      <div class="tool" data-t="2000"><span class="tn">start_process</span><span class="ta">tail -n 3 /var/log/backup.log</span><span class="st">✓</span></div>
+    </div>
+    <div class="answer" data-t="2900"><p><b>Home server:</b> /data uses 1.6 TB of 2.0 TB (80%), 412 GB free.</p>
+      <div class="logbox"><div>2026-12-04 02:00:01 backup started</div><div>2026-12-04 02:41:37 copied 18,204 files</div><div class="g">2026-12-04 02:41:52 backup finished, 0 errors</div></div></div>
+  </div>
+</div></div>
+    <div>
+      <h2>Manage your laptop, desktop, and server from one account</h2>
+      <p class="sub">Connect the machines you use and specify which one should handle the task. You can send requests through ChatGPT or Claude from your phone, too.</p>
+      <ul class="checks"><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Connect Windows, macOS, and Linux machines.</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Run a task on the computer you name.</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Check server storage, logs, and services.</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Work with files on another connected device.</span></li></ul>
+      <p class="support">Each machine needs to be on, online, and running Desktop Commander.</p>
+      <a class="btn " href="https://chatgpt.com/plugins/plugin_asdk_app_6a057d268ebc81919918d37eec718425?category=developer-tools" target="_blank" rel="noopener" data-cta="machines" data-target="chatgpt">Add to ChatGPT<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="feature access" id="access">
+  <div class="wrap">
+    <div class="visual"><div class="card-ui" role="img" aria-label="Desktop Commander allowed folders for file operations and recent actions on a MacBook Pro">
+  <div class="ui-head"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>Desktop Commander · MacBook Pro</div>
+  <div class="set"><h4>Allowed folders for file operations</h4><div class="chips"><span class="chip">~/Projects</span><span class="chip">~/Documents</span></div><p class="set-note">Terminal commands run with this account’s operating system permissions.</p></div>
+  <div class="set"><h4>Recent actions</h4><div class="log"><div><span class="t">14:22</span><span class="tn">start_process</span><span>npm test</span></div><div><span class="t">14:21</span><span class="tn">edit_block</span><span>src/utils/date.ts</span></div><div><span class="t">14:19</span><span class="tn">start_process</span><span>npm install</span></div><div><span class="t">14:18</span><span class="tn">read_file</span><span>package.json</span></div></div></div>
+</div></div>
+    <div>
+      <h2>Review changes and check what ran</h2>
+      <p class="sub">Desktop Commander uses the permissions of the account running it. Ask your assistant to explain proposed edits or commands before proceeding, and review the action history on the machine.</p>
+      <p class="support">File-operation settings let you specify allowed folders. Terminal access follows the operating system permissions of the account running Desktop Commander.</p>
+    </div>
+  </div>
+</section>
+
+<section class="testis" id="community">
+  <div class="wrap t-head"><h2>From the community</h2><button class="mq-btn" type="button" aria-pressed="false" data-mq-toggle><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg><span>Pause</span></button></div>
+  <div class="wrap t-rating"><p class="tr-num"><b>9.52</b><span>/10</span></p><p class="tr-label">User rating</p>
+  <!-- Rating source: add the source and response count here once the client confirms them, e.g. <p class="tr-src">In-app survey · 412 responses</p> --></div>
+  <div class="marquee" data-mq role="region" aria-label="Community feedback">
+    <div class="mq-track"><div class="mq-set"><figure class="tcard"><blockquote>“It is a great tool, thank you, I like using it, as it gives claude an ability to do surgical edits, making it more like a human developer.”</blockquote><figcaption><span class="av">N</span><span class="who"><b>naranbaz</b><span>Desktop Commander community</span><a href="https://desktopcommander.app/" target="_blank" rel="noopener">Published on desktopcommander.app</a></span></figcaption></figure><figure class="tcard"><blockquote>“I had 76 errors in 23 files in my Svelte 5 project. Used desktop-commander, sequentialthinking, and tree-sitter to fix them all. Never resolved type errors this quickly with AI before!”</blockquote><figcaption><span class="av">D</span><span class="who"><b>dependablecalls</b><span>Desktop Commander community</span><a href="https://desktopcommander.app/" target="_blank" rel="noopener">Published on desktopcommander.app</a></span></figcaption></figure><figure class="tcard"><blockquote>“Been using this MCP daily for a couple of months now and onboarded a bunch of buddies onto it as well, a go to in my arsenal, great work!!”</blockquote><figcaption><span class="av">BM</span><span class="who"><b>Bjorn Melin</b><span>Desktop Commander community</span><a href="https://desktopcommander.app/" target="_blank" rel="noopener">Published on desktopcommander.app</a></span></figcaption></figure><figure class="tcard"><blockquote>“I've been using this almost daily for a couple of weeks. It's pretty awesome. I've used it to build and extend several tools related to RAG, model evaluation, and multimodal.”</blockquote><figcaption><span class="av">TP</span><span class="who"><b>Todd Peterson</b><span>Product Hunt</span><a href="https://www.producthunt.com/posts/desktop-commander-mcp" target="_blank" rel="noopener">View on Product Hunt</a></span></figcaption></figure><figure class="tcard"><blockquote>“Played with DesktopCommander today, replaced FileServer and continued my project. The diff-based editing is awesome - could continue longer in the same chat before hitting limits. Great!”</blockquote><figcaption><span class="av">E</span><span class="who"><b>eszpee</b><span>Desktop Commander community</span><a href="https://desktopcommander.app/" target="_blank" rel="noopener">Published on desktopcommander.app</a></span></figcaption></figure><figure class="tcard"><blockquote>“happy command coding everyone - god I love this tool”</blockquote><figcaption><span class="av">GF</span><span class="who"><b>Geoff F</b><span>Desktop Commander community</span><a href="https://desktopcommander.app/" target="_blank" rel="noopener">Published on desktopcommander.app</a></span></figcaption></figure></div><div class="mq-set" aria-hidden="true"><figure class="tcard"><blockquote>“It is a great tool, thank you, I like using it, as it gives claude an ability to do surgical edits, making it more like a human developer.”</blockquote><figcaption><span class="av">N</span><span class="who"><b>naranbaz</b><span>Desktop Commander community</span><a href="https://desktopcommander.app/" target="_blank" rel="noopener" tabindex="-1">Published on desktopcommander.app</a></span></figcaption></figure><figure class="tcard"><blockquote>“I had 76 errors in 23 files in my Svelte 5 project. Used desktop-commander, sequentialthinking, and tree-sitter to fix them all. Never resolved type errors this quickly with AI before!”</blockquote><figcaption><span class="av">D</span><span class="who"><b>dependablecalls</b><span>Desktop Commander community</span><a href="https://desktopcommander.app/" target="_blank" rel="noopener" tabindex="-1">Published on desktopcommander.app</a></span></figcaption></figure><figure class="tcard"><blockquote>“Been using this MCP daily for a couple of months now and onboarded a bunch of buddies onto it as well, a go to in my arsenal, great work!!”</blockquote><figcaption><span class="av">BM</span><span class="who"><b>Bjorn Melin</b><span>Desktop Commander community</span><a href="https://desktopcommander.app/" target="_blank" rel="noopener" tabindex="-1">Published on desktopcommander.app</a></span></figcaption></figure><figure class="tcard"><blockquote>“I've been using this almost daily for a couple of weeks. It's pretty awesome. I've used it to build and extend several tools related to RAG, model evaluation, and multimodal.”</blockquote><figcaption><span class="av">TP</span><span class="who"><b>Todd Peterson</b><span>Product Hunt</span><a href="https://www.producthunt.com/posts/desktop-commander-mcp" target="_blank" rel="noopener" tabindex="-1">View on Product Hunt</a></span></figcaption></figure><figure class="tcard"><blockquote>“Played with DesktopCommander today, replaced FileServer and continued my project. The diff-based editing is awesome - could continue longer in the same chat before hitting limits. Great!”</blockquote><figcaption><span class="av">E</span><span class="who"><b>eszpee</b><span>Desktop Commander community</span><a href="https://desktopcommander.app/" target="_blank" rel="noopener" tabindex="-1">Published on desktopcommander.app</a></span></figcaption></figure><figure class="tcard"><blockquote>“happy command coding everyone - god I love this tool”</blockquote><figcaption><span class="av">GF</span><span class="who"><b>Geoff F</b><span>Desktop Commander community</span><a href="https://desktopcommander.app/" target="_blank" rel="noopener" tabindex="-1">Published on desktopcommander.app</a></span></figcaption></figure></div></div>
+  </div>
+  <p class="t-note wrap">Feedback about Desktop Commander, published on desktopcommander.app and Product Hunt.</p>
+</section>
+
+<section class="feature bg-alt" id="setup">
+  <div class="wrap" style="display:block">
+    <div class="center-h"><h2>Set up in two steps</h2><p>No config files and no API keys. About three minutes.</p></div>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h3>Add it to ChatGPT or Claude</h3>
+        <p>Open Remote Desktop Commander in ChatGPT or Claude and click Connect.</p>
+        <div class="cta-row"><a class="btn " href="https://chatgpt.com/plugins/plugin_asdk_app_6a057d268ebc81919918d37eec718425?category=developer-tools" target="_blank" rel="noopener" data-cta="setup" data-target="chatgpt">Add to ChatGPT<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-ghost" href="https://claude.ai/directory/connectors/218bbf02-d0dd-4aa9-8bdd-06bb2a8589af" target="_blank" rel="noopener" data-cta="setup_secondary" data-target="claude">Add to Claude</a></div>
+        <p class="note">Also works with Gemini, Lovable and other apps that support MCP connectors.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h3>Connect your computer</h3>
+        <p>Sign in, then run the one command the setup page gives you. Your computer shows up in the chat.</p>
+        <div class="verify" aria-hidden="true"><span class="v-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg></span><span><small>Connection code</small><b>482 913</b></span><span class="v-btn">Verify device</span></div>
+        <p class="note">Works on Windows, macOS and Linux.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pricing2" id="pricing">
+  <div class="wrap">
+    <header class="p2-head"><span class="p2-eyebrow">Plans</span><h2>Pricing</h2><p>Start free. Upgrade when you outgrow it.</p></header>
+    <div class="p2-plans">
+      <article class="p2-card">
+        <h3>Free</h3>
+        <div class="p2-cost"><p class="p2-price"><span>$0</span><small>/ month</small></p><p class="p2-note" aria-hidden="true">&nbsp;</p></div>
+        <ul class="pchecks"><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>10,000 tool calls per month</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>ChatGPT, Claude and any MCP client</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Community support</span></li></ul>
+        <a class="btn btn-ghost p2-btn" href="https://chatgpt.com/plugins/plugin_asdk_app_6a057d268ebc81919918d37eec718425?category=developer-tools" target="_blank" rel="noopener" data-cta="pricing_free" data-target="chatgpt">Add to ChatGPT<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+      <article class="p2-card pro">
+        <h3>Pro</h3>
+        <div class="p2-cost"><p class="p2-price"><span>$20</span><small>/ month</small></p><p class="p2-note">+ VAT applicable in your country</p></div>
+        <ul class="pchecks"><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Unlimited tool calls</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Priority support</span></li></ul>
+        <a class="btn p2-btn" href="https://mcp.desktopcommander.app/" target="_blank" rel="noopener" data-cta="pricing_pro" data-target="upgrade">Upgrade to Pro<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <div class="final-card">
+      <h2>Connect your project folder and run your first task</h2>
+      <p>Ask your assistant to run the tests, investigate a build error, or combine a folder of data files. Desktop Commander carries out the steps on your connected machine.</p>
+      <div class="cta-row"><a class="btn btn-lg" href="https://chatgpt.com/plugins/plugin_asdk_app_6a057d268ebc81919918d37eec718425?category=developer-tools" target="_blank" rel="noopener" data-cta="final" data-target="chatgpt">Add to ChatGPT<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-lg btn-ghost" href="https://claude.ai/directory/connectors/218bbf02-d0dd-4aa9-8bdd-06bb2a8589af" target="_blank" rel="noopener" data-cta="final_secondary" data-target="claude">Add to Claude</a></div>
+      <div class="micro center"><span>Free plan: 10,000 tool calls a month · Windows, macOS, and Linux</span></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Desktop Commander</span>
+    <nav><a href="https://legal.desktopcommander.app/" target="_blank" rel="noopener">Terms</a><a href="https://legal.desktopcommander.app/" target="_blank" rel="noopener">Privacy</a><a href="https://desktopcommander.app/help/" target="_blank" rel="noopener">Help</a></nav>
+    <span class="tm">Desktop Commander is an independent product. ChatGPT, Claude, Windows, macOS, and Linux are trademarks of their respective owners.</span>
+  </div>
+</footer>
+ <script>(function () {
+  var top = document.getElementById('top');
+  function onScroll() { top.classList.toggle('scrolled', window.scrollY > 8); }
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // Setup command tabs, preselected from the visitor's system
+  var tabs = document.querySelector('[data-tabs]');
+  if (tabs) {
+    var btns = tabs.querySelectorAll('button[data-os]');
+    var pick = function (os) {
+      btns.forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.os === os)); });
+      document.querySelectorAll('[data-pane]').forEach(function (p) { p.hidden = p.dataset.pane !== os; });
+    };
+    btns.forEach(function (b) { b.addEventListener('click', function () { pick(b.dataset.os); }); });
+    var ua = navigator.userAgent;
+    if (/Mac OS X/.test(ua) && !/iPhone|iPad/.test(ua)) pick('mac');
+    else if (/Linux/.test(ua) && !/Android/.test(ua)) pick('linux');
+  }
+
+
+
+  // Animation player: hero and value blocks play when scrolled into view and loop while visible.
+  // data-t = reveal at ms, data-out = dim at ms, data-fin = finish spinner at ms,
+  // data-count + data-c = count up at ms, data-type + data-ty = type text at ms.
+  // With reduced motion (or no IntersectionObserver) everything stays in its finished state.
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var players = [];
+  function Player(el) {
+    var self = this, timers = [], loop = +el.dataset.loop || 9000;
+    var q = function (sel) { return Array.prototype.slice.call(el.querySelectorAll(sel)); };
+    q('[data-count],[data-type]').forEach(function (n) { n.dataset.full = n.textContent; });
+    function later(ms, fn) { timers.push(setTimeout(fn, ms)); }
+    function clear() { timers.forEach(clearTimeout); timers = []; }
+    function count(n) {
+      var full = n.dataset.full, target = parseInt(full.replace(/\D/g, ''), 10), dur = +n.dataset.d || 900, t0 = null;
+      function tick(ts) {
+        if (!self.running) return;
+        if (!t0) t0 = ts;
+        var p = Math.min((ts - t0) / dur, 1), v = Math.round(target * (1 - Math.pow(1 - p, 3)));
+        n.textContent = p < 1 ? v.toLocaleString('en-US') : full;
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+    function type(n) {
+      var full = n.dataset.full, i = 0;
+      el.classList.add('typing');
+      (function step() {
+        if (!self.running) return;
+        n.textContent = full.slice(0, ++i);
+        if (i < full.length) timers.push(setTimeout(step, 55)); else later(500, function () { el.classList.remove('typing'); });
+      })();
+    }
+    function reset() {
+      q('.in,.out,.fin').forEach(function (n) { n.classList.remove('in', 'out', 'fin'); });
+      q('[data-count]').forEach(function (n) { n.textContent = '0'; });
+      q('[data-type]').forEach(function (n) { n.textContent = ''; });
+    }
+    function run() {
+      clear(); reset();
+      q('[data-t]').forEach(function (n) { later(+n.dataset.t, function () { n.classList.add('in'); }); });
+      q('[data-out]').forEach(function (n) { later(+n.dataset.out, function () { n.classList.add('out'); }); });
+      q('[data-fin]').forEach(function (n) { later(+n.dataset.fin, function () { n.classList.add('fin'); }); });
+      q('[data-count]').forEach(function (n) { later(+n.dataset.c || 0, function () { count(n); }); });
+      q('[data-type]').forEach(function (n) { later(+n.dataset.ty || 0, function () { type(n); }); });
+      later(loop, run);
+    }
+    this.start = function () { if (self.running) return; self.running = true; el.classList.add('play'); run(); };
+    this.stop = function () {
+      if (!self.running) return; self.running = false; clear();
+      el.classList.remove('play', 'typing');
+      q('[data-count],[data-type]').forEach(function (n) { n.textContent = n.dataset.full; });
+    };
+  }
+  if (!reduce && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        var p = e.target._player; p.visible = e.isIntersecting;
+        if (e.isIntersecting && !document.hidden) p.start(); else p.stop();
+      });
+    }, { threshold: 0.35 });
+    document.querySelectorAll('.anim').forEach(function (el) {
+      var p = new Player(el); el._player = p; players.push(p);
+      el.classList.add('play'); // hide steps before first view, so it never flashes the end state
+      io.observe(el);
+    });
+    document.addEventListener('visibilitychange', function () {
+      players.forEach(function (p) { if (document.hidden) p.stop(); else if (p.visible) p.start(); });
+    });
+  }
+
+
+  // Testimonials: visible pause/resume control
+  var mq = document.querySelector('[data-mq]'), mqb = document.querySelector('[data-mq-toggle]');
+  if (mq && mqb) mqb.addEventListener('click', function () {
+    var paused = mq.classList.toggle('paused');
+    mqb.setAttribute('aria-pressed', String(paused));
+    mqb.querySelector('span').textContent = paused ? 'Resume' : 'Pause';
+  });
+
+
+  // Testimonials: visible pause/resume control
+  var mq = document.querySelector('[data-mq]'), mqb = document.querySelector('[data-mq-toggle]');
+  if (mq && mqb) mqb.addEventListener('click', function () {
+    var paused = mq.classList.toggle('paused');
+    mqb.setAttribute('aria-pressed', String(paused));
+    mqb.querySelector('span').textContent = paused ? 'Resume' : 'Pause';
+  });
+
+  // Copy buttons
+  document.querySelectorAll('.copy').forEach(function (c) {
+    c.addEventListener('click', function () {
+      var text = c.parentNode.querySelector('code').innerText;
+      if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () {
+        c.classList.add('done');
+        setTimeout(function () { c.classList.remove('done'); }, 1600);
+      });
+    });
+  });
+})();
+</script>  </body></html>
