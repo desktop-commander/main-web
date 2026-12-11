@@ -1,0 +1,83 @@
+---
+/**
+ * Google Ads landing pages: /ai-assistant-for-windows/, /local-ai-agent/ and
+ * /claude-command-line/.
+ *
+ * Designed and written by the ads agency (Camel Digital) and sent as three
+ * standalone HTML files in #ext-desktopcommander-ads (latest versions 8 Dec
+ * 2026). They are kept as delivered: each page's markup, styles and script are
+ * in ./pages/<slug>.html, .css and .js. To take a new version from the agency,
+ * replace those three files and keep the changes below.
+ *
+ * Changes against the delivered files:
+ * - Tracking, consent and the cookie banner come from Layout.astro, as on every
+ *   other page: Consent Mode, GTM, Cookiebot, GA4, the dc_adclick click id
+ *   cookie and the dc_install_cta_click event on every ChatGPT, Claude and
+ *   dashboard link. The files' own click tracking (a separate cta_click event
+ *   at the end of their script) was removed, so clicks are not counted twice.
+ * - Fonts come from the site's self-hosted Geist files (./fonts.css) instead of
+ *   Google Fonts.
+ * - Ads traffic only: noindex, so the pages stay out of search results and the
+ *   sitemap (generate-sitemap.js skips noindex pages). Nothing on the site
+ *   links to them.
+ */
+import Layout from '../../layouts/Layout.astro';
+import PostHogInit from '../../../src/components/PostHogInit';
+import fontsCss from './fonts.css?raw';
+import windowsHtml from './pages/ai-assistant-for-windows.html?raw';
+import windowsCss from './pages/ai-assistant-for-windows.css?raw';
+import windowsJs from './pages/ai-assistant-for-windows.js?raw';
+import localAgentHtml from './pages/local-ai-agent.html?raw';
+import localAgentCss from './pages/local-ai-agent.css?raw';
+import localAgentJs from './pages/local-ai-agent.js?raw';
+import claudeCliHtml from './pages/claude-command-line.html?raw';
+import claudeCliCss from './pages/claude-command-line.css?raw';
+import claudeCliJs from './pages/claude-command-line.js?raw';
+
+const PAGES = {
+  'ai-assistant-for-windows': {
+    title: "AI assistant for Windows: let ChatGPT or Claude handle tasks on your PC | Desktop Commander",
+    description: "Organize folders, pull information from documents, and update apps through ChatGPT or Claude. Free plan with 10,000 tool calls a month. Set up in about 3 minutes.",
+    html: windowsHtml,
+    css: windowsCss,
+    js: windowsJs,
+  },
+  'local-ai-agent': {
+    title: "Run commands and edit local files through ChatGPT or Claude | Desktop Commander",
+    description: "Connect ChatGPT or Claude to your computer with Desktop Commander to read files, make edits, and run terminal commands on Windows, macOS, and Linux. Free plan: 10,000 tool calls a month.",
+    html: localAgentHtml,
+    css: localAgentCss,
+    js: localAgentJs,
+  },
+  'claude-command-line': {
+    title: "Run commands on your computer from Claude chat | Desktop Commander",
+    description: "Connect Claude to your computer with Desktop Commander Remote to run commands, read the output, and edit files. Free plan: 10,000 tool calls a month. Windows, macOS, and Linux.",
+    html: claudeCliHtml,
+    css: claudeCliCss,
+    js: claudeCliJs,
+  },
+};
+
+interface Props {
+  slug: keyof typeof PAGES;
+}
+
+const page = PAGES[Astro.props.slug];
+---
+
+<Layout
+  title={page.title}
+  description={page.description}
+  robots="noindex, follow, noai, noimageai"
+  googlebot="noindex, follow, noai"
+>
+  <!-- Font for the first screen. rel=preload is valid in <body>. -->
+  <link rel="preload" href="/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <style is:inline set:html={fontsCss + page.css}></style>
+
+  <PostHogInit client:idle />
+
+  <Fragment set:html={page.html} />
+
+  <script is:inline set:html={page.js}></script>
+</Layout>

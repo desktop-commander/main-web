@@ -302,6 +302,26 @@ All in `astro-src/layouts/Layout.astro`. `BlogLayout.astro` has none of it.
 - Pages with `advertisingMeasurement={false}` (context-commander) get the consent defaults but no
   GTM, no ChatGPT Ads pixel, no click id cookies and no CTA event.
 
+## Google Ads landing pages (branch `feat/google-ads-landing-pages`, 2026-12-11)
+
+`/ai-assistant-for-windows/`, `/local-ai-agent/` and `/claude-command-line/`: the three pages the ads
+agency (Camel Digital) designed and sent as standalone HTML files in #ext-desktopcommander-ads
+(latest versions 8 Dec 2026, with Ričards's review comments applied).
+
+- Kept as delivered: each page's markup, CSS and script are in
+  `astro-src/components/google-ads/pages/<slug>.{html,css,js}`, rendered as they are by
+  `AdLandingPage.astro` inside `Layout.astro`. The page files are one line each.
+- For a new version from the agency: replace those three files, then remove the click tracking
+  block at the end of the script again ("Button click tracking for Google Ads / GA4", a separate
+  `cta_click` event). The layout already counts these clicks, see "Ad tracking and consent".
+- The buttons link to the same ChatGPT (`chatgpt.com/plugins/...`), Claude directory and dashboard
+  URLs as the rest of the site, so `dc_install_cta_click` fires on all of them.
+- Fonts: `fonts.css` maps the agency's 'Geist' and 'Geist Mono' to the self-hosted files, so no
+  Google Fonts request.
+- Ads traffic only: noindex (so not in the sitemap) and nothing on the site links to them.
+- Checked on 2026-12-11 against the delivered files at 1440 and 390 px wide: same page height and
+  section positions, no console errors, the CTA event fires for chatgpt, claude and dashboard.
+
 ## Community stories (`/stories/`)
 
 Success stories from Desktop Commander users, in the blog's light style (they use `BlogLayout`).

@@ -1,0 +1,217 @@
+<header class="top" id="top">
+  <div class="wrap">
+    <div class="brand"><img src="https://desktopcommander.app/apple-touch-icon.png" alt="" width="30" height="30">Desktop Commander</div>
+    <a class="btn btn-sm" href="https://claude.ai/directory/connectors/218bbf02-d0dd-4aa9-8bdd-06bb2a8589af" target="_blank" rel="noopener" data-cta="header" data-target="claude">Add to Claude<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow"><span class="eb-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 17 6-6-6-6M12 19h7"/></svg></span>Claude command line access</div>
+      <h1>Run commands on your computer from <span class="hl">Claude chat</span></h1>
+      <p class="lead">Ask Claude to run tests, investigate errors, or check a server. Desktop Commander connects Claude to your computer so it can execute commands, read the output, and edit files as the task progresses.</p>
+      <div class="cta-row"><a class="btn btn-lg" href="https://claude.ai/directory/connectors/218bbf02-d0dd-4aa9-8bdd-06bb2a8589af" target="_blank" rel="noopener" data-cta="hero" data-target="claude">Add to Claude<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      <div class="micro"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Free plan: 10,000 tool calls a month</span><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Windows, macOS, and Linux</span><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Works from Claude on web, desktop, and mobile</span><!-- Launch note: confirm Claude mobile support with the client; the help article only confirms web and the desktop app. --></div>
+    </div>
+    <div class="visual hero-visual"><div class="mock hero-demo anim" data-loop="16000" role="img" aria-label="Example session: Claude runs the tests, one fails, reads src/utils/date.ts, explains a timezone issue and proposes an edit, applies it after approval, and all 48 tests pass">
+  <div class="mock-bar"><div class="mock-title"><span class="dots"><i></i><i></i><i></i></span>Claude<span class="ex-tag">Example session</span></div><span class="on">connected to MacBook Pro</span></div>
+  <div class="chat">
+    <div class="msg-user" data-t="300">Run this project’s tests. Investigate any failures and show me the proposed fix.</div>
+    <div class="tools">
+      <div class="tool" data-t="1300" data-fin="2400"><span class="tn">start_process</span><span class="ta">npm test</span><span class="st-ok"><span class="spin"></span><span class="ok bad-txt">47 passed · 1 failed</span></span></div>
+      <div class="tool" data-t="2800"><span class="tn">read_file</span><span class="ta">src/utils/date.ts</span><span class="st">✓</span></div>
+    </div>
+    <div class="answer" data-t="3600"><p><b>formatDate</b> in <b>src/utils/date.ts</b> uses local time, so the test’s UTC date shifts by a day. Proposed edit:</p>
+      <div class="diff"><div class="d-file">src/utils/date.ts</div><div class="d-del">- return d.getDate();</div><div class="d-add">+ return d.getUTCDate();</div></div></div>
+    <div class="msg-user" data-t="6600">Go ahead and apply it.</div>
+    <div class="tools">
+      <div class="tool" data-t="7600"><span class="tn">edit_block</span><span class="ta">src/utils/date.ts · 1 change</span><span class="st">✓</span></div>
+      <div class="tool" data-t="8400" data-fin="9600"><span class="tn">start_process</span><span class="ta">npm test</span><span class="st-ok"><span class="spin"></span><span class="ok">48 passed</span></span></div>
+    </div>
+    <div class="answer done" data-t="10000"><p>✓ formatDate now reads the UTC day, so it matches the date the test expects. All 48 tests pass.</p></div>
+  </div>
+</div></div>
+  </div>
+</section>
+
+<section class="proof" aria-label="Rankings and usage"><div class="wrap"><div class="proof-card"><a class="pm" href="https://claude.ai/directory/connectors/218bbf02-d0dd-4aa9-8bdd-06bb2a8589af" target="_blank" rel="noopener"><b>#3</b><span>Claude Connectors</span><small>Feb 2026</small></a><a class="pm" href="https://chatgpt.com/plugins/plugin_asdk_app_6a057d268ebc81919918d37eec718425?category=developer-tools" target="_blank" rel="noopener"><b>#1</b><span>ChatGPT Developer Tools</span><small>Sep 2026</small></a><a class="pm" href="https://chatgpt.com/plugins/plugin_asdk_app_6a057d268ebc81919918d37eec718425?category=developer-tools" target="_blank" rel="noopener"><b>#1</b><span>ChatGPT Popular list</span><small>Oct 2026</small></a><a class="pm" href="https://www.npmjs.com/package/@wonderwhy-er/desktop-commander" target="_blank" rel="noopener"><b>1M+</b><span>weekly npm downloads</span><small>npm registry</small></a><a class="pm" href="https://github.com/wonderwhy-er/DesktopCommanderMCP" target="_blank" rel="noopener"><b>10k+</b><span>GitHub stars</span><small>open source core</small></a></div></div></section>
+
+<section class="feature lvl" id="tests">
+  <div class="wrap">
+    <div class="visual"><div class="mock anim" data-loop="11000" role="img" aria-label="Example session: npm run build fails because createdAt is a string, Claude proposes converting it to a Date, applies the edit and the build completes">
+  <div class="mock-bar"><div class="mock-title"><span class="dots"><i></i><i></i><i></i></span>MacBook Pro · zsh<span class="ex-tag">Example session</span></div><span class="on">~/Projects/acme-api</span></div>
+  <div class="term"><span class="ln "><span class="p">$</span> <span class="cmd" data-type data-ty="300">npm run build</span><span class="caret"></span></span><span class="ln r" data-t="1500">src/api.ts:42:5 - error TS2322: Type 'string' is not assignable to type 'Date'.</span><span class="ln o" data-t="1800">Found 1 error in src/api.ts:42</span><span class="ln ">&nbsp;</span><span class="ln ai" data-t="2800">✦ Claude: createdAt arrives as an ISO string. Proposed edit:</span><span class="ln diff-wrap" data-t="3500"><span class="diff"><span class="d-file">src/api.ts:42</span><span class="d-del">-   createdAt: row.created_at,</span><span class="d-add">+   createdAt: new Date(row.created_at),</span></span></span><span class="ln o" data-t="5600">edit_block  src/api.ts  (1 change)</span><span class="ln ">&nbsp;</span><span class="ln" data-t="6400"><span class="p">$</span> <span class="cmd">npm run build</span></span><span class="ln g" data-t="7400">✓ Build completed. 0 errors.</span></div>
+</div></div>
+    <div>
+      <h2>Run tests and check code changes in the same conversation</h2>
+      <p class="sub">Ask Claude to inspect a project, run its commands, and investigate the results. It can search the code, propose targeted edits, and rerun checks after a change.</p>
+      <ul class="checks"><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Install project dependencies.</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Run tests and builds.</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Find relevant code by filename or content.</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Review edits and the results of follow-up checks.</span></li></ul>
+      
+      <a class="btn " href="https://claude.ai/directory/connectors/218bbf02-d0dd-4aa9-8bdd-06bb2a8589af" target="_blank" rel="noopener" data-cta="tests" data-target="claude">Add to Claude<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+<section class="feature flip bg-alt lvl" id="processes">
+  <div class="wrap">
+    <div class="visual"><div class="mock anim" data-loop="11000" role="img" aria-label="Example session: an interactive Python session reads sales.csv and returns monthly revenue for September to November 2026">
+  <div class="mock-bar"><div class="mock-title"><span class="dots"><i></i><i></i><i></i></span>MacBook Pro · python3<span class="ex-tag">Example session</span></div><span class="on">running</span></div>
+  <div class="ps-ask"><div class="msg-user" data-t="300">Open a Python session, load sales.csv and show revenue for the last three months.</div></div>
+  <div class="term"><span class="ln " data-t="1200"><span class="p">&gt;&gt;&gt;</span> <span class="cmd">import pandas as pd</span></span><span class="ln " data-t="1600"><span class="p">&gt;&gt;&gt;</span> <span class="cmd">df = pd.read_csv("sales.csv")</span></span><span class="ln " data-t="2000"><span class="p">&gt;&gt;&gt;</span> <span class="cmd">monthly = df.groupby("month")["revenue"].sum()</span></span><span class="ln " data-t="2400"><span class="p">&gt;&gt;&gt;</span> <span class="cmd">monthly.tail(3)</span></span><span class="ln o" data-t="3000">month</span><span class="ln o" data-t="3150">2026-09    48210</span><span class="ln o" data-t="3300">2026-10    51930</span><span class="ln o" data-t="3450">2026-11    55402</span><span class="ln ">&nbsp;</span><span class="ln ai" data-t="4300">✦ Claude: Revenue rose each month: +7.7% in October and +6.7% in November.</span></div>
+  <div class="proc" data-t="5000"><span class="h">PID</span><span class="h">Process</span><span class="h">Status</span><span>5120</span><span>python3 (interactive)</span><span class="run">running</span></div>
+</div></div>
+    <div>
+      <h2>Start a server or script and check its progress through chat</h2>
+      <p class="sub">Use Claude to start a development server, run a script, or work in an interactive Python session. Ask for recent output, send another instruction, or stop the process.</p>
+      <ul class="checks"><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Start development servers and background scripts.</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Read output from running processes.</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Send input to Python or Node sessions.</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Stop a process when the task is finished.</span></li></ul>
+      
+      <a class="btn " href="https://claude.ai/directory/connectors/218bbf02-d0dd-4aa9-8bdd-06bb2a8589af" target="_blank" rel="noopener" data-cta="processes" data-target="claude">Add to Claude<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+<section class="feature lvl" id="diagnose">
+  <div class="wrap">
+    <div class="visual"><div class="mock anim" data-loop="11000" role="img" aria-label="Example session: Claude checks disk usage, finds unused Docker images, caches and iPhone backups, and proposes removing unused Docker images after confirmation">
+  <div class="mock-bar"><div class="mock-title"><span class="dots"><i></i><i></i><i></i></span>Claude<span class="ex-tag">Example session</span></div><span class="on">connected to MacBook Pro</span></div>
+  <div class="chat">
+    <div class="msg-user" data-t="300">My disk is almost full. Check what is using the space and show me cleanup options.</div>
+    <div class="tools">
+      <div class="tool" data-t="1300"><span class="tn">start_process</span><span class="ta">du -sh ~/* ~/Library/* 2&gt;/dev/null | sort -h | tail -5</span><span class="st">✓</span></div>
+      <div class="tool" data-t="2000"><span class="tn">start_process</span><span class="ta">docker system df</span><span class="st">✓</span></div>
+    </div>
+    <div class="answer" data-t="2900"><p>The largest items I found:</p>
+      <table class="mini-table"><tr><td>Docker images not used by any container</td><td>38 GB</td></tr><tr><td>~/Library/Caches</td><td>12 GB</td></tr><tr><td>iPhone backups (MobileSync)</td><td>9 GB</td></tr></table>
+      <p>Option 1: remove the unused Docker images with <code class="ic-code">docker image prune -a</code>. Caches and backups need a closer look first.</p>
+      <p class="muted">Should I list the Docker images before removing them?</p></div>
+  </div>
+</div></div>
+    <div>
+      <h2>Find what is using disk space or slowing your computer</h2>
+      <p class="sub">Ask Claude to check your machine’s storage, processes, and configuration files. It can run diagnostic commands, explain the findings, and propose the next action.</p>
+      <ul class="checks"><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Find large folders and files.</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Check running processes and memory use.</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Inspect application logs and configuration.</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Review cleanup options before removing files.</span></li></ul>
+      
+      <a class="btn " href="https://claude.ai/directory/connectors/218bbf02-d0dd-4aa9-8bdd-06bb2a8589af" target="_blank" rel="noopener" data-cta="diagnose" data-target="claude">Add to Claude<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+<section class="feature flip bg-alt lvl-phone" id="phone">
+  <div class="wrap">
+    <div class="visual"><div class="phone-wrap">
+  <div class="phone anim" data-loop="10000" role="img" aria-label="Example session: Claude on a phone checks last night's backup on a Linux home server and shows the latest log entries">
+    <div class="phone-screen">
+      <div class="status"><span>9:41</span><span class="sb-ic" aria-hidden="true"><svg viewBox="0 0 18 12" width="17" height="11"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="currentColor"/><rect x="10" y="3" width="3" height="9" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg><svg viewBox="0 0 16 12" width="15" height="11"><path d="M8 11.2 10.4 8.4a3.4 3.4 0 0 0-4.8 0Z" fill="currentColor"/><path d="M3.6 6.4a6.3 6.3 0 0 1 8.8 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M1.2 3.9a9.7 9.7 0 0 1 13.6 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg viewBox="0 0 26 12" width="24" height="11"><rect x=".7" y=".7" width="21.6" height="10.6" rx="3" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="1.2"/><rect x="2.3" y="2.3" width="15" height="7.4" rx="1.6" fill="currentColor"/><path d="M23.6 4.2v3.6a1.9 1.9 0 0 0 0-3.6Z" fill="currentColor" fill-opacity=".45"/></svg></span></div>
+      <div class="phone-head">Claude <span class="ex-tag">Example session</span></div>
+      <div class="chat">
+        <div class="msg-user" data-t="300">Check whether last night’s backup finished on my home server. Show me the latest log entries.</div>
+        <div class="tools"><div class="tool" data-t="1300"><span class="tn">start_process</span><span class="ta">tail -n 3 /var/log/backup.log</span><span class="st">✓</span></div></div>
+        <div class="answer" data-t="2200"><p class="muted">Desktop Commander · Home server (Ubuntu)</p>
+          <div class="logbox"><div>2026-12-04 02:00:01 backup started</div><div>2026-12-04 02:41:37 copied 18,204 files (4.1 GB)</div><div class="g">2026-12-04 02:41:52 backup finished, 0 errors</div></div>
+          <p style="margin-top:8px">Yes. It finished at 02:41 with 0 errors and copied 18,204 files.</p></div>
+      </div>
+      <div class="composer"><span>Reply to Claude…</span><i><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></i></div>
+    </div>
+  </div>
+</div></div>
+    <div>
+      <h2>Check your computers and servers from Claude on your phone</h2>
+      <p class="sub">Connect your laptop, desktop, and servers to one Desktop Commander account. Tell Claude which machine to use, then ask it to run a task or check a result.</p>
+      <ul class="checks"><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Connect Windows, macOS, and Linux machines.</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Check server logs and available storage.</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Run scripts on the machine you name.</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Send requests from the Claude mobile app.</span></li></ul>
+      <p class="support">Each machine needs to be on, online, and running Desktop Commander.</p>
+      <a class="btn " href="https://claude.ai/directory/connectors/218bbf02-d0dd-4aa9-8bdd-06bb2a8589af" target="_blank" rel="noopener" data-cta="phone" data-target="claude">Add to Claude<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="feature access" id="access">
+  <div class="wrap">
+    <div class="visual"><div class="card-ui" role="img" aria-label="Recent Desktop Commander activity on a MacBook Pro: commands and file edits with timestamps">
+  <div class="ui-head"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>Recent activity · MacBook Pro</div>
+  <div class="set"><div class="log">
+    <div><span class="t">14:24</span><span class="tn">start_process</span><span>npm test</span></div>
+    <div><span class="t">14:23</span><span class="tn">edit_block</span><span>src/utils/date.ts · 1 change</span></div>
+    <div><span class="t">14:22</span><span class="tn">read_file</span><span>src/utils/date.ts</span></div>
+    <div><span class="t">14:21</span><span class="tn">start_process</span><span>npm test</span></div>
+    <div><span class="t">14:19</span><span class="tn">start_process</span><span>npm run build</span></div>
+    <div><span class="t">14:18</span><span class="tn">edit_block</span><span>src/api.ts · 1 change</span></div>
+  </div></div>
+</div></div>
+    <div>
+      <h2>Review commands, changes, and recent activity</h2>
+      <p class="sub">Desktop Commander runs with the permissions of the account that starts it. Ask Claude to explain proposed commands or edits before proceeding, and review the action history on the machine.</p>
+      <p class="support">Allowed-folder settings apply to file operations. Terminal commands use the operating system permissions of the account running Desktop Commander.</p>
+    </div>
+  </div>
+</section>
+
+<section class="testis" id="community">
+  <div class="wrap t-head"><h2>From the community</h2><button class="mq-btn" type="button" aria-pressed="false" data-mq-toggle><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg><span>Pause</span></button></div>
+  <div class="wrap t-rating"><p class="tr-num"><b>9.52</b><span>/10</span></p><p class="tr-label">User rating</p>
+  <!-- Rating source: add the source and response count here once the client confirms them. --></div>
+  <div class="marquee" data-mq role="region" aria-label="Community feedback">
+    <div class="mq-track"><div class="mq-set"><figure class="tcard"><blockquote>“It is a great tool, thank you, I like using it, as it gives claude an ability to do surgical edits, making it more like a human developer.”</blockquote><figcaption><span class="av">N</span><span class="who"><b>naranbaz</b><span>Desktop Commander community</span><a href="https://desktopcommander.app/" target="_blank" rel="noopener">Published on desktopcommander.app</a></span></figcaption></figure><figure class="tcard"><blockquote>“Life saver! I was paying for both Claude + Cursor which felt duplicated. This solves that perfectly. With MCP + web search, it writes code with the latest updates. So good when Cursor doesn't work or fast requests run out.”</blockquote><figcaption><span class="av">P</span><span class="who"><b>play365alltime</b><span>Desktop Commander community</span><a href="https://desktopcommander.app/" target="_blank" rel="noopener">Published on desktopcommander.app</a></span></figcaption></figure><figure class="tcard"><blockquote>“Played with DesktopCommander today, replaced FileServer and continued my project. The diff-based editing is awesome - could continue longer in the same chat before hitting limits. Great!”</blockquote><figcaption><span class="av">E</span><span class="who"><b>eszpee</b><span>Desktop Commander community</span><a href="https://desktopcommander.app/" target="_blank" rel="noopener">Published on desktopcommander.app</a></span></figcaption></figure><figure class="tcard"><blockquote>“Been using this MCP daily for a couple of months now and onboarded a bunch of buddies onto it as well, a go to in my arsenal, great work!!”</blockquote><figcaption><span class="av">BM</span><span class="who"><b>Bjorn Melin</b><span>Desktop Commander community</span><a href="https://desktopcommander.app/" target="_blank" rel="noopener">Published on desktopcommander.app</a></span></figcaption></figure><figure class="tcard"><blockquote>“I had 76 errors in 23 files in my Svelte 5 project. Used desktop-commander, sequentialthinking, and tree-sitter to fix them all. Never resolved type errors this quickly with AI before!”</blockquote><figcaption><span class="av">D</span><span class="who"><b>dependablecalls</b><span>Desktop Commander community</span><a href="https://desktopcommander.app/" target="_blank" rel="noopener">Published on desktopcommander.app</a></span></figcaption></figure><figure class="tcard"><blockquote>“I've been using this almost daily for a couple of weeks. It's pretty awesome. I've used it to build and extend several tools related to RAG, model evaluation, and multimodal.”</blockquote><figcaption><span class="av">TP</span><span class="who"><b>Todd Peterson</b><span>Product Hunt</span><a href="https://www.producthunt.com/posts/desktop-commander-mcp" target="_blank" rel="noopener">View on Product Hunt</a></span></figcaption></figure><figure class="tcard"><blockquote>“happy command coding everyone - god I love this tool”</blockquote><figcaption><span class="av">GF</span><span class="who"><b>Geoff F</b><span>Desktop Commander community</span><a href="https://desktopcommander.app/" target="_blank" rel="noopener">Published on desktopcommander.app</a></span></figcaption></figure></div><div class="mq-set" aria-hidden="true"><figure class="tcard"><blockquote>“It is a great tool, thank you, I like using it, as it gives claude an ability to do surgical edits, making it more like a human developer.”</blockquote><figcaption><span class="av">N</span><span class="who"><b>naranbaz</b><span>Desktop Commander community</span><a href="https://desktopcommander.app/" target="_blank" rel="noopener" tabindex="-1">Published on desktopcommander.app</a></span></figcaption></figure><figure class="tcard"><blockquote>“Life saver! I was paying for both Claude + Cursor which felt duplicated. This solves that perfectly. With MCP + web search, it writes code with the latest updates. So good when Cursor doesn't work or fast requests run out.”</blockquote><figcaption><span class="av">P</span><span class="who"><b>play365alltime</b><span>Desktop Commander community</span><a href="https://desktopcommander.app/" target="_blank" rel="noopener" tabindex="-1">Published on desktopcommander.app</a></span></figcaption></figure><figure class="tcard"><blockquote>“Played with DesktopCommander today, replaced FileServer and continued my project. The diff-based editing is awesome - could continue longer in the same chat before hitting limits. Great!”</blockquote><figcaption><span class="av">E</span><span class="who"><b>eszpee</b><span>Desktop Commander community</span><a href="https://desktopcommander.app/" target="_blank" rel="noopener" tabindex="-1">Published on desktopcommander.app</a></span></figcaption></figure><figure class="tcard"><blockquote>“Been using this MCP daily for a couple of months now and onboarded a bunch of buddies onto it as well, a go to in my arsenal, great work!!”</blockquote><figcaption><span class="av">BM</span><span class="who"><b>Bjorn Melin</b><span>Desktop Commander community</span><a href="https://desktopcommander.app/" target="_blank" rel="noopener" tabindex="-1">Published on desktopcommander.app</a></span></figcaption></figure><figure class="tcard"><blockquote>“I had 76 errors in 23 files in my Svelte 5 project. Used desktop-commander, sequentialthinking, and tree-sitter to fix them all. Never resolved type errors this quickly with AI before!”</blockquote><figcaption><span class="av">D</span><span class="who"><b>dependablecalls</b><span>Desktop Commander community</span><a href="https://desktopcommander.app/" target="_blank" rel="noopener" tabindex="-1">Published on desktopcommander.app</a></span></figcaption></figure><figure class="tcard"><blockquote>“I've been using this almost daily for a couple of weeks. It's pretty awesome. I've used it to build and extend several tools related to RAG, model evaluation, and multimodal.”</blockquote><figcaption><span class="av">TP</span><span class="who"><b>Todd Peterson</b><span>Product Hunt</span><a href="https://www.producthunt.com/posts/desktop-commander-mcp" target="_blank" rel="noopener" tabindex="-1">View on Product Hunt</a></span></figcaption></figure><figure class="tcard"><blockquote>“happy command coding everyone - god I love this tool”</blockquote><figcaption><span class="av">GF</span><span class="who"><b>Geoff F</b><span>Desktop Commander community</span><a href="https://desktopcommander.app/" target="_blank" rel="noopener" tabindex="-1">Published on desktopcommander.app</a></span></figcaption></figure></div></div>
+  </div>
+  <p class="t-note wrap">Feedback about Desktop Commander, published on desktopcommander.app and Product Hunt.</p>
+</section>
+
+<section class="feature bg-alt" id="setup">
+  <div class="wrap" style="display:block">
+    <div class="center-h"><h2>Set up in two steps</h2><p>No config files and no API keys. About three minutes.</p></div>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h3>Add it to ChatGPT or Claude</h3>
+        <p>Open Remote Desktop Commander in ChatGPT or Claude and click Connect.</p>
+        <div class="cta-row"><a class="btn " href="https://claude.ai/directory/connectors/218bbf02-d0dd-4aa9-8bdd-06bb2a8589af" target="_blank" rel="noopener" data-cta="setup" data-target="claude">Add to Claude<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        <p class="note">Also works with Gemini, Lovable and other apps that support MCP connectors.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h3>Connect your computer</h3>
+        <p>Sign in, then run the one command the setup page gives you. Your computer shows up in the chat.</p>
+        <div class="verify" aria-hidden="true"><span class="v-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg></span><span><small>Connection code</small><b>482 913</b></span><span class="v-btn">Verify device</span></div>
+        <p class="note">Works on Windows, macOS and Linux.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pricing2" id="pricing">
+  <div class="wrap">
+    <header class="p2-head"><span class="p2-eyebrow">Plans</span><h2>Pricing</h2><p>Start free. Upgrade when you outgrow it.</p></header>
+    <div class="p2-plans">
+      <article class="p2-card">
+        <h3>Free</h3>
+        <div class="p2-cost"><p class="p2-price"><span>$0</span><small>/ month</small></p><p class="p2-note" aria-hidden="true">&nbsp;</p></div>
+        <ul class="pchecks"><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>10,000 tool calls per month</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>ChatGPT, Claude and any MCP client</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Community support</span></li></ul>
+        <a class="btn btn-ghost p2-btn" href="https://claude.ai/directory/connectors/218bbf02-d0dd-4aa9-8bdd-06bb2a8589af" target="_blank" rel="noopener" data-cta="pricing_free" data-target="claude">Add to Claude<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+      <article class="p2-card pro">
+        <h3>Pro</h3>
+        <div class="p2-cost"><p class="p2-price"><span>$20</span><small>/ month</small></p><p class="p2-note">+ VAT applicable in your country</p></div>
+        <ul class="pchecks"><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Unlimited tool calls</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Priority support</span></li></ul>
+        <a class="btn p2-btn" href="https://mcp.desktopcommander.app/" target="_blank" rel="noopener" data-cta="pricing_pro" data-target="upgrade">Upgrade to Pro<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <div class="final-card">
+      <h2>Run your next terminal task from Claude</h2>
+      <p>Connect your computer, then ask Claude to run the tests, inspect an error log, or check a server’s storage.</p>
+      <div class="cta-row"><a class="btn btn-lg" href="https://claude.ai/directory/connectors/218bbf02-d0dd-4aa9-8bdd-06bb2a8589af" target="_blank" rel="noopener" data-cta="final" data-target="claude">Add to Claude<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      <div class="micro center"><span>Free plan: 10,000 tool calls a month · Windows, macOS, and Linux</span></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Desktop Commander</span>
+    <nav><a href="https://legal.desktopcommander.app/" target="_blank" rel="noopener">Terms</a><a href="https://legal.desktopcommander.app/" target="_blank" rel="noopener">Privacy</a><a href="https://desktopcommander.app/help/" target="_blank" rel="noopener">Help</a></nav>
+    <span class="tm">Desktop Commander is an independent product. Claude and Claude Code are trademarks of Anthropic.</span>
+  </div>
+</footer>
