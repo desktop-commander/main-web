@@ -5,7 +5,7 @@
     "onboarding_injection": false,
     "welcome_page_enabled": true,
     "welcome_page_excluded_clients": [],
-    "local_command_review_enabled": false,
+    "local_command_review_enabled": true,
     "experiments": {
       "OnboardingPreTool": {
         "variants": [
