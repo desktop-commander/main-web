@@ -12,6 +12,8 @@ export interface Story {
   personRole?: string;  // shown next to the portrait in the "At a glance" box, e.g. 'CEO, S-Sport International'
   personImage?: string; // square portrait (256×256 WebP), shown round at 64px in the "At a glance" box
   image?: string;      // card thumbnail on /stories/ (also the share image). 16:9, WebP 1200×675. Not shown on the story page itself.
+  shareImage?: string; // optional JPG copy of the thumbnail for link previews (LinkedIn handles JPG more reliably than WebP), 1200×675
+  personRelation?: 'founder' | 'employee'; // how the person relates to the company in structured data (default 'employee')
   imageAlt?: string;   // alt text for that thumbnail
   date?: string;       // ISO publish date, e.g. '2026-12-15' — set when publishing (used in structured data)
   modified?: string;   // ISO date of the last meaningful edit
@@ -42,7 +44,7 @@ export const stories: Story[] = [
     glance: [
       { label: 'Company', value: 'S-Sport International, a family-owned sporting goods business in Hungary' },
       { label: 'Markets', value: 'Hungary, Slovakia, and other European countries' },
-      { label: 'Setup', value: 'Desktop Commander Remote + ChatGPT on a Windows PC' },
+      { label: 'Setup', value: 'Remote Desktop Commander + ChatGPT on a Windows PC' },
       { label: 'Used for', value: 'Store testing, customer quotes, and data checks' },
     ],
     stats: [
@@ -51,6 +53,38 @@ export const stories: Story[] = [
       { value: '4–5 add-ons', label: 'avoided by using existing API connections' },
     ],
     highlight: '10+ hours saved every week',
+  },
+  {
+    slug: 'indie-game-development',
+    date: '2026-12-14',
+    title: 'A husband-and-wife game studio, powered by Desktop Commander',
+    titleLines: ['A husband-and-wife game studio,', 'powered by Desktop Commander'],
+    metaTitle: 'Desktop Commander for game development: the YASHARIEL story',
+    description:
+      'Rene and Sina are building a dark fantasy RPG in Unreal Engine 5 as a team of two. See how Desktop Commander lets their AI code and test it.',
+    excerpt:
+      'Rene and Sina are building a dark fantasy action RPG as a team of two, with help from ChatGPT, Claude, and Desktop Commander.',
+    company: 'YASHARIEL',
+    person: 'Rene Mühlbeyer',
+    personRole: 'Co-creator, YASHARIEL',
+    personImage: '/stories/rene-muhlbeyer.webp',
+    image: '/stories/yashariel-story-thumbnail.webp',
+    shareImage: '/stories/yashariel-story-share.jpg',
+    personRelation: 'founder',
+    imageAlt: 'YASHARIEL artwork of two cloaked figures on a cliff edge above a dark, smoky valley, next to the headline “Two creators, one big world”',
+    companyUrl: 'https://yashariel.com/',
+    glance: [
+      { label: 'Project', value: 'YASHARIEL – The Forgotten Ember, a self-funded dark fantasy action RPG with MMO elements' },
+      { label: 'Team', value: 'Rene and his wife Sina, at home in Sweden' },
+      { label: 'Setup', value: 'Remote Desktop Commander + ChatGPT and Claude on Windows, macOS, and a Linux server' },
+      { label: 'Used for', value: 'Unreal Engine 5 development, testing, servers, and a Discord bot' },
+    ],
+    stats: [
+      { value: '3 machines', label: 'Windows, Mac, and a Linux server' },
+      { value: '2 people', label: 'building an Unreal Engine 5 action RPG' },
+      { value: '1 chat', label: 'for code, builds, servers, and a Discord bot' },
+    ],
+    highlight: '3 machines, one AI chat',
   },
 ];
 
@@ -86,7 +120,7 @@ export function storyGraph(story: Story, image?: string) {
       '@type': 'Organization',
       name: story.company,
       ...(story.companyUrl ? { url: story.companyUrl } : {}),
-      employee: {
+      [story.personRelation ?? 'employee']: {
         '@type': 'Person',
         name: story.person,
         ...(story.personImage ? { image: `${ORIGIN}${story.personImage}` } : {}),

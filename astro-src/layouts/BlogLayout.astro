@@ -20,6 +20,9 @@ interface Props {
   ogType?: 'website' | 'article';
   ogUrl?: string;
   ogImage?: string;
+  ogImageWidth?: number;   // defaults to 1200
+  ogImageHeight?: number;  // defaults to 630
+  ogSiteName?: string;     // defaults to 'Desktop Commander Blog'
   jsonLd?: Record<string, unknown>[];
   isPost?: boolean;
   bodyClass?: string;
@@ -33,6 +36,7 @@ const ORIGIN = 'https://desktopcommander.app';
 const {
   title, description, canonical,
   ogTitle, ogType = 'website', ogUrl, ogImage,
+  ogImageWidth = 1200, ogImageHeight = 630, ogSiteName = 'Desktop Commander Blog',
   jsonLd = [], isPost = false, bodyClass = '', robots,
   articlePublished, articleModified, articleAuthor,
 } = Astro.props;
@@ -65,15 +69,15 @@ const ogU = ogUrl || canonical;
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content={ogType} />
-    <meta property="og:site_name" content="Desktop Commander Blog" />
+    <meta property="og:site_name" content={ogSiteName} />
     <meta property="og:title" content={ogTitle || title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={ogU} />
     {absImage && (
       <>
         <meta property="og:image" content={absImage} />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
+        <meta property="og:image:width" content={String(ogImageWidth)} />
+        <meta property="og:image:height" content={String(ogImageHeight)} />
       </>
     )}
     {isPost && articlePublished && <meta property="article:published_time" content={articlePublished} />}

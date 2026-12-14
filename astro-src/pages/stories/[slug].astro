@@ -10,7 +10,8 @@ export function getStaticPaths() {
 const { story } = Astro.props as { story: Story };
 const permalink = `https://desktopcommander.app/stories/${story.slug}/`;
 const body = storyBody(story.slug);
-const jsonLd = [storyGraph(story, story.image || OG_FALLBACK)];
+const shareImage = story.shareImage || story.image || OG_FALLBACK;
+const jsonLd = [storyGraph(story, shareImage)];
 ---
 <BlogLayout
   title={story.metaTitle}
@@ -19,7 +20,10 @@ const jsonLd = [storyGraph(story, story.image || OG_FALLBACK)];
   ogTitle={story.metaTitle}
   ogType="article"
   ogUrl={permalink}
-  ogImage={story.image || OG_FALLBACK}
+  ogImage={shareImage}
+  ogImageWidth={1200}
+  ogImageHeight={675}
+  ogSiteName="Desktop Commander"
   jsonLd={jsonLd}
   isPost={true}
   articlePublished={story.date}
@@ -57,9 +61,9 @@ const jsonLd = [storyGraph(story, story.image || OG_FALLBACK)];
       {(story.glance?.length || story.stats?.length) && (
         <section class="story-glance" aria-labelledby="at-a-glance">
           <h2 class="story-glance-heading" id="at-a-glance">At a glance</h2>
-          {story.personImage && (
+          {(story.personImage || story.personRole) && (
             <div class="story-person">
-              <img src={story.personImage} alt="" width="64" height="64" class="story-person-photo" decoding="async" />
+              {story.personImage && <img src={story.personImage} alt="" width="64" height="64" class="story-person-photo" decoding="async" />}
               <div class="story-person-text">
                 <p class="story-person-name">{story.person}</p>
                 {story.personRole && <p class="story-person-role">{story.personRole}</p>}
@@ -174,6 +178,16 @@ const jsonLd = [storyGraph(story, story.image || OG_FALLBACK)];
   .single-story .dc-app-cta .dc-app-cta-btn:hover {
     background: #5592f7 !important;
   }
+  /* Buttons never get the article's link underline: hover is a slight colour change and a
+     1px lift (with a soft shadow), set by blog.css and the rules here */
+  .single-story .single-post-content .dc-app-cta-btn,
+  .single-story .single-post-content .dc-app-cta-btn:hover,
+  .single-story .single-post-content .dc-app-cta-btn:focus {
+    text-decoration: none !important;
+  }
+  .single-story .single-post-content .dc-app-cta-btn {
+    transition: background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+  }
   /* Mid-article soft CTA: the blog's light "minimal" box, slimmer */
   .single-story .dc-app-cta.dc-app-cta-minimal.story-cta-mid {
     margin: 2rem 0 2.5rem;
@@ -197,6 +211,296 @@ const jsonLd = [storyGraph(story, story.image || OG_FALLBACK)];
   .single-story .story-cta-mid .dc-app-cta-btn {
     padding: 0.625rem 1.125rem;
     box-shadow: none;
+  }
+  /* Mid box with text on top and two buttons under it (e.g. ChatGPT + Claude) */
+  .single-story .story-cta-mid.story-cta-stack .dc-app-cta-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.875rem;
+  }
+  .single-story .single-post-content .story-cta-stack .dc-app-cta-description {
+    font-size: 0.9375rem;
+    color: var(--dc-text-primary) !important;
+  }
+  .single-story .story-cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+  }
+  /* Second button: outlined, so the two don't compete */
+  .single-story .story-cta-mid .dc-app-cta-btn.story-cta-btn-secondary {
+    background: #fff !important;
+    color: #2563eb !important;
+    border: 1px solid rgba(37, 99, 235, 0.35);
+  }
+  .single-story .story-cta-mid .dc-app-cta-btn.story-cta-btn-secondary:hover {
+    background: rgba(59, 130, 246, 0.08) !important;
+  }
+  /* Dark mid box: the same navy as the end-of-article box, but slimmer, so it stands out
+     from the text without looking like a second ending */
+  .single-story .dc-app-cta.story-cta-mid.story-cta-dark {
+    margin: 2rem 0 2.5rem;
+    padding: 1.5rem 1.75rem;
+    border-radius: 16px;
+  }
+  .single-story .single-post-content .story-cta-mid.story-cta-dark .dc-app-cta-title {
+    margin: 0 0 0.25rem;
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.4;
+    color: #fff !important;
+  }
+  .single-story .single-post-content .story-cta-mid.story-cta-dark .dc-app-cta-description {
+    margin: 0;
+    font-size: 0.9375rem;
+    color: rgba(255, 255, 255, 0.72) !important;
+  }
+  .single-story .story-cta-mid.story-cta-dark .dc-app-cta-btn.story-cta-btn-secondary {
+    background: transparent !important;
+    color: #fff !important;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+  }
+  .single-story .story-cta-mid.story-cta-dark .dc-app-cta-btn.story-cta-btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.08) !important;
+  }
+
+  /* Embedded video: responsive 16:9, same light frame and corners as story images */
+  .single-story .single-post-content .story-video { margin: 2rem 0; }
+  .single-story .single-post-content .story-video-frame {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 12px;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    background: #0c1425;
+  }
+  .single-story .single-post-content .story-video-frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  /* Flow diagram built in HTML (crisp at any size, readable by search engines):
+     chat -> Desktop Commander -> three machines. All boxes share one size and padding;
+     connectors are thin right-angle lines with small arrowheads, like a classic flowchart. */
+  .single-story .single-post-content .story-flow {
+    --flow-line: #94a3b8;
+    --flow-w: 1px;           /* one line width for every connector: whole pixels render crisply */
+    --flow-gap: 2.25rem;     /* width of each connector column */
+    --flow-row: 0.375rem;    /* half the vertical space between machine boxes */
+    margin: 2rem 0;
+    padding: 1.5rem;
+    background: rgba(59, 130, 246, 0.04);
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    border-radius: 12px;
+  }
+  .single-story .single-post-content .story-flow-title {
+    margin: 0 0 1.25rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    font-style: normal;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-align: left;
+    color: #2563eb;
+  }
+  .single-story .story-flow-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--flow-gap) minmax(0, 1fr) var(--flow-gap) minmax(0, 1fr);
+    align-items: center;
+  }
+  /* Every box: same height, same padding, text centred vertically */
+  .single-story .single-post-content .story-flow-node {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 5.75rem;
+    padding: 0.875rem 1rem;
+    background: #fff;
+    border: 1.5px solid #d5dce6;
+    border-radius: 10px;
+  }
+  .single-story .single-post-content .story-flow-node p { margin: 0; }
+  .single-story .single-post-content .story-flow-label {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--dc-heading);
+  }
+  .single-story .single-post-content .story-flow-text {
+    margin-top: 0.25rem !important;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: #4b5563;
+  }
+  .single-story .single-post-content .story-flow-dc {
+    background: #0c1425;
+    border-color: #3b82f6;
+  }
+  .single-story .single-post-content .story-flow-dc .story-flow-label { color: #fff; }
+  .single-story .single-post-content .story-flow-dc .story-flow-text { color: rgba(255, 255, 255, 0.72); }
+
+  /* Connectors. Every line is a 1px *border* (browsers snap borders to whole pixels, so all
+     lines render equally crisp), and all heights below are whole pixels, so the lines meet
+     exactly: boxes are at least 96px and always an even number of pixels tall (1px borders, 28px padding,
+     20px text lines), and rows add 6px above and below, so every row centre is a whole pixel. */
+  .single-story .single-post-content .story-flow-node { min-height: 96px; height: auto; border-width: 1px; }
+  .single-story .single-post-content .story-flow-label { line-height: 20px; }
+  .single-story .single-post-content .story-flow-text { line-height: 20px; }
+  .single-story .story-flow-arrow,
+  .single-story .story-flow-link { position: relative; align-self: stretch; height: auto; background: none; margin: 0; }
+  .single-story .story-flow-arrow::before,
+  .single-story .story-flow-link::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 0;
+    border-top: var(--flow-w) solid var(--flow-line);
+  }
+  .single-story .story-flow-arrow::before { right: 0; }
+  /* arrowheads: 8px tall, centred on the 1px line, tip touching the box */
+  .single-story .story-flow-arrow::after,
+  .single-story .single-post-content .story-flow-machines li::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-top: 4px solid transparent;
+    border-bottom: 4px solid transparent;
+    border-left: 7px solid var(--flow-line);
+  }
+  .single-story .story-flow-arrow::after { right: 0; top: calc(50% - 3.5px); transform: none; }
+
+  /* DC -> machines: line out to a vertical trunk, then a short arrow into each box */
+  .single-story .single-post-content .story-flow-machines {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-auto-rows: 1fr;
+    position: relative;
+  }
+  .single-story .single-post-content .story-flow-machines li {
+    position: relative;
+    display: flex;
+    margin: 0;
+    padding: 6px 0;
+  }
+  .single-story .single-post-content .story-flow-machines li > .story-flow-node { flex: 1; position: relative; }
+  /* trunk: one segment per row, the first starting and the last ending at its row's centre */
+  .single-story .single-post-content .story-flow-machines li::before {
+    content: '';
+    position: absolute;
+    left: calc(-1 * var(--flow-gap) / 2);
+    top: 0;
+    bottom: 0;
+    width: 0;
+    border-left: var(--flow-w) solid var(--flow-line);
+  }
+  .single-story .single-post-content .story-flow-machines li:first-child::before { top: 50%; }
+  .single-story .single-post-content .story-flow-machines li:last-child::before { bottom: calc(50% - var(--flow-w)); }
+  /* branch from the trunk into each box */
+  .single-story .single-post-content .story-flow-machines li > .story-flow-node::before {
+    content: '';
+    position: absolute;
+    left: calc(-1 * var(--flow-gap) / 2);
+    width: calc(var(--flow-gap) / 2);
+    top: 50%;
+    height: 0;
+    border-top: var(--flow-w) solid var(--flow-line);
+  }
+  .single-story .single-post-content .story-flow-machines li::after { left: -7px; top: calc(50% - 3.5px); transform: none; }
+
+  /* Plain lines only: no arrowheads */
+  .single-story .story-flow-arrow::after,
+  .single-story .single-post-content .story-flow-machines li::after { display: none !important; }
+
+  /* Narrow screens: one column, lines run downwards */
+  @media (max-width: 720px) {
+    .single-story .single-post-content .story-flow { padding: 1.25rem; }
+    .single-story .story-flow-grid { grid-template-columns: 1fr; }
+    .single-story .single-post-content .story-flow-node { height: auto; min-height: 0; }
+    .single-story .story-flow-arrow,
+    .single-story .story-flow-link { align-self: auto; justify-self: center; width: 0; }
+    .single-story .story-flow-arrow { height: 28px; }
+    .single-story .story-flow-link { height: 20px; }
+    .single-story .story-flow-arrow::before,
+    .single-story .story-flow-link::before { top: 0; bottom: 0; left: 0; right: auto; height: auto; border-top: none; border-left: var(--flow-w) solid var(--flow-line); }
+    .single-story .story-flow-arrow::before { bottom: 0; }
+    .single-story .story-flow-arrow::after { right: auto; top: auto; left: -3.5px; bottom: 0;
+      border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 7px solid var(--flow-line); border-bottom: none; }
+    .single-story .single-post-content .story-flow-machines { grid-auto-rows: auto; }
+    .single-story .single-post-content .story-flow-machines li:first-child { padding-top: 0; }
+    .single-story .single-post-content .story-flow-machines li::before,
+    .single-story .single-post-content .story-flow-machines li::after,
+    .single-story .single-post-content .story-flow-machines li > .story-flow-node::before { display: none; }
+  }
+
+  /* Story tables: same card look as the "At a glance" box (white, soft border, 12px corners),
+     blue uppercase column labels, no vertical dividers. A row with .story-table-highlight
+     gets the light-blue tint of the stat cards. blog.css styles tables with !important. */
+  .single-story .single-post-content .story-table { margin: 2rem 0; }
+  .single-story .single-post-content .story-table table {
+    margin: 0 !important;
+    font-size: 0.9375rem;
+    background: #fff !important;
+    border: 1px solid rgba(15, 23, 42, 0.08) !important;
+    border-radius: 12px;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+  .single-story .single-post-content .story-table thead,
+  .single-story .single-post-content .story-table th {
+    background: #fff !important;
+  }
+  .single-story .single-post-content .story-table th {
+    padding: 1rem 1.25rem 0.75rem !important;
+    font-size: 0.75rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #2563eb !important;
+    border-right: none !important;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.08) !important;
+  }
+  .single-story .single-post-content .story-table td {
+    padding: 1rem 1.25rem !important;
+    vertical-align: top;
+    border-right: none !important;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.06) !important;
+  }
+  .single-story .single-post-content .story-table tr:last-child td { border-bottom: none !important; }
+  .single-story .single-post-content .story-table td:first-child {
+    width: 30%;
+    font-weight: 600;
+    color: var(--dc-heading) !important;
+  }
+  .single-story .single-post-content .story-table tr.story-table-highlight td {
+    background: rgba(59, 130, 246, 0.06) !important;
+  }
+  .single-story .single-post-content .story-table tr.story-table-highlight td:first-child { color: #2563eb !important; }
+  .single-story .single-post-content .story-table tr:last-child td:first-child { border-bottom-left-radius: 11px; }
+  .single-story .single-post-content .story-table tr:last-child td:last-child { border-bottom-right-radius: 11px; }
+  /* Phones: stack each row (name on top, description under it) instead of two narrow columns */
+  @media (max-width: 640px) {
+    .single-story .single-post-content .story-table thead { display: none; }
+    .single-story .single-post-content .story-table table,
+    .single-story .single-post-content .story-table tbody,
+    .single-story .single-post-content .story-table tr,
+    .single-story .single-post-content .story-table td { display: block; width: auto; }
+    .single-story .single-post-content .story-table tr { border-bottom: 1px solid rgba(15, 23, 42, 0.06); }
+    .single-story .single-post-content .story-table tr:first-child td:first-child { border-top-left-radius: 11px; border-top-right-radius: 11px; }
+    .single-story .single-post-content .story-table tr:last-child { border-bottom: none; }
+    .single-story .single-post-content .story-table td { border-bottom: none !important; }
+    .single-story .single-post-content .story-table td:first-child { width: auto; padding: 1rem 1.125rem 0.25rem !important; }
+    .single-story .single-post-content .story-table td:last-child { padding: 0 1.125rem 1rem !important; }
+    .single-story .single-post-content .story-table tr:last-child td:first-child { border-bottom-left-radius: 0; }
+    .single-story .single-post-content .story-table tr:last-child td:last-child { border-bottom-left-radius: 11px; border-bottom-right-radius: 11px; }
   }
 
   /* Numbered use-case headings: blue number marker drawn from data-step */
