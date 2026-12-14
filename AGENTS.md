@@ -314,6 +314,9 @@ agency (Camel Digital) designed and sent as standalone HTML files in #ext-deskto
 - For a new version from the agency: replace those three files, then remove the click tracking
   block at the end of the script again ("Button click tracking for Google Ads / GA4", a separate
   `cta_click` event). The layout already counts these clicks, see "Ad tracking and consent".
+- The footer has a "Cookie Settings" link that calls `Cookiebot.renew()`, like `src/components/Footer.tsx`:
+  the cookie policy tells visitors to change or withdraw consent through that footer link. The
+  agency's files did not have it (added 2026-12-14); keep it when taking a new version.
 - The buttons link to the same ChatGPT (`chatgpt.com/plugins/...`), Claude directory and dashboard
   URLs as the rest of the site, so `dc_install_cta_click` fires on all of them.
 - Fonts: `fonts.css` maps the agency's 'Geist' and 'Geist Mono' to the self-hosted files, so no
