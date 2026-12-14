@@ -12,7 +12,8 @@ export interface Story {
   personRole?: string;  // shown next to the portrait in the "At a glance" box, e.g. 'CEO, S-Sport International'
   personImage?: string; // square portrait (256×256 WebP), shown round at 64px in the "At a glance" box
   image?: string;      // card thumbnail on /stories/ (also the share image). 16:9, WebP 1200×675. Not shown on the story page itself.
-  shareImage?: string; // optional JPG copy of the thumbnail for link previews (LinkedIn handles JPG more reliably than WebP), 1200×675
+  shareImage?: string; // optional JPG for link previews (LinkedIn handles JPG more reliably than WebP)
+  shareImageSize?: [number, number]; // its pixel size, if not 1200×675 (e.g. [2400, 1256] for LinkedIn's 1.91:1 at 2x)
   personRelation?: 'founder' | 'employee'; // how the person relates to the company in structured data (default 'employee')
   imageAlt?: string;   // alt text for that thumbnail
   date?: string;       // ISO publish date, e.g. '2026-12-15' — set when publishing (used in structured data)
@@ -69,7 +70,8 @@ export const stories: Story[] = [
     personRole: 'Co-creator, YASHARIEL',
     personImage: '/stories/rene-muhlbeyer.webp',
     image: '/stories/yashariel-story-thumbnail.webp',
-    shareImage: '/stories/yashariel-story-share.jpg',
+    shareImage: '/stories/yashariel-story-share-2x.jpg',
+    shareImageSize: [2400, 1256],
     personRelation: 'founder',
     imageAlt: 'YASHARIEL artwork of two cloaked figures on a cliff edge above a dark, smoky valley, next to the headline “Two creators, one big world”',
     companyUrl: 'https://yashariel.com/',

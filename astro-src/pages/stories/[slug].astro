@@ -11,6 +11,7 @@ const { story } = Astro.props as { story: Story };
 const permalink = `https://desktopcommander.app/stories/${story.slug}/`;
 const body = storyBody(story.slug);
 const shareImage = story.shareImage || story.image || OG_FALLBACK;
+const [shareW, shareH] = (story.shareImage && story.shareImageSize) || [1200, 675];
 const jsonLd = [storyGraph(story, shareImage)];
 ---
 <BlogLayout
@@ -21,8 +22,8 @@ const jsonLd = [storyGraph(story, shareImage)];
   ogType="article"
   ogUrl={permalink}
   ogImage={shareImage}
-  ogImageWidth={1200}
-  ogImageHeight={675}
+  ogImageWidth={shareW}
+  ogImageHeight={shareH}
   ogSiteName="Desktop Commander"
   jsonLd={jsonLd}
   isPost={true}
