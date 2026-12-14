@@ -39,6 +39,12 @@ Key facts about Desktop Commander Remote (the remote MCP server):
 - [Use cases](https://desktopcommander.app/use-cases/): What ChatGPT or Claude can do on your computer with Desktop Commander: manage files, analyze data, build prototypes, connect apps and work with your notes.
 - [Prompt library](https://desktopcommander.app/library/prompts/): Ready to use prompts for file management, code analysis and automation.
 
+## Community stories
+
+- [Community stories](https://desktopcommander.app/stories/): How real people and small teams use Desktop Commander with ChatGPT and Claude.
+- [How Desktop Commander helps S-Sport run its back office](https://desktopcommander.app/stories/s-sport-small-business-automation/): Small business automation without a dev team: S-Sport uses Desktop Commander and ChatGPT for store testing, quotes, and data checks. 10+ hours saved weekly.
+- [A husband-and-wife game studio, powered by Desktop Commander](https://desktopcommander.app/stories/indie-game-development/): Rene and Sina are building a dark fantasy RPG in Unreal Engine 5 as a team of two. See how Desktop Commander lets their AI code and test it.
+
 ## Local MCP
 
 - [Desktop Commander MCP](https://desktopcommander.app/mcp/): Overview of the local MCP server and Remote MCP, and how to install each.
