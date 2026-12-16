@@ -44,7 +44,7 @@
 <p>MCP servers come in two kinds: remote and local. Which kind you need decides where it works and how you add it.</p>
 
 
-<figure class="wp-block-table dc-table"><table><thead><tr><th scope="col"></th><th scope="col">Remote MCP server</th><th scope="col">Local MCP server</th></tr></thead><tbody><tr><td>Where it runs</td><td data-label="Remote MCP server">Online, hosted by the tool’s maker</td><td data-label="Local MCP server">On your own computer</td></tr><tr><td>What it can reach</td><td data-label="Remote MCP server">Online accounts like Gmail, Slack, or Google Drive</td><td data-label="Local MCP server">Your files, folders, and apps</td></tr><tr><td>Where it works</td><td data-label="Remote MCP server">Every Claude app: web, desktop, mobile, and Claude Code</td><td data-label="Local MCP server">Claude Desktop and Claude Code</td></tr><tr><td>How you add it</td><td data-label="Remote MCP server">A pick from Claude’s connector directory, or a URL</td><td data-label="Local MCP server">A <code>.mcpb</code> file or the config file</td></tr><tr><td>Computer must be on?</td><td data-label="Remote MCP server">No</td><td data-label="Local MCP server">Yes</td></tr></tbody></table></figure>
+<figure class="wp-block-table dc-table"><table><thead><tr><th scope="col"></th><th scope="col">Remote MCP server</th><th scope="col">Local MCP server</th></tr></thead><tbody><tr><td>Where it runs</td><td data-label="Remote MCP server">Online, hosted by the tool’s maker</td><td data-label="Local MCP server">On your own computer</td></tr><tr><td>What it can reach</td><td data-label="Remote MCP server">Online accounts like Gmail, Slack, or Google Drive</td><td data-label="Local MCP server">Your files, folders, and apps</td></tr><tr><td>Where it works</td><td data-label="Remote MCP server">Every Claude app: web, desktop, mobile, and Claude Code</td><td data-label="Local MCP server">Claude Desktop and Claude Code</td></tr><tr><td>How you add it</td><td data-label="Remote MCP server">From Claude’s directory, or with a server URL</td><td data-label="Local MCP server">From Claude’s directory, a <code>.mcpb</code> file, or the config file</td></tr><tr><td>Computer must be on?</td><td data-label="Remote MCP server">No</td><td data-label="Local MCP server">Yes</td></tr></tbody></table></figure>
 
 
 <p>Use a remote server when Claude needs an online account, and a local one when it needs something on your computer.</p>
@@ -143,10 +143,7 @@
 <h2 class="wp-block-heading" id="how-to-add-a-local-mcp-server">How to add a local MCP server</h2>
 
 
-<p>A local MCP server is a tool that runs on your own computer. How you add it depends on what the tool’s website gives you:</p>
-
-
-<figure class="wp-block-table dc-table"><table><thead><tr><th scope="col">The tool gives you</th><th scope="col">Use</th><th scope="col">Difficulty</th></tr></thead><tbody><tr><td>A file to download that ends in <code>.mcpb</code></td><td data-label="Use">Option 1</td><td data-label="Difficulty">A few steps</td></tr><tr><td>A block of text to paste into your “Claude config”</td><td data-label="Use">Option 2</td><td data-label="Difficulty">More technical</td></tr></tbody></table></figure>
+<p>A local MCP server is a tool that runs on your own computer. If it’s listed in Claude’s directory, add it from the Plugins page, the same way as a <a href="#option-1-connect-from-the-plugins-page">remote server</a>. If it isn’t, use one of the two options below: Option 1 when the tool gives you a <code>.mcpb</code> file, or Option 2 when it gives you text to paste into your “Claude config.”</p>
 
 
 <p>Some tools also offer their own installer command. If yours does, follow the tool’s setup guide.</p>
@@ -174,7 +171,7 @@
 <p>If double-clicking doesn’t open Claude Desktop, go to <strong>Settings &gt; Desktop app</strong>, click <strong>Manage</strong> next to <strong>Extensions</strong>, and drag the file onto that page.</p>
 
 
-<p>Many local tools are also listed in Claude’s directory. If yours is, you can skip the file and add it from the Plugins page, the same way as a remote server. Desktop Commander is one of them: see the <a href="https://desktopcommander.app/mcp/claude-desktop/">Desktop Commander setup guide</a>.</p>
+<p>Desktop Commander is one of the local tools listed in Claude’s directory: see the <a href="https://desktopcommander.app/mcp/claude-desktop/">Desktop Commander setup guide</a>.</p>
 
 
 <h3 class="wp-block-heading" id="option-2-edit-the-claude-mcp-config-file">Option 2: Edit the Claude MCP config file</h3>
