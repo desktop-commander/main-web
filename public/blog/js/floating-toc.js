@@ -1,201 +1,189 @@
 /**
- * Floating Table of Contents - Minimal Left Margin Style
- * Shows dots that expand to show headings on hover
+ * Side table of contents for blog posts
+ *
+ * An always-visible list of the post's headings, set in the left margin next
+ * to the text column. It stays in view while the reader scrolls, highlights
+ * the section they're reading, and shows a section's H3s only while that
+ * section is active, so long posts don't get a wall of links.
+ * Shown on wide screens only (where the margin has room for it).
  */
-
-(function() {
+(function () {
     'use strict';
 
     const CONFIG = {
         minHeadings: 3,
         headingSelectors: 'h2, h3',
         contentSelector: '.single-post-content',
-        desktopBreakpoint: 1400
+        minWidth: 1280,      // narrower screens have no room in the margin
+        tocWidth: 210,       // px, keep in sync with .side-toc width in blog.css
+        gap: 48,             // px between the list and the text column
+        topOffset: 104       // px from the top of the window once it sticks (below the site header)
     };
 
-    let headingsArray = [];
+    let headings = [];
+    let toc = null;
+    let content = null;
 
-    function isDesktop() {
-        return window.innerWidth >= CONFIG.desktopBreakpoint;
-    }
+    function initSideTOC() {
+        content = document.querySelector(CONFIG.contentSelector);
+        if (!content) return;
 
-    function initFloatingTOC() {
-        const postContent = document.querySelector(CONFIG.contentSelector);
-        if (!postContent) return;
-
-        const headings = postContent.querySelectorAll(CONFIG.headingSelectors);
+        headings = Array.from(content.querySelectorAll(CONFIG.headingSelectors))
+            // headings inside call-out boxes and FAQ items are not sections
+            .filter((h) => !h.closest('.dc-mcp-cta, .dc-app-cta, details'));
         if (headings.length < CONFIG.minHeadings) return;
 
-        // Store headings in array for scroll spy
-        headingsArray = Array.from(headings);
+        headings.forEach((h, i) => { if (!h.id) h.id = `toc-heading-${i}`; });
 
-        // Ensure all headings have IDs
-        headingsArray.forEach((heading, index) => {
-            if (!heading.id) {
-                heading.id = `toc-heading-${index}`;
-            }
-        });
+        toc = buildTOC();
+        document.body.appendChild(toc);
+        buildMobileTOC();
 
-        // Create the floating TOC element
-        const floatingTOC = createFloatingTOC(headingsArray);
-        document.body.appendChild(floatingTOC);
+        place();
+        update();
 
-        // Show/hide based on screen size
-        updateVisibility(floatingTOC);
-        window.addEventListener('resize', () => updateVisibility(floatingTOC));
-
-        // Add scroll spy
-        addScrollSpy();
-
-        // Add share functionality
-        addShareButton();
-
-        // Initial scroll spy check
-        updateActiveOnScroll();
+        let ticking = false;
+        const onChange = () => {
+            if (ticking) return;
+            ticking = true;
+            requestAnimationFrame(() => { place(); update(); ticking = false; });
+        };
+        window.addEventListener('scroll', onChange, { passive: true });
+        window.addEventListener('resize', onChange);
     }
 
-    function createFloatingTOC(headings) {
-        const container = document.createElement('div');
-        container.className = 'floating-toc';
-        container.id = 'floating-toc';
+    function buildTOC() {
+        const nav = document.createElement('nav');
+        nav.className = 'side-toc';
+        nav.id = 'floating-toc';
+        nav.setAttribute('aria-label', 'On this page');
 
-        let html = '<div class="floating-toc-track">';
-        
-        headings.forEach((heading, index) => {
-            const level = parseInt(heading.tagName.substring(1));
-            const text = heading.textContent.trim();
-            const id = heading.id;
-
-            // Truncate long headings
-            const displayText = text.length > 30 ? text.substring(0, 30) + '...' : text;
-
-            html += `
-                <a href="#${id}" class="floating-toc-item level-${level}" data-target="${id}">
-                    <span class="floating-toc-dot"></span>
-                    <span class="floating-toc-label">${displayText}</span>
-                </a>
-            `;
+        let html = '<p class="side-toc-title">On this page</p><ol class="side-toc-list">';
+        let currentH2 = null;
+        headings.forEach((h) => {
+            const level = parseInt(h.tagName.substring(1), 10);
+            if (level === 2) currentH2 = h.id;
+            const text = h.textContent.trim().replace(/</g, '&lt;');
+            html += `<li class="side-toc-item level-${level}" data-target="${h.id}"${level > 2 && currentH2 ? ` data-parent="${currentH2}"` : ''}>` +
+                    `<a href="#${h.id}">${text}</a></li>`;
         });
+        html += '</ol>';
+        html += '<button type="button" class="side-toc-share" id="floating-share-btn">' +
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>' +
+                '<span>Copy link</span></button>';
+        nav.innerHTML = html;
 
-        // Add share button
-        html += `
-            <div class="floating-toc-share">
-                <button class="floating-toc-share-btn" id="floating-share-btn">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
-                        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
-                    </svg>
-                    <span class="floating-toc-share-text">Share</span>
-                </button>
-            </div>
-        `;
-
-        html += '</div>';
-        container.innerHTML = html;
-
-        // Add click handlers for smooth scroll
-        container.querySelectorAll('.floating-toc-item').forEach(link => {
-            link.addEventListener('click', function(e) {
+        nav.querySelectorAll('.side-toc-item a').forEach((link) => {
+            link.addEventListener('click', (e) => {
                 e.preventDefault();
-                const targetId = this.getAttribute('data-target');
-                const target = document.getElementById(targetId);
-                if (target) {
-                    const offset = 100;
-                    const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
-                    window.scrollTo({ top, behavior: 'smooth' });
-                }
+                const id = link.parentElement.getAttribute('data-target');
+                const target = document.getElementById(id);
+                if (!target) return;
+                const top = target.getBoundingClientRect().top + window.pageYOffset - 96;
+                window.scrollTo({ top, behavior: 'smooth' });
+                history.replaceState(null, '', `#${id}`);
             });
         });
 
-        return container;
-    }
-
-    function updateVisibility(container) {
-        container.style.display = isDesktop() ? 'block' : 'none';
-    }
-
-    function updateActiveOnScroll() {
-        const scrollPos = window.scrollY + 150;
-        let currentHeading = null;
-
-        // Find the current heading based on scroll position
-        for (let i = 0; i < headingsArray.length; i++) {
-            const heading = headingsArray[i];
-            const headingTop = heading.getBoundingClientRect().top + window.scrollY;
-            
-            if (headingTop <= scrollPos) {
-                currentHeading = heading;
-            } else {
-                break;
-            }
-        }
-
-        // Update active state on all items
-        const items = document.querySelectorAll('.floating-toc-item');
-        items.forEach(item => {
-            item.classList.remove('active');
-        });
-
-        if (currentHeading) {
-            const activeItem = document.querySelector(
-                `.floating-toc-item[data-target="${currentHeading.id}"]`
-            );
-            if (activeItem) {
-                activeItem.classList.add('active');
-            }
-        }
-    }
-
-    function addScrollSpy() {
-        let ticking = false;
-
-        window.addEventListener('scroll', () => {
-            if (!ticking) {
-                requestAnimationFrame(() => {
-                    updateActiveOnScroll();
-                    ticking = false;
-                });
-                ticking = true;
-            }
-        });
-    }
-
-    function addShareButton() {
-        // Use event delegation since button is created dynamically
-        document.addEventListener('click', function(e) {
-            const btn = e.target.closest('#floating-share-btn');
-            if (!btn) return;
-            
-            e.preventDefault();
-            
-            navigator.clipboard.writeText(window.location.href).then(() => {
+        nav.querySelector('.side-toc-share').addEventListener('click', (e) => {
+            const btn = e.currentTarget;
+            const url = window.location.href.split('#')[0];
+            navigator.clipboard.writeText(url).then(() => {
                 btn.classList.add('copied');
-                btn.innerHTML = `
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <polyline points="20 6 9 17 4 12"></polyline>
-                    </svg>
-                    <span class="floating-toc-share-text">Copied!</span>
-                `;
-
+                btn.querySelector('span').textContent = 'Link copied';
                 setTimeout(() => {
                     btn.classList.remove('copied');
-                    btn.innerHTML = `
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
-                            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
-                        </svg>
-                        <span class="floating-toc-share-text">Share</span>
-                    `;
+                    btn.querySelector('span').textContent = 'Copy link';
                 }, 2000);
             });
         });
+
+        return nav;
     }
 
-    // Initialize
+    // Phones and tablets: a small "On this page" box that opens on tap, placed
+    // under the Key takeaways box (or above the first section if a post has none).
+    // It lists the main sections (H2s) only, to stay short. Hidden on wide screens,
+    // where the side list is shown instead.
+    function buildMobileTOC() {
+        const h2s = headings.filter((h) => h.tagName === 'H2');
+        if (h2s.length < CONFIG.minHeadings) return;
+        const box = document.createElement('details');
+        box.className = 'mobile-toc';
+        let html = '<summary><span>On this page</span><svg class="mobile-toc-chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ol>';
+        h2s.forEach((h) => {
+            html += `<li><a href="#${h.id}">${h.textContent.trim().replace(/</g, '&lt;')}</a></li>`;
+        });
+        box.innerHTML = html + '</ol>';
+        box.querySelectorAll('a').forEach((link) => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const id = link.getAttribute('href').slice(1);
+                const target = document.getElementById(id);
+                box.open = false;
+                if (!target) return;
+                const top = target.getBoundingClientRect().top + window.pageYOffset - 80;
+                window.scrollTo({ top, behavior: 'smooth' });
+                history.replaceState(null, '', `#${id}`);
+            });
+        });
+        const after = content.querySelector('.dc-takeaways');
+        if (after) after.insertAdjacentElement('afterend', box);
+        else h2s[0].insertAdjacentElement('beforebegin', box);
+    }
+
+    // Position: left of the text column; starts level with the article and then
+    // sticks below the header; fades out when the article ends (above the footer).
+    function place() {
+        const wide = window.innerWidth >= CONFIG.minWidth;
+        toc.classList.toggle('is-hidden', !wide);
+        if (!wide) return;
+
+        const box = content.getBoundingClientRect();
+        const firstP = content.querySelector('p') || content;
+        const textLeft = firstP.getBoundingClientRect().left;
+        const left = Math.max(16, textLeft - CONFIG.gap - CONFIG.tocWidth);
+        toc.style.left = `${Math.round(left)}px`;
+
+        // Starts level with the article, then sticks below the header. At the end of
+        // the article it stops and scrolls away with the text, so it never covers the
+        // author card or the footer.
+        const stuckTop = Math.max(CONFIG.topOffset, box.top);
+        toc.style.maxHeight = `${Math.round(window.innerHeight - stuckTop - 24)}px`;
+        const height = toc.offsetHeight;
+        const top = Math.min(stuckTop, box.bottom - height);
+        toc.style.top = `${Math.round(top)}px`;
+        toc.classList.toggle('is-past', box.bottom < CONFIG.topOffset);
+    }
+
+    function update() {
+        const line = 120;
+        let current = null;
+        for (const h of headings) {
+            if (h.getBoundingClientRect().top <= line) current = h; else break;
+        }
+        const activeId = current ? current.id : null;
+        let activeH2 = null;
+        if (current) {
+            activeH2 = current.tagName === 'H2'
+                ? current.id
+                : (toc.querySelector(`[data-target="${current.id}"]`)?.getAttribute('data-parent') || null);
+        }
+        toc.querySelectorAll('.side-toc-item').forEach((li) => {
+            const id = li.getAttribute('data-target');
+            li.classList.toggle('active', id === activeId);
+            const a = li.querySelector('a');
+            if (id === activeId) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+            li.classList.toggle('in-section', id === activeH2);
+            if (li.classList.contains('level-3')) {
+                li.classList.toggle('open', li.getAttribute('data-parent') === activeH2);
+            }
+        });
+    }
+
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initFloatingTOC);
+        document.addEventListener('DOMContentLoaded', initSideTOC);
     } else {
-        initFloatingTOC();
+        initSideTOC();
     }
-
 })();

@@ -99,7 +99,7 @@ const ogU = ogUrl || canonical;
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
     <!-- Ported theme stylesheet, served verbatim (no PostCSS) -->
-    <link rel="stylesheet" href="/blog/blog.css" />
+    <link rel="stylesheet" href="/blog/blog.css?v=20261216" />
 
     {jsonLd.map((node) => (
       <script type="application/ld+json" set:html={JSON.stringify(node)} />
@@ -127,7 +127,8 @@ const ogU = ogUrl || canonical;
             if (typeof Prism !== 'undefined') Prism.highlightAll();
           });
         </script>
-        <script is:inline src="/blog/js/floating-toc.js"></script>
+        <script is:inline src="/blog/js/floating-toc.js?v=20261216"></script>
+        <script is:inline src="/blog/js/code-copy.js?v=20261216"></script>
         <script is:inline src="/blog/js/blog-cta-tracking.js"></script>
       </>
     )}

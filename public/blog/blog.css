@@ -4441,3 +4441,652 @@ pre.wp-block-code, pre.wp-block-code code {
   white-space: pre-wrap !important; word-wrap: break-word !important; overflow-wrap: break-word !important;
   word-break: break-word !important; max-width: 100% !important; font-size: 0.8rem !important; line-height: 1.5 !important;
 }
+
+/* ============================================
+   BRAND TABLES (opt-in: add "dc-table" to the figure)
+   Same look as the Community stories tables: white card, soft border,
+   12px corners, blue uppercase column labels, no vertical dividers.
+   The first column is a bold row label. On phones each row becomes a
+   small card, and each cell shows its column name from data-label.
+   ============================================ */
+.single-post-content figure.dc-table { margin: 2rem 0; overflow-x: visible; }
+.single-post-content figure.dc-table table {
+    margin: 0 !important;
+    font-size: 0.9375rem;
+    background: #fff !important;
+    border: 1px solid rgba(15, 23, 42, 0.08) !important;
+    border-radius: 12px;
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+}
+.single-post-content figure.dc-table table thead,
+.single-post-content figure.dc-table table th {
+    background: #fff !important;
+}
+.single-post-content figure.dc-table table th {
+    padding: 1rem 1.25rem 0.75rem !important;
+    font-size: 0.75rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #2563eb !important;
+    border-right: none !important;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.08) !important;
+    vertical-align: bottom;
+}
+.single-post-content figure.dc-table table td {
+    padding: 1rem 1.25rem !important;
+    vertical-align: top;
+    border-right: none !important;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.06) !important;
+    line-height: 1.6 !important;
+}
+.single-post-content figure.dc-table table tr:last-child td { border-bottom: none !important; }
+.single-post-content figure.dc-table table td:first-child {
+    width: 26%;
+    font-weight: 600;
+    color: var(--dc-heading) !important;
+}
+.single-post-content figure.dc-table table td:first-child strong { font-weight: 600; }
+
+@media (max-width: 640px) {
+    .single-post-content figure.dc-table table thead { display: none; }
+    .single-post-content figure.dc-table table,
+    .single-post-content figure.dc-table table tbody,
+    .single-post-content figure.dc-table table tr,
+    .single-post-content figure.dc-table table td { display: block; width: auto; }
+    .single-post-content figure.dc-table table tr { border-bottom: 1px solid rgba(15, 23, 42, 0.08); padding: 0.25rem 0 0.75rem; }
+    .single-post-content figure.dc-table table tr:last-child { border-bottom: none; }
+    .single-post-content figure.dc-table table td { border-bottom: none !important; padding: 0.375rem 1.125rem !important; }
+    .single-post-content figure.dc-table table td:first-child { width: auto; padding-top: 0.875rem !important; font-size: 1rem; }
+    .single-post-content figure.dc-table table td[data-label]::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 0.6875rem;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #2563eb;
+        margin-bottom: 0.125rem;
+    }
+}
+
+/* ============================================
+   KEY TAKEAWAYS BOX (opt-in: <div class="dc-takeaways">)
+   Matches the brand tables: white card, soft border, 12px corners,
+   a blue uppercase label, and blue check marks for the points.
+   ============================================ */
+.single-post-content .dc-takeaways {
+    margin: 1.5rem 0 2rem;
+    padding: 1.25rem 1.5rem 1.375rem;
+    background: #fff;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    border-radius: 12px;
+}
+.single-post-content .dc-takeaways .dc-takeaways-title {
+    margin: 0 0 0.75rem !important;
+    font-size: 0.75rem !important;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #2563eb !important;
+}
+.single-post-content .dc-takeaways ul {
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+.single-post-content .dc-takeaways li {
+    position: relative;
+    margin: 0 0 0.625rem !important;
+    padding-left: 1.75rem !important;
+    font-size: 0.9875rem;
+    line-height: 1.6;
+}
+.single-post-content .dc-takeaways li:last-child { margin-bottom: 0 !important; }
+.single-post-content .dc-takeaways li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.3em;
+    width: 1.125rem;
+    height: 1.125rem;
+    border-radius: 50%;
+    background: rgba(37, 99, 235, 0.1) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 0.6875rem no-repeat;
+}
+.single-post-content .dc-takeaways li::marker { content: none; }
+@media (max-width: 640px) {
+    .single-post-content .dc-takeaways { padding: 1.125rem 1.125rem 1.25rem; }
+}
+
+/* ============================================
+   BYLINE AND END-OF-POST AUTHOR CARD
+   The top of a post shows a one-line byline (small photo, linked name,
+   date). The full author card sits after the article, lined up with the
+   text column, as "About the author".
+   ============================================ */
+.single-post-byline {
+    align-items: center;
+    gap: 0.625rem;
+    font-size: 0.9375rem;
+}
+.single-post-byline .byline-author {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--dc-text-secondary);
+    text-decoration: none;
+}
+.single-post-byline .byline-author:hover .author-link { color: var(--dc-accent-blue); }
+.single-post-byline .byline-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid var(--dc-border);
+}
+.single-post-byline .byline-sep { opacity: 0.6; }
+
+.author-bio-section.author-bio-section--end {
+    max-width: 850px;
+    margin: 3rem auto 4rem;
+    padding: 0 3rem;
+}
+.author-bio-section--end .author-bio-card {
+    background: #fff;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    border-radius: 12px;
+    padding: 1.5rem;
+    gap: 1.25rem;
+}
+.author-bio-section--end .author-bio-card:hover { border-color: rgba(15, 23, 42, 0.08); box-shadow: none; }
+.author-bio-section--end .author-bio-avatar img {
+    width: 64px;
+    height: 64px;
+    object-fit: cover;
+    border: 1px solid var(--dc-border);
+}
+.author-bio-section--end .author-bio-label {
+    margin: 0 0 0.25rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #2563eb;
+}
+.author-bio-section--end .author-bio-name {
+    font-size: 1.125rem;
+    margin: 0 0 0.375rem;
+}
+.author-bio-section--end .author-bio-description {
+    font-size: 0.9375rem;
+    font-weight: 400;
+    border: none;
+    line-height: 1.6;
+    color: var(--dc-text-primary);
+    margin: 0 0 0.75rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.author-bio-section--end .author-bio-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+.author-bio-section--end .author-bio-more {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: #2563eb;
+    text-decoration: none;
+}
+.author-bio-section--end .author-bio-more:hover { text-decoration: underline; }
+@media (max-width: 768px) {
+    .author-bio-section.author-bio-section--end { padding: 0 1.5rem; margin-top: 2.5rem; }
+    .author-bio-section--end .author-bio-card { flex-direction: column; text-align: left; align-items: flex-start; gap: 0.75rem; padding: 1.25rem; }
+    .author-bio-section--end .author-bio-avatar img { width: 48px; height: 48px; }
+}
+
+/* ============================================
+   STORY CALLOUT (opt-in: <aside class="dc-story-callout">)
+   A short Community story example inside an article: photo, blue label,
+   two or three sentences, and a clear link to the full story.
+   Same card look as the brand tables and takeaways box.
+   ============================================ */
+.single-post-content .dc-story-callout {
+    display: flex;
+    gap: 1.25rem;
+    align-items: flex-start;
+    margin: 1.75rem 0 2rem;
+    padding: 1.375rem 1.5rem;
+    background: #fff;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    border-radius: 12px;
+}
+.single-post-content .dc-story-callout-photo {
+    flex-shrink: 0;
+    width: 64px !important;
+    height: 64px !important;
+    margin: 0 !important;
+    border-radius: 50% !important;
+    object-fit: cover;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+}
+.single-post-content .dc-story-callout-body { flex: 1; min-width: 0; }
+.single-post-content .dc-story-callout-label {
+    margin: 0 0 0.375rem !important;
+    font-size: 0.75rem !important;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #2563eb !important;
+}
+.single-post-content .dc-story-callout-text {
+    margin: 0 0 0.875rem !important;
+    font-size: 1rem;
+    line-height: 1.65;
+}
+.single-post-content a.dc-story-callout-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: #fff !important;
+    background: #2563eb;
+    border-radius: 8px;
+    text-decoration: none !important;
+    transition: background-color 0.15s ease, transform 0.15s ease;
+}
+.single-post-content a.dc-story-callout-link:hover { background: #1d4ed8; transform: translateY(-1px); }
+.single-post-content a.dc-story-callout-link svg { width: 1rem; height: 1rem; }
+@media (max-width: 640px) {
+    .single-post-content .dc-story-callout { flex-direction: column; gap: 0.875rem; padding: 1.25rem; }
+    .single-post-content .dc-story-callout-photo { width: 52px !important; height: 52px !important; }
+}
+
+/* ============================================
+   READ-MORE CALL-OUT (opt-in: <p class="dc-read-more">)
+   One line that points to a related article: small book icon,
+   light blue tint, and a bold blue link.
+   ============================================ */
+.single-post-content p.dc-read-more {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 1.5rem 0 2rem !important;
+    padding: 0.875rem 1.125rem;
+    font-size: 1rem;
+    line-height: 1.5;
+    background: rgba(37, 99, 235, 0.05);
+    border: 1px solid rgba(37, 99, 235, 0.12);
+    border-radius: 10px;
+}
+.single-post-content .dc-read-more-icon {
+    flex-shrink: 0;
+    width: 1.25rem;
+    height: 1.25rem;
+    color: #2563eb;
+}
+.single-post-content .dc-read-more a {
+    font-weight: 600;
+    color: #2563eb !important;
+    text-decoration: none !important;
+}
+.single-post-content .dc-read-more a::after { content: " →"; }
+.single-post-content .dc-read-more a:hover { text-decoration: underline !important; }
+
+/* ============================================
+   SIDE TABLE OF CONTENTS (built by js/floating-toc.js)
+   Always visible in the left margin next to the text, light grey, in the
+   body font at a smaller size. It sticks below the header while you
+   scroll and highlights the section you're reading. A section's H3s
+   show only while that section is active.
+   ============================================ */
+.side-toc {
+    position: fixed;
+    z-index: 50;
+    width: 210px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    font-family: inherit;
+    transition: opacity 0.2s ease;
+}
+.side-toc::-webkit-scrollbar { display: none; }
+.side-toc.is-hidden { display: none; }
+.side-toc.is-past { opacity: 0; pointer-events: none; }
+.side-toc-title {
+    margin: 0 0 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #94a3b8;
+}
+.side-toc-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-left: 1px solid rgba(15, 23, 42, 0.08);
+}
+.side-toc-item { margin: 0; padding: 0; }
+.side-toc-item a {
+    display: block;
+    margin-left: -1px;
+    padding: 0.3125rem 0 0.3125rem 0.875rem;
+    border-left: 2px solid transparent;
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    color: #94a3b8;
+    text-decoration: none;
+    transition: color 0.15s ease, border-color 0.15s ease;
+}
+.side-toc-item a:hover { color: #475569; }
+.side-toc-item.in-section > a { color: #475569; }
+.side-toc-item.active > a {
+    color: var(--dc-heading);
+    font-weight: 500;
+    border-left-color: #2563eb;
+}
+.side-toc-item.level-3 { display: none; }
+.side-toc-item.level-3.open { display: block; }
+.side-toc-item.level-3 a { padding-left: 1.625rem; font-size: 0.78125rem; }
+.side-toc-share {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4375rem;
+    margin: 1rem 0 0 0.875rem;
+    padding: 0;
+    background: none;
+    border: none;
+    font: inherit;
+    font-size: 0.78125rem;
+    color: #94a3b8;
+    cursor: pointer;
+}
+.side-toc-share:hover { color: #475569; }
+.side-toc-share.copied { color: #16a34a; }
+.side-toc-share svg { width: 13px; height: 13px; }
+
+/* ============================================
+   PHONE AND TABLET TABLE OF CONTENTS (built by js/floating-toc.js)
+   A small "On this page" box that opens on tap, under Key takeaways.
+   Same card look as the other boxes. Hidden where the side list shows.
+   ============================================ */
+.single-post-content details.mobile-toc {
+    margin: 0 0 2rem;
+    background: #fff !important;
+    border: 1px solid rgba(15, 23, 42, 0.08) !important;
+    border-radius: 12px !important;
+}
+.single-post-content details.mobile-toc summary {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 0.875rem 1.125rem !important;
+    list-style: none;
+    cursor: pointer;
+    font-size: 0.75rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #2563eb !important;
+    border-bottom: none !important;
+}
+.single-post-content details.mobile-toc summary::after,
+.single-post-content details.mobile-toc summary::before { content: none !important; display: none !important; }
+.single-post-content details.mobile-toc summary::-webkit-details-marker { display: none; }
+.single-post-content .mobile-toc-chevron { width: 1.125rem; height: 1.125rem; transition: transform 0.2s ease; }
+.single-post-content details.mobile-toc[open] .mobile-toc-chevron { transform: rotate(180deg); }
+.single-post-content details.mobile-toc ol {
+    margin: 0 !important;
+    padding: 0.25rem 1.125rem 0.875rem !important;
+    list-style: none !important;
+    border-top: 1px solid rgba(15, 23, 42, 0.06);
+}
+.single-post-content details.mobile-toc li { margin: 0 !important; padding: 0 !important; }
+.single-post-content details.mobile-toc li::before { content: none !important; }
+.single-post-content details.mobile-toc a {
+    display: block;
+    padding: 0.4375rem 0;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    color: #475569 !important;
+    text-decoration: none !important;
+}
+.single-post-content details.mobile-toc a:hover { color: #2563eb !important; }
+@media (min-width: 1280px) {
+    .single-post-content details.mobile-toc { display: none; }
+}
+
+/* ============================================
+   NOTE BOX (opt-in: <aside class="dc-note">)
+   A side note readers may need, like "Menus look different?": small
+   info icon, bold title, short text. Quieter than the story and
+   CTA boxes: light grey fill, thin border, same 12px corners.
+   ============================================ */
+.single-post-content .dc-note {
+    display: flex;
+    gap: 0.875rem;
+    align-items: flex-start;
+    margin: 1.5rem 0 2rem;
+    padding: 1.125rem 1.25rem;
+    background: #f1f5f9;
+    border: 1px solid rgba(15, 23, 42, 0.06);
+    border-radius: 12px;
+}
+.single-post-content .dc-note-icon {
+    flex-shrink: 0;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: 0.125rem;
+    color: #2563eb;
+}
+.single-post-content .dc-note p {
+    margin: 0 !important;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+}
+.single-post-content .dc-note p.dc-note-title {
+    margin-bottom: 0.25rem !important;
+    font-weight: 600;
+    color: var(--dc-heading);
+}
+
+
+/* ============================================
+   STORY-STYLE CTA BOXES IN BLOG POSTS
+   The same mid-article boxes as the Community stories, so blog posts can use them:
+   <div class="dc-app-cta story-cta-mid story-cta-dark story-cta-stack"> with a
+   title, a description and a .story-cta-actions row of buttons under them.
+   (Copied from the story template, which scopes them to story pages.)
+   ============================================ */
+.single-post-content .story-cta-mid .dc-app-cta-icon { display: none; }
+.single-post-content .story-cta-mid .dc-app-cta-btn,
+.single-post-content .story-cta-mid .dc-app-cta-btn:hover,
+.single-post-content .story-cta-mid .dc-app-cta-btn:focus { text-decoration: none !important; }
+.single-post-content .story-cta-mid .dc-app-cta-btn {
+    padding: 0.75rem 1.5rem;
+    font-size: 0.875rem;
+    transition: background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+.single-post-content .story-cta-mid .dc-app-cta-btn svg { width: 16px; height: 16px; }
+.single-post-content .story-cta-dark .dc-app-cta-btn:hover { background: #5592f7 !important; }
+.dc-app-cta.dc-app-cta-minimal.story-cta-mid {
+    margin: 2rem 0 2.5rem;
+    padding: 1rem 1.25rem;
+    background: rgba(59, 130, 246, 0.06);
+    border: 1px solid rgba(59, 130, 246, 0.15);
+    border-radius: 12px;
+  }
+.single-post-content .story-cta-mid .dc-app-cta-title {
+    margin: 0 0 0.125rem;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--dc-text-primary) !important; /* blog.css forces white on .dc-app-cta-title */
+  }
+.single-post-content .story-cta-mid .dc-app-cta-description {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: #4b5563 !important; /* 4.5:1+ on the light-blue box */
+  }
+.story-cta-mid .dc-app-cta-btn {
+    padding: 0.625rem 1.125rem;
+    box-shadow: none;
+  }
+.story-cta-mid.story-cta-stack .dc-app-cta-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.875rem;
+  }
+.single-post-content .story-cta-stack .dc-app-cta-description {
+    font-size: 0.9375rem;
+    color: var(--dc-text-primary) !important;
+  }
+.story-cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+  }
+.story-cta-mid .dc-app-cta-btn.story-cta-btn-secondary {
+    background: #fff !important;
+    color: #2563eb !important;
+    border: 1px solid rgba(37, 99, 235, 0.35);
+  }
+.story-cta-mid .dc-app-cta-btn.story-cta-btn-secondary:hover {
+    background: rgba(59, 130, 246, 0.08) !important;
+  }
+.dc-app-cta.story-cta-mid.story-cta-dark {
+    margin: 2rem 0 2.5rem;
+    padding: 1.5rem 1.75rem;
+    border-radius: 16px;
+  }
+.single-post-content .story-cta-mid.story-cta-dark .dc-app-cta-title {
+    margin: 0 0 0.25rem;
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.4;
+    color: #fff !important;
+  }
+.single-post-content .story-cta-mid.story-cta-dark .dc-app-cta-description {
+    margin: 0;
+    font-size: 0.9375rem;
+    color: rgba(255, 255, 255, 0.72) !important;
+  }
+.story-cta-mid.story-cta-dark .dc-app-cta-btn.story-cta-btn-secondary {
+    background: transparent !important;
+    color: #fff !important;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+  }
+.story-cta-mid.story-cta-dark .dc-app-cta-btn.story-cta-btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.08) !important;
+  }
+
+/* ============================================
+   CODE BLOCKS WITH A HEADER (opt-in: <div class="dc-code">)
+   A slim bar with a label (JSON, Terminal, Prompt) and a Copy button
+   (js/code-copy.js), a cleaner monospace font, and soft syntax colors
+   for JSON and terminal commands. Prompts stay plain and wrap.
+   The older rules above force every token to one grey, so these use
+   higher specificity and !important to win inside .dc-code only.
+   ============================================ */
+.single-post-content .dc-code {
+    margin: 1.5rem 0 2rem;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #0f172a;
+    border: 1px solid #1e293b;
+}
+.single-post-content .dc-code-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 0.75rem 0.5rem 1.125rem;
+    background: #1e293b;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+}
+.single-post-content .dc-code-label {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #94a3b8;
+}
+.single-post-content .dc-code-copy {
+    padding: 0.25rem 0.625rem;
+    font: inherit;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #cbd5e1;
+    background: transparent;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+.single-post-content .dc-code-copy:hover { background: rgba(148, 163, 184, 0.12); color: #fff; }
+.single-post-content .dc-code-copy.copied { color: #86efac; border-color: rgba(134, 239, 172, 0.4); }
+.single-post-content .dc-code pre.wp-block-code {
+    margin: 0 !important;
+    padding: 1rem 1.125rem !important;
+    background: #0f172a !important;
+    border: none !important;
+    border-radius: 0 !important;
+}
+.single-post-content .dc-code pre.wp-block-code code {
+    font-family: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace !important;
+    font-size: 0.875rem !important;
+    line-height: 1.7 !important;
+    color: #e2e8f0 !important;
+    background: transparent !important;
+}
+.single-post-content .dc-code pre.wp-block-code code.language-plaintext { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif !important; font-size: 0.9375rem !important; line-height: 1.65 !important; }
+.single-post-content .dc-code pre code .token.property { color: #7dd3fc !important; }
+.single-post-content .dc-code pre code .token.string { color: #86efac !important; }
+.single-post-content .dc-code pre code .token.punctuation,
+.single-post-content .dc-code pre code .token.operator { color: #64748b !important; }
+.single-post-content .dc-code pre code .token.number,
+.single-post-content .dc-code pre code .token.boolean { color: #fca5a5 !important; }
+.single-post-content .dc-code pre code .token.function { color: #c4b5fd !important; }
+.single-post-content .dc-code pre code.language-bash .token.parameter,
+.single-post-content .dc-code pre code.language-bash .token.option { color: #fcd34d !important; }
+
+/* ============================================
+   INLINE CODE: neutral instead of red
+   Dark slate on light grey with a hairline border, in the same system
+   monospace as the code blocks. Red read as an error and clashed with
+   the blue accents. Code blocks (pre code) keep their own styles.
+   ============================================ */
+.single-post-content :not(pre) > code {
+    color: #1e293b;
+    background: #f1f5f9;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    border-radius: 5px;
+    padding: 0.125rem 0.375rem;
+    font-family: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+    font-size: 0.875em;
+}
+
+/* Keep the summary hover background inside the rounded corners of FAQ dropdowns */
+.single-post-content details { overflow: hidden; }
+
+/* Featured post: show the whole banner (no side cropping) on a blurred copy of itself */
+.featured-post-image-wrapper::before {
+    content: "";
+    position: absolute;
+    inset: -40px;
+    background: var(--featured-bg) center / cover no-repeat;
+    filter: blur(28px);
+    transform: scale(1.1);
+}
+.featured-post-image { object-fit: contain; }
+@media (max-width: 768px) {
+    .featured-post-image { min-height: 0; max-height: none; height: auto; display: block; }
+}

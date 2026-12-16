@@ -1,5 +1,183 @@
 [
   {
+    "id": 497,
+    "slug": "claude-mcp-how-to-use-mcp-with-claude-ai",
+    "title": "Claude MCP: how to connect MCP servers to Claude",
+    "date": "2026-12-16T12:00:00+02:00",
+    "modified": "2026-12-16T12:00:00+02:00",
+    "author_login": "janisbirznieksbute",
+    "author_id": 272016984,
+    "author_name": "Janis Birznieks-Bute",
+    "categories": [
+      "how-to",
+      "mcp"
+    ],
+    "category_names": [
+      "How-to",
+      "MCP"
+    ],
+    "tags": [],
+    "description": "Learn how to connect MCP servers to Claude: add remote connectors, install local servers in Claude Desktop, set up Claude Code, and fix common problems.",
+    "description_source": "custom",
+    "featured_image": "/blog/media/2026/12/claude-mcp-banner.jpg",
+    "featured_image_w": 2400,
+    "featured_image_h": 1260,
+    "toc": [
+      {
+        "id": "what-mcp-does-for-claude",
+        "text": "What MCP does for Claude",
+        "level": 2
+      },
+      {
+        "id": "how-mcp-works-hosts-clients-and-servers",
+        "text": "How MCP works: hosts, clients, and servers",
+        "level": 2
+      },
+      {
+        "id": "local-vs-remote-mcp-servers",
+        "text": "Local vs. remote MCP servers",
+        "level": 2
+      },
+      {
+        "id": "how-to-add-a-remote-mcp-server",
+        "text": "How to add a remote MCP server",
+        "level": 2
+      },
+      {
+        "id": "option-1-connect-from-the-plugins-page",
+        "text": "Option 1: Connect from the Plugins page",
+        "level": 3
+      },
+      {
+        "id": "option-2-add-a-custom-connector",
+        "text": "Option 2: Add a custom connector",
+        "level": 3
+      },
+      {
+        "id": "check-that-a-remote-server-worked",
+        "text": "Check that it worked",
+        "level": 3
+      },
+      {
+        "id": "how-to-add-a-local-mcp-server",
+        "text": "How to add a local MCP server",
+        "level": 2
+      },
+      {
+        "id": "option-1-install-a-desktop-extension",
+        "text": "Option 1: Install a desktop extension",
+        "level": 3
+      },
+      {
+        "id": "option-2-edit-the-claude-mcp-config-file",
+        "text": "Option 2: Edit the Claude MCP config file",
+        "level": 3
+      },
+      {
+        "id": "check-that-a-local-server-worked",
+        "text": "Check that it worked",
+        "level": 3
+      },
+      {
+        "id": "how-to-add-an-mcp-server-to-claude-code",
+        "text": "How to add an MCP server to Claude Code",
+        "level": 2
+      },
+      {
+        "id": "option-1-add-a-local-server",
+        "text": "Option 1: Add a local server",
+        "level": 3
+      },
+      {
+        "id": "option-2-add-a-remote-server",
+        "text": "Option 2: Add a remote server",
+        "level": 3
+      },
+      {
+        "id": "option-3-copy-your-claude-desktop-servers",
+        "text": "Option 3: Copy your Claude Desktop servers",
+        "level": 3
+      },
+      {
+        "id": "popular-claude-mcp-servers-to-start-with",
+        "text": "Popular Claude MCP servers to start with",
+        "level": 2
+      },
+      {
+        "id": "desktop-commander-one-claude-chat-for-all-your-computers-and-servers",
+        "text": "Desktop Commander: one Claude chat for all your computers and servers",
+        "level": 2
+      },
+      {
+        "id": "claude-mcp-not-working-fixes-for-common-problems",
+        "text": "Claude MCP not working? Fixes for common problems",
+        "level": 2
+      },
+      {
+        "id": "your-tool-doesnt-show-up",
+        "text": "Your tool doesn’t show up",
+        "level": 3
+      },
+      {
+        "id": "if-you-edited-the-config-file",
+        "text": "If you edited the config file",
+        "level": 3
+      },
+      {
+        "id": "claude-doesnt-use-the-tool",
+        "text": "Claude doesn’t use the tool",
+        "level": 3
+      },
+      {
+        "id": "claude-gets-slower-or-forgets-things",
+        "text": "Claude gets slower or forgets things",
+        "level": 3
+      },
+      {
+        "id": "is-claude-mcp-safe",
+        "text": "Is Claude MCP safe?",
+        "level": 2
+      },
+      {
+        "id": "frequently-asked-questions",
+        "text": "Frequently asked questions",
+        "level": 2
+      },
+      {
+        "id": "start-using-mcp-with-claude",
+        "text": "Start using MCP with Claude",
+        "level": 2
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is MCP in Claude?",
+        "a": "MCP (Model Context Protocol) is an open standard that Anthropic introduced to let Claude connect to outside tools and data. In the Claude app, MCP servers show up as connectors. The official MCP site has the full specification."
+      },
+      {
+        "q": "Is Claude MCP free?",
+        "a": "The protocol is free and open source, and so are many servers, like Desktop Commander MCP. Some servers belong to paid apps, so you may need an account with that service."
+      },
+      {
+        "q": "What’s the difference between MCP and Claude Code?",
+        "a": "Claude Code is Anthropic’s coding agent that runs in your terminal and IDE. MCP is the standard both Claude Code and Claude Desktop use to connect to extra tools. You can add MCP servers to Claude Code with claude mcp add."
+      },
+      {
+        "q": "Is MCP just JSON?",
+        "a": "Not quite. MCP messages are sent as JSON, and you configure servers in a JSON file. But MCP is a full protocol that defines how AI apps discover tools, call them, and get results back."
+      },
+      {
+        "q": "Can I use MCP with ChatGPT?",
+        "a": "Yes. ChatGPT supports MCP servers as apps, and you can add Remote Desktop Commander from ChatGPT’s app directory. Adding your own custom MCP server takes developer mode, which is available on ChatGPT Business, Enterprise, and Edu plans."
+      },
+      {
+        "q": "Can I use MCP on my phone?",
+        "a": "Yes, for remote servers. Connectors you add work in the Claude mobile app too. Local servers need your computer, but Remote Desktop Commander lets you reach it from your phone."
+      }
+    ],
+    "excerpt": "Give Claude new abilities: add MCP servers in the Claude app, Claude Desktop, and Claude Code, and fix common problems."
+  },
+  {
     "id": 855,
     "slug": "zettelkasten-obsidian",
     "title": "The Zettelkasten Method in Obsidian: A Practical Setup Guide",
@@ -2330,134 +2508,6 @@
       {
         "q": "Is there a cost to using Supabase MCP?",
         "a": "The MCP server itself is free. Standard Supabase pricing applies to your projects and any resources consumed."
-      }
-    ]
-  },
-  {
-    "id": 497,
-    "slug": "claude-mcp-how-to-use-mcp-with-claude-ai",
-    "title": "Claude and MCPs: How to Use MCP with Claude AI",
-    "date": "2026-01-19T10:58:28+02:00",
-    "modified": "2026-02-20T10:57:30+02:00",
-    "author_login": "rafaelpinheiro",
-    "author_id": 272016983,
-    "author_name": "Rafael Pinheiro",
-    "categories": [
-      "how-to",
-      "mcp"
-    ],
-    "category_names": [
-      "How-to",
-      "MCP"
-    ],
-    "tags": [],
-    "description": "Learn how to use Claude MCP (Model Context Protocol) to connect Claude AI to your files, terminal, and tools. Complete setup guide with practical examples.",
-    "description_source": "custom",
-    "featured_image": "/blog/media/2026/01/Screenshot-2026-01-19-at-11.07.06.png",
-    "featured_image_w": 1454,
-    "featured_image_h": 806,
-    "toc": [
-      {
-        "id": "key-takeaways",
-        "text": "Key Takeaways",
-        "level": 2
-      },
-      {
-        "id": "what-makes-mcp-different-from-regular-claude",
-        "text": "What Makes MCP Different from Regular Claude",
-        "level": 2
-      },
-      {
-        "id": "understanding-the-architecture-of-mcp",
-        "text": "Understanding the Architecture of MCP",
-        "level": 2
-      },
-      {
-        "id": "setting-up-mcp-with-claude-desktop",
-        "text": "Setting Up MCP with Claude Desktop",
-        "level": 2
-      },
-      {
-        "id": "popular-mcp-servers-compared",
-        "text": "Popular MCP Servers Compared",
-        "level": 2
-      },
-      {
-        "id": "install-desktop-commander-mcp",
-        "text": "Install Desktop Commander MCP",
-        "level": 3
-      },
-      {
-        "id": "desktop-commander-mcp-for-your-entire-machine",
-        "text": "Desktop Commander: MCP for Your Entire Machine",
-        "level": 2
-      },
-      {
-        "id": "practical-prompts-you-can-try",
-        "text": "Practical Prompts You Can Try",
-        "level": 2
-      },
-      {
-        "id": "exploring-a-new-codebase",
-        "text": "Exploring a new codebase",
-        "level": 3
-      },
-      {
-        "id": "organizing-files",
-        "text": "Organizing files",
-        "level": 3
-      },
-      {
-        "id": "setting-up-a-project",
-        "text": "Setting up a project",
-        "level": 3
-      },
-      {
-        "id": "debugging-an-error",
-        "text": "Debugging an error",
-        "level": 3
-      },
-      {
-        "id": "when-mcp-can-fail-silently",
-        "text": "When MCP Can Fail Silently",
-        "level": 2
-      },
-      {
-        "id": "beyond-the-basics-of-claude-and-mcps",
-        "text": "Beyond the Basics of Claude and MCPs",
-        "level": 2
-      },
-      {
-        "id": "frequently-asked-questions",
-        "text": "Frequently Asked Questions",
-        "level": 2
-      },
-      {
-        "id": "install-desktop-commander-mcp-1",
-        "text": "Install Desktop Commander MCP",
-        "level": 3
-      }
-    ],
-    "faq": [
-      {
-        "q": "Do I need Claude Pro to use MCP?",
-        "a": "No. MCP works with the free Claude Desktop application. However, Pro and higher tiers get additional features like remote MCP connections and higher usage limits."
-      },
-      {
-        "q": "Is MCP secure?",
-        "a": "MCP servers only have access to what you explicitly configure. The filesystem server only sees folders you specify. Desktop Commander only runs in directories you allow. That said, be cautious with third-party servers—Anthropic hasn't verified all community-created servers."
-      },
-      {
-        "q": "Can I use MCP with ChatGPT?",
-        "a": "MCP is an open standard, so technically yes. However, Claude Desktop has the most mature MCP support since Anthropic created the protocol. Other applications are adding support gradually."
-      },
-      {
-        "q": "Why isn't Claude using my MCP tools?",
-        "a": "Check your config file syntax, ensure paths are correct, and restart Claude Desktop. If issues persist, launch with --mcp-debug to see detailed logs."
-      },
-      {
-        "q": "What's the difference between MCP and Claude Code?",
-        "a": "Claude Code is Anthropic's CLI tool for developers. It supports MCP but is a separate product from Claude Desktop. Both can use MCP servers, but they're different interfaces for working with Claude."
       }
     ]
   },

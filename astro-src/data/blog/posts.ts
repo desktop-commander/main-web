@@ -12,6 +12,8 @@ export interface TocItem { id: string; text: string; level: number }
 export interface FaqItem { q: string; a: string }
 export interface BlogPost {
   id: number; slug: string; title: string; date: string; modified: string;
+  excerpt?: string; // optional custom card text; used instead of the opening words of the body
+  content_updated?: string; // set when the post was meaningfully revised: shows "Updated <date>" in the byline
   author_login: string; author_id: number; author_name: string;
   categories: string[]; category_names: string[]; tags: string[];
   description: string; description_source: string;
@@ -60,6 +62,7 @@ export function metaDescription(s: string): string {
 // Card/featured excerpt — mirrors get_the_excerpt() + wp_trim_words(). Strips the body
 // to text and returns the first `words` words with an ellipsis when truncated.
 export function excerptText(post: BlogPost, words = 20): string {
+  if (post.excerpt) return post.excerpt;
   const text = post.body
     .replace(/<[^>]+>/g, ' ')
     .replace(/&nbsp;/g, ' ')

@@ -17,10 +17,27 @@ const jsonLd: Record<string, unknown>[] = [articleGraph(post, author)];
 const faq = faqPage(post.faq);
 if (faq) jsonLd.push(faq);
 
-const dateStr = new Date(post.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+const fmt = (d: string) => new Date(d).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+const dateStr = fmt(post.date);
+// Show "Updated <date>" in the byline only for posts marked as meaningfully revised
+// (content_updated in posts.json). Bulk edits, like the Feb 2026 migration, change
+// "modified" too, so it can't be used on its own. Keep "modified" equal to this date.
+const isUpdated = !!post.content_updated;
+const modifiedStr = isUpdated ? fmt(post.content_updated) : '';
 const primaryCat = post.categories[0]
   ? { slug: post.categories[0], name: post.category_names[0] || post.categories[0] }
   : null;
+
+// BreadcrumbList structured data, matching the visible breadcrumb trail
+jsonLd.push({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Blog', item: `${ORIGIN}/blog/` },
+    ...(primaryCat ? [{ '@type': 'ListItem', position: 2, name: primaryCat.name, item: `${ORIGIN}/blog/category/${primaryCat.slug}/` }] : []),
+    { '@type': 'ListItem', position: primaryCat ? 3 : 2, name: post.title, item: permalink },
+  ],
+});
 
 const socialIcons: Record<string, string> = {
   linkedin: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.05-1.86-3.05-1.86 0-2.15 1.45-2.15 2.95v5.67H9.32V9h3.42v1.56h.05c.48-.9 1.64-1.86 3.37-1.86 3.6 0 4.27 2.37 4.27 5.46v6.29zM5.34 7.44a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>',
@@ -42,6 +59,8 @@ const authorBio = author?.bio || 'Writer and contributor to Desktop Commander Bl
   ogType="article"
   ogUrl={permalink}
   ogImage={post.featured_image}
+  ogImageWidth={post.featured_image_w || undefined}
+  ogImageHeight={post.featured_image_h || undefined}
   jsonLd={jsonLd}
   isPost={true}
   bodyClass="single single-post"
@@ -72,9 +91,15 @@ const authorBio = author?.bio || 'Writer and contributor to Desktop Commander Bl
         </nav>
 
         <h1 class="single-post-title">{post.title}</h1>
-        <div class="single-post-meta">
-          <span>{dateStr}</span>
-          <span>By <a href={authorUrl} class="author-link">{post.author_name}</a></span>
+        <div class="single-post-meta single-post-byline">
+          <a href={authorUrl} class="byline-author">
+            {author?.avatar_url && <img src={author.avatar_url} alt="" width="32" height="32" class="byline-avatar" decoding="async" />}
+            <span>By <span class="author-link">{post.author_name}</span></span>
+          </a>
+          <span class="byline-sep" aria-hidden="true">·</span>
+          {isUpdated
+            ? <span>Updated <time datetime={post.content_updated} title={`Published ${dateStr}`}>{modifiedStr}</time></span>
+            : <time datetime={post.date}>{dateStr}</time>}
         </div>
         {post.categories.length > 0 && (
           <div class="single-post-categories">
@@ -85,29 +110,32 @@ const authorBio = author?.bio || 'Writer and contributor to Desktop Commander Bl
         )}
       </header>
 
-      <div class="author-bio-section" data-pagefind-ignore>
-        <div class="author-bio-card">
-          <div class="author-bio-avatar">
-            {author?.avatar_url && <img src={author.avatar_url} alt={post.author_name} width="80" height="80" loading="lazy" />}
-          </div>
-          <div class="author-bio-content">
-            <h3 class="author-bio-name"><a href={authorUrl}>{post.author_name}</a></h3>
-            <p class="author-bio-description">{authorBio}</p>
-            {socials.length > 0 && (
-              <div class="author-socials author-socials--compact">
-                {socials.map((s) => (
-                  <a class={`author-social-link author-social-${s.k}`} href={s.url} target="_blank" rel="noopener noreferrer me" aria-label={s.label} set:html={socialIcons[s.k]} />
-                ))}
-              </div>
-            )}
-          </div>
-        </div>
-      </div>
-
       <div class="post-content-wrapper">
         <div class="single-post-content" set:html={post.body} />
         <aside class="toc-sidebar" id="toc-sidebar"></aside>
       </div>
+      <section class="author-bio-section author-bio-section--end" data-pagefind-ignore aria-label="About the author">
+        <div class="author-bio-card">
+          <div class="author-bio-avatar">
+            {author?.avatar_url && <img src={author.avatar_url} alt={post.author_name} width="64" height="64" loading="lazy" />}
+          </div>
+          <div class="author-bio-content">
+            <p class="author-bio-label">About the author</p>
+            <p class="author-bio-name"><a href={authorUrl}>{post.author_name}</a></p>
+            <p class="author-bio-description">{authorBio}</p>
+            <div class="author-bio-footer">
+              <a href={authorUrl} class="author-bio-more">More from {post.author_name.split(' ')[0]} →</a>
+              {socials.length > 0 && (
+                <div class="author-socials author-socials--compact">
+                  {socials.map((s) => (
+                    <a class={`author-social-link author-social-${s.k}`} href={s.url} target="_blank" rel="noopener noreferrer me" aria-label={s.label} set:html={socialIcons[s.k]} />
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
     </article>
   </main>
 </BlogLayout>
