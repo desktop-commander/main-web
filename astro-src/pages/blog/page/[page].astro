@@ -20,11 +20,11 @@ export function getStaticPaths() {
 
 const { gridPosts, current, totalPages } = Astro.props;
 const featured = posts[0];
-const description = 'Discover guides on MCP servers, AI automations, and local development. Expert tutorials from the Desktop Commander team to supercharge your AI workflow.';
+const description = site.description;
 const canonical = `https://desktopcommander.app/blog/page/${current}/`;
 ---
 <BlogLayout
-  title={`${site.name} | ${site.description}`}
+  title={`${site.name} – Page ${current}`}
   description={description}
   canonical={canonical}
   ogTitle={site.name}

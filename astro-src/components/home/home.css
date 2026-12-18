@@ -1741,3 +1741,12 @@ a.hx-card:hover,
     transform: none;
   }
 }
+
+/* While a nav dropdown is open, pause the hero animations underneath it.
+   Chrome otherwise repaints the moving layers below the menu on every hover,
+   which shows up as flicker in the menu. It also saves work while the menu is open. */
+body:has(.dc-nav .dc-mega:hover) .hx-hero *,
+body:has(.dc-nav .dc-mega:focus-within) .hx-hero *,
+body:has(.dc-nav .dc-mega[data-open="true"]) .hx-hero * {
+  animation-play-state: paused !important;
+}

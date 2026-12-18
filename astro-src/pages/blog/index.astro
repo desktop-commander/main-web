@@ -10,10 +10,10 @@ const remaining = posts.slice(1);
 const totalPages = Math.max(1, Math.ceil(remaining.length / PER));
 const gridPosts = remaining.slice(0, PER);
 
-const description = 'Discover guides on MCP servers, AI automations, and local development. Expert tutorials from the Desktop Commander team to supercharge your AI workflow.';
+const description = site.description;
 ---
 <BlogLayout
-  title={`${site.name} | ${site.description}`}
+  title={site.name}
   description={description}
   canonical="https://desktopcommander.app/blog/"
   ogTitle={site.name}

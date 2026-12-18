@@ -21,10 +21,11 @@ console.log(`Building with base path: ${base}`);
 // (10 -> 11 on 9 Nov 2026, 11 -> 12 on 23 Nov 2026: 46 names from the 13 Nov
 // builds came back, for that reason; 12 -> 13 on 9 Dec 2026: a rebuild right after
 // the Community stories deploy brought back 100 names that deploy had just dropped;
-// 13 -> 14 on 10 Dec 2026: the 8-webshops rebuild brought back 3 names dropped that morning).
+// 13 -> 14 on 10 Dec 2026: the 8-webshops rebuild brought back 3 names dropped that morning;
+// 14 -> 15 on 18 Dec 2026: the nav and blog listing rebuild brought back 4 names dropped on 11 Dec).
 // Client build: all JS and assets. Server build: only assetFileNames (that is
 // where Astro emits the CSS); its chunk naming must stay Astro's own.
-const HASHED = 'assets/[name].[hash:14]';
+const HASHED = 'assets/[name].[hash:15]';
 const assetNames = {
   name: 'dc-asset-names',
   hooks: {

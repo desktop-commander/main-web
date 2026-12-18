@@ -251,6 +251,27 @@ const { hideCta = false } = Astro.props;
   /* Last mega-menu (Resources): break out of <li> positioning and align to nav container */
   .dc-mega:last-child { position: static; }
   .dc-mega:last-child > .dc-mega__panel { left: auto; right: 0; }
+  /* Smoother hover: a short delay before closing, its own paint layer so the
+     blurred nav bar doesn't repaint on every hover, and an invisible bridge over
+     the gap between the Resources trigger and its panel. */
+  .dc-mega__panel {
+    will-change: opacity, transform;
+    isolation: isolate;
+    transition: opacity 180ms ease 100ms, transform 180ms ease 100ms, visibility 0s linear 280ms;
+  }
+  .dc-mega:hover > .dc-mega__panel,
+  .dc-mega:focus-within > .dc-mega__panel,
+  .dc-mega[data-open="true"] > .dc-mega__panel {
+    transition: opacity 180ms ease, transform 180ms ease, visibility 0s;
+  }
+  .dc-mega:last-child > .dc-mega__panel::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 100%;
+    height: 16px;
+  }
 </style>
 
 <script>

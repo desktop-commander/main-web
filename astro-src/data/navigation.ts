@@ -107,15 +107,15 @@ export const resourcesMenu: MegaMenu = {
         {
           label: 'Help center',
           href: '/help/',
-          description: 'Setup, devices, billing and troubleshooting',
+          description: 'Setup, devices, billing, and troubleshooting',
         },
-        { label: 'All articles', href: '/blog/' },
+        { label: 'Blog', href: '/blog/' },
         { label: 'Prompt Library', href: '/library/prompts/' },
         { label: 'MCP server', href: '/mcp/' },
       ],
     },
     {
-      heading: 'Popular guides',
+      heading: 'Popular reads',
       links: [
         { label: 'Best MCP servers', href: '/blog/best-mcp-servers/' },
         { label: 'What is an MCP server?', href: '/blog/what-is-an-mcp-server-and-how-it-works-in-plain-english/' },
@@ -143,7 +143,6 @@ export const resourcesMenu: MegaMenu = {
       ],
     },
   ],
-  footer: { label: 'View all guides →', href: '/blog/' },
 };
 
 // ---------------------------------------------------------------------------

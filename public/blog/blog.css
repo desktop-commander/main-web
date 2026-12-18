@@ -4285,7 +4285,7 @@ button.dc-mega-trigger {
 }
 
 /* Hide mega-menus entirely on narrow screens (mobile drawer takes over) */
-@media (max-width: 1024px) {
+@media (max-width: 1023px) {
     .dc-mega {
         display: none;
     }
@@ -5132,4 +5132,113 @@ pre.wp-block-code, pre.wp-block-code code {
 .single-post-content .story-cta-mid.story-cta-btncol .dc-app-cta-title { margin-bottom: 0.375rem; }
 @media (max-width: 640px) {
     .story-cta-mid.story-cta-btncol .story-cta-actions { width: 100%; }
+}
+
+/* Mega-menu hover fixes (2026-12-18): invisible bridge over the gap between
+   the trigger and the panel, a short close delay, and its own paint layer so
+   the blurred nav bar doesn't repaint on every hover. */
+.dc-mega {
+    will-change: opacity, transform;
+    transition: opacity 0.15s ease 0.1s, transform 0.15s ease 0.1s, visibility 0s linear 0.25s;
+}
+.dc-has-mega:hover .dc-mega,
+.dc-has-mega:focus-within .dc-mega,
+.dc-has-mega.dc-mega-open .dc-mega {
+    transition: opacity 0.15s ease, transform 0.15s ease, visibility 0s;
+}
+.dc-mega::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -10px;
+    height: 10px;
+}
+/* Resources sits further below its trigger, so its bridge is taller */
+.dc-mega-resources::before {
+    top: -24px;
+    height: 24px;
+}
+
+/* Topic filter pills on the blog listing (2026-12-18) */
+.category-filter-section {
+    gap: 0.5rem;
+}
+.category-filter-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.4375rem 0.9375rem;
+    border: 1px solid rgba(15, 23, 42, 0.1);
+    border-radius: 999px;
+    background: #ffffff;
+    color: #475569;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.25;
+    transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+.category-filter-link:hover {
+    color: #0f172a;
+    border-color: rgba(15, 23, 42, 0.25);
+}
+.category-filter-link.active {
+    background: #0f172a;
+    border-color: #0f172a;
+    color: #ffffff;
+    text-decoration: none;
+}
+.category-filter-link:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+}
+@media (max-width: 768px) {
+    .category-filter-section {
+        gap: 0.5rem;
+    }
+    .category-filter-link {
+        padding: 0.375rem 0.8125rem;
+        font-size: 0.875rem;
+    }
+}
+
+/* Page navigation matches the topic pills (2026-12-18) */
+.pagination {
+    gap: 0.5rem;
+    align-items: center;
+}
+.pagination a,
+.pagination span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.5rem;
+    height: 2.5rem;
+    padding: 0 0.9375rem;
+    box-sizing: border-box;
+    background: #ffffff;
+    border: 1px solid rgba(15, 23, 42, 0.1);
+    border-radius: 999px;
+    color: #475569;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1;
+    transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+.pagination a:hover {
+    background: #ffffff;
+    color: #0f172a;
+    border-color: rgba(15, 23, 42, 0.25);
+}
+.pagination .current {
+    background: #0f172a;
+    border-color: #0f172a;
+    color: #ffffff;
+}
+.pagination a:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+}
+.pagination .page-numbers:not(.prev):not(.next) {
+    width: 2.5rem;
+    padding: 0;
 }
