@@ -1,5 +1,111 @@
 [
   {
+    "id": 282,
+    "slug": "what-is-an-mcp-server-and-how-it-works-in-plain-english",
+    "title": "What is an MCP server? Meaning, examples, and how it works",
+    "date": "2026-12-18T12:00:00+02:00",
+    "modified": "2026-12-18T12:00:00+02:00",
+    "author_login": "janisbirznieksbute",
+    "author_id": 272016984,
+    "author_name": "Jānis Birznieks-Bute",
+    "categories": [
+      "mcp"
+    ],
+    "category_names": [
+      "MCP"
+    ],
+    "tags": [],
+    "description": "What is an MCP server? A plain-English guide to what it means, how it works, real examples, and how to try one free on your own computer.",
+    "description_source": "custom",
+    "featured_image": "/blog/media/2026/12/what-is-an-mcp-server-banner.jpg",
+    "featured_image_w": 2400,
+    "featured_image_h": 1260,
+    "toc": [
+      {
+        "id": "mcp-server-meaning-in-plain-english",
+        "text": "MCP server meaning in plain English",
+        "level": 2
+      },
+      {
+        "id": "how-an-mcp-server-works",
+        "text": "How an MCP server works",
+        "level": 2
+      },
+      {
+        "id": "a-real-example-organizing-a-downloads-folder",
+        "text": "A real example: organizing a Downloads folder",
+        "level": 3
+      },
+      {
+        "id": "what-a-server-can-offer-tools-resources-and-prompts",
+        "text": "What a server can offer: tools, resources, and prompts",
+        "level": 3
+      },
+      {
+        "id": "local-vs-remote-mcp-servers",
+        "text": "Local vs. remote MCP servers",
+        "level": 3
+      },
+      {
+        "id": "mcp-server-vs-api",
+        "text": "MCP server vs. API",
+        "level": 2
+      },
+      {
+        "id": "mcp-server-examples",
+        "text": "MCP server examples",
+        "level": 2
+      },
+      {
+        "id": "which-ai-apps-can-use-mcp-servers",
+        "text": "Which AI apps can use MCP servers",
+        "level": 2
+      },
+      {
+        "id": "mcp-server-security-what-to-check-before-you-install-one",
+        "text": "MCP server security: what to check before you install one",
+        "level": 2
+      },
+      {
+        "id": "try-an-mcp-server-in-your-browser",
+        "text": "Try an MCP server in your browser",
+        "level": 2
+      },
+      {
+        "id": "mcp-server-faqs",
+        "text": "MCP server FAQs",
+        "level": 2
+      }
+    ],
+    "faq": [
+      {
+        "q": "Is an MCP server a real server?",
+        "a": "Not in the usual sense. “Server” describes its role: it serves tools and data to an AI app. A normal web server handles many visitors, while an MCP server usually works for one AI app. Many run on your own computer and start when your AI app opens. Others are hosted online."
+      },
+      {
+        "q": "What does MCP stand for in AI?",
+        "a": "MCP stands for Model Context Protocol. It’s an open standard that lets AI models connect to outside tools and data in one consistent way. Anthropic created it in 2024, and the Agentic AI Foundation, part of the Linux Foundation, now looks after it."
+      },
+      {
+        "q": "Can ChatGPT use MCP servers?",
+        "a": "Yes. ChatGPT on the web connects to remote MCP servers, which it saves as plugins, and the ChatGPT desktop app can also run local servers. With Remote Desktop Commander, ChatGPT can also work with files on your own computer."
+      },
+      {
+        "q": "Do you need to know how to code to use an MCP server?",
+        "a": "No. In Claude Desktop, many servers install from the Plugins tab in a few clicks. After that, you talk to the AI in plain language. Building your own MCP server does take coding."
+      },
+      {
+        "q": "Are MCP servers free?",
+        "a": "Many are. Most open-source servers are free to use. Hosted servers may need an account or a paid plan. Check each server’s pricing page before you connect it."
+      },
+      {
+        "q": "Can I build my own MCP server?",
+        "a": "Yes. The official MCP project offers developer kits for TypeScript, Python, and other languages. Start with the MCP documentation to see how servers are structured."
+      }
+    ],
+    "excerpt": "A plain-English guide to MCP servers: what they are, how they work, and which ones to try first."
+  },
+  {
     "id": 497,
     "slug": "claude-mcp-how-to-use-mcp-with-claude-ai",
     "title": "Claude MCP: how to connect MCP servers to Claude",
@@ -7,7 +113,7 @@
     "modified": "2026-12-16T12:00:00+02:00",
     "author_login": "janisbirznieksbute",
     "author_id": 272016984,
-    "author_name": "Janis Birznieks-Bute",
+    "author_name": "Jānis Birznieks-Bute",
     "categories": [
       "how-to",
       "mcp"
@@ -3724,116 +3830,6 @@
         "a": "Unlike traditional software, most MCP hosting providers don't offer money-back guarantees. However, most official MCP servers are open-source and free to use locally. The best risk-free option is to start with open-source servers hosted locally or use free remote endpoints before investing in hosting infrastructure."
       }
     ]
-  },
-  {
-    "id": 282,
-    "slug": "what-is-an-mcp-server-and-how-it-works-in-plain-english",
-    "title": "What is an MCP server and how it works (in plain English)",
-    "date": "2025-10-28T09:55:44+02:00",
-    "modified": "2026-02-20T10:57:55+02:00",
-    "author_login": "karlina",
-    "author_id": 272016979,
-    "author_name": "Karlina Sara Rozkalne",
-    "categories": [
-      "mcp"
-    ],
-    "category_names": [
-      "MCP"
-    ],
-    "tags": [],
-    "description": "Discover what an MCP server is, how it works, and best MCP servers and clients you should use in 2025/2026.",
-    "description_source": "excerpt",
-    "featured_image": "/blog/media/2025/11/blog-what-is-mcp.png",
-    "featured_image_w": 1200,
-    "featured_image_h": 675,
-    "toc": [
-      {
-        "id": "key-takeaways",
-        "text": "Key takeaways",
-        "level": 2
-      },
-      {
-        "id": "what-does-an-mcp-server-actually-do",
-        "text": "What does an MCP server actually do?",
-        "level": 2
-      },
-      {
-        "id": "how-does-an-mcp-server-work-example-included",
-        "text": "How does an MCP server work (example included)",
-        "level": 2
-      },
-      {
-        "id": "the-client-server-protocol-distinction",
-        "text": "The client-server-protocol distinction",
-        "level": 3
-      },
-      {
-        "id": "local-vs-remote-mcp-servers",
-        "text": "Local vs remote MCP servers",
-        "level": 3
-      },
-      {
-        "id": "what-this-means-for-you",
-        "text": "What this means for you",
-        "level": 3
-      },
-      {
-        "id": "install-desktop-commander-mcp",
-        "text": "Install Desktop Commander MCP",
-        "level": 3
-      },
-      {
-        "id": "12-mcp-marketplaces-and-directories-to-find-mcp-servers",
-        "text": "12 MCP marketplaces and directories to find MCP servers",
-        "level": 3
-      },
-      {
-        "id": "best-mcp-servers-and-clients",
-        "text": "Best MCP servers and clients",
-        "level": 2
-      },
-      {
-        "id": "best-mcp-servers-2025-and-2026",
-        "text": "Best MCP servers (2025 and 2026)",
-        "level": 3
-      },
-      {
-        "id": "best-mcp-clients-for-developers",
-        "text": "Best MCP clients for developers",
-        "level": 3
-      },
-      {
-        "id": "easy-mcp-server-setup-guide-for-devs-and-general-users-quick-start",
-        "text": "Easy MCP server setup guide for devs and general users (quick start)",
-        "level": 2
-      },
-      {
-        "id": "how-is-desktop-commander-different-than-most-mcp-servers",
-        "text": "How is Desktop Commander different than most MCP servers",
-        "level": 2
-      },
-      {
-        "id": "final-thoughts",
-        "text": "Final thoughts",
-        "level": 2
-      },
-      {
-        "id": "faq",
-        "text": "FAQ",
-        "level": 2
-      },
-      {
-        "id": "further-resources",
-        "text": "Further resources",
-        "level": 2
-      },
-      {
-        "id": "install-desktop-commander-mcp-1",
-        "text": "Install Desktop Commander MCP",
-        "level": 3
-      }
-    ],
-    "faq": []
   },
   {
     "id": 236,

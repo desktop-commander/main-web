@@ -5090,3 +5090,46 @@ pre.wp-block-code, pre.wp-block-code code {
 @media (max-width: 768px) {
     .featured-post-image { min-height: 0; max-height: none; height: auto; display: block; }
 }
+
+/* Opt-in frame for flat screenshots (same look as images in community stories) */
+.single-post-content figure.dc-framed img {
+    box-sizing: border-box;
+    padding: 6px;
+    background: #fff;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    border-radius: 12px;
+}
+
+/* Numbered steps: semibold blue numbers so readers can keep their place */
+.single-post-content ol > li::marker {
+    color: #2563eb;
+    font-weight: 600;
+}
+.single-post-content details.mobile-toc ol > li::marker { content: none; }
+
+/* CTA box with two buttons stacked on the right (opt-in: add .story-cta-btncol) */
+.story-cta-mid.story-cta-btncol .story-cta-actions {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    flex-shrink: 0;
+}
+.story-cta-mid.story-cta-btncol .story-cta-actions .dc-app-cta-btn { justify-content: center; }
+@media (max-width: 640px) {
+    .story-cta-mid.story-cta-btncol .dc-app-cta-inner { flex-direction: column; align-items: stretch; }
+}
+/* Even spacing for the stacked-buttons box: same padding on every side,
+   equal button heights (the outlined button's border no longer adds 2px), 12px between buttons */
+.dc-app-cta.story-cta-mid.story-cta-dark.story-cta-btncol { padding: 1.75rem; }
+.story-cta-mid.story-cta-btncol .dc-app-cta-inner { gap: 2rem; }
+.story-cta-mid.story-cta-btncol .story-cta-actions { gap: 0.75rem; width: 13.5rem; }
+.single-post-content .story-cta-mid.story-cta-btncol .dc-app-cta-btn {
+    box-sizing: border-box;
+    border: 1px solid transparent;
+    min-height: 2.875rem;
+}
+.story-cta-mid.story-cta-dark.story-cta-btncol .dc-app-cta-btn.story-cta-btn-secondary { border-color: rgba(255, 255, 255, 0.35); }
+.single-post-content .story-cta-mid.story-cta-btncol .dc-app-cta-title { margin-bottom: 0.375rem; }
+@media (max-width: 640px) {
+    .story-cta-mid.story-cta-btncol .story-cta-actions { width: 100%; }
+}

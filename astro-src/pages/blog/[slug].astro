@@ -101,13 +101,6 @@ const authorBio = author?.bio || 'Writer and contributor to Desktop Commander Bl
             ? <span>Updated <time datetime={post.content_updated} title={`Published ${dateStr}`}>{modifiedStr}</time></span>
             : <time datetime={post.date}>{dateStr}</time>}
         </div>
-        {post.categories.length > 0 && (
-          <div class="single-post-categories">
-            {post.categories.map((slug, i) => (
-              <a href={`/blog/category/${slug}/`} class="post-category-tag single-category-tag">{post.category_names[i] || slug}</a>
-            ))}
-          </div>
-        )}
       </header>
 
       <div class="post-content-wrapper">
