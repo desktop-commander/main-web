@@ -1,5 +1,127 @@
 [
   {
+    "id": 325,
+    "slug": "best-mcp-servers",
+    "title": "The 20 best MCP servers for 2027",
+    "date": "2026-12-23T12:00:00+02:00",
+    "modified": "2026-12-23T12:00:00+02:00",
+    "author_login": "janisbirznieksbute",
+    "author_id": 272016984,
+    "author_name": "Jānis Birznieks-Bute",
+    "categories": [
+      "mcp"
+    ],
+    "category_names": [
+      "MCP"
+    ],
+    "tags": [],
+    "description": "Our picks of the top MCP servers for 2027, chosen by real use: Notion, Slack, GitHub, and more. Free and remote options for Claude, ChatGPT, and Cursor.",
+    "description_source": "custom",
+    "featured_image": "/blog/media/2026/12/best-mcp-servers-banner.jpg",
+    "featured_image_w": 2400,
+    "featured_image_h": 1260,
+    "toc": [
+      {
+        "id": "how-we-picked-these-servers",
+        "text": "How we picked these servers",
+        "level": 2
+      },
+      {
+        "id": "the-top-mcp-servers-at-a-glance",
+        "text": "The top MCP servers at a glance",
+        "level": 2
+      },
+      {
+        "id": "productivity-communication",
+        "text": "Best MCP servers for productivity",
+        "level": 2
+      },
+      {
+        "id": "best-mcp-servers-for-communication",
+        "text": "Best MCP servers for communication",
+        "level": 2
+      },
+      {
+        "id": "best-mcp-servers-for-sales-and-business",
+        "text": "Best MCP servers for sales and business",
+        "level": 2
+      },
+      {
+        "id": "development-version-control",
+        "text": "Best MCP servers for coding and data",
+        "level": 2
+      },
+      {
+        "id": "search-research",
+        "text": "Best MCP servers for marketing and research",
+        "level": 2
+      },
+      {
+        "id": "best-mcp-servers-for-design-and-creative-work",
+        "text": "Best MCP servers for design and creative work",
+        "level": 2
+      },
+      {
+        "id": "file-system-operations",
+        "text": "Best MCP servers for your computer, files, and terminal",
+        "level": 2
+      },
+      {
+        "id": "awesome-mcp-servers-for-specific-roles",
+        "text": "Awesome MCP servers for specific roles",
+        "level": 2
+      },
+      {
+        "id": "best-mcp-servers-for-different-clients",
+        "text": "Best MCP servers by app",
+        "level": 2
+      },
+      {
+        "id": "how-many-mcp-servers-to-connect-and-how-to-stay-safe",
+        "text": "How many MCP servers to connect, and how to stay safe",
+        "level": 2
+      },
+      {
+        "id": "where-to-find-more-mcp-servers",
+        "text": "Where to find more MCP servers",
+        "level": 2
+      },
+      {
+        "id": "faq",
+        "text": "FAQ",
+        "level": 2
+      }
+    ],
+    "faq": [
+      {
+        "q": "What are the most popular MCP servers?",
+        "a": "It depends on how you count. By weekly downloads, Playwright leads by far, at more than 10 million. In Claude’s and ChatGPT’s directories, Google Drive and email apps like Gmail and Outlook sit near the top. In published lists, Notion leads: 27 of the 32 we checked include it, followed by GitHub and Context7."
+      },
+      {
+        "q": "Are there free MCP servers?",
+        "a": "Yes, most are free. Open-source servers like Playwright, Filesystem, and Desktop Commander MCP cost nothing to run. Official remote servers like Notion, HubSpot, and Canva come with your plan for that app. Firecrawl, Context7, Exa, and Supabase have free tiers, then charge by usage."
+      },
+      {
+        "q": "What are the best MCP servers for Claude Code?",
+        "a": "Context7, GitHub, and Playwright cover most needs. Add Chrome DevTools for debugging and Serena for large codebases. You don’t need file or terminal servers, because Claude Code has those built in."
+      },
+      {
+        "q": "Can I use MCP servers with ChatGPT?",
+        "a": "Yes. ChatGPT adds remote MCP servers as plugins from its plugin directory. To let ChatGPT work on your own computer, use a remote option like Remote Desktop Commander."
+      },
+      {
+        "q": "What’s the difference between local and remote MCP servers?",
+        "a": "A local server runs on your computer. You usually start it with a command like npx, and it often needs an API key in a config file. A remote server is hosted by the vendor: you add its URL and sign in. Remote is quicker to set up, while local is the way to reach your own files and terminal."
+      },
+      {
+        "q": "Are MCP servers safe?",
+        "a": "They’re as safe as the access you give them. Stick to official or well-maintained servers, start read-only, scope your tokens, and check what the agent does before you approve it. Avoid archived servers, since they no longer get security fixes."
+      }
+    ],
+    "content_updated": "2026-12-23T12:00:00+02:00",
+    "excerpt": "The 20 MCP servers worth connecting to Claude, ChatGPT, and other AI tools, picked by real use and sorted by the work you do."
+  },
+  {
     "id": 282,
     "slug": "what-is-an-mcp-server-and-how-it-works-in-plain-english",
     "title": "What is an MCP server? Meaning, examples, and how it works",
@@ -3681,153 +3803,6 @@
       {
         "q": "How can I automate CSV file processing without writing code?",
         "a": "You can use AI-powered tools, like Desktop Commander, that can connect to AI clients like Claude Desktop. You can then use natural language commands like \"analyze this CSV file\" or \"make a dashboard with top insights from this CSV file,\" and Claude will automatically provide you analysis through Desktop Commander."
-      }
-    ]
-  },
-  {
-    "id": 325,
-    "slug": "best-mcp-servers",
-    "title": "The 22 best MCP servers (2025 and 2026)",
-    "date": "2025-11-25T17:56:08+02:00",
-    "modified": "2026-02-20T10:57:53+02:00",
-    "author_login": "karlina",
-    "author_id": 272016979,
-    "author_name": "Karlina Sara Rozkalne",
-    "categories": [
-      "mcp"
-    ],
-    "category_names": [
-      "MCP"
-    ],
-    "tags": [],
-    "description": "Discover the 22 best MCP servers for Claude, Cursor, and AI coding assistants. Complete guide with installation, features, and real use cases for 2025-2026.",
-    "description_source": "custom",
-    "featured_image": "/blog/media/2025/11/blog-hero-mcp-servers.png",
-    "featured_image_w": 1200,
-    "featured_image_h": 675,
-    "toc": [
-      {
-        "id": "top-mcp-servers-by-category",
-        "text": "Top MCP servers by category",
-        "level": 2
-      },
-      {
-        "id": "development-version-control",
-        "text": "Development &amp; version control",
-        "level": 3
-      },
-      {
-        "id": "productivity-communication",
-        "text": "Productivity &amp; communication",
-        "level": 3
-      },
-      {
-        "id": "data-database",
-        "text": "Data &amp; database",
-        "level": 3
-      },
-      {
-        "id": "file-system-operations",
-        "text": "File &amp; system operations",
-        "level": 3
-      },
-      {
-        "id": "install-desktop-commander-mcp",
-        "text": "Install Desktop Commander MCP",
-        "level": 3
-      },
-      {
-        "id": "search-research",
-        "text": "Search &amp; research",
-        "level": 3
-      },
-      {
-        "id": "maps-location",
-        "text": "Maps &amp; location",
-        "level": 3
-      },
-      {
-        "id": "cloud-infrastructure",
-        "text": "Cloud &amp; infrastructure",
-        "level": 3
-      },
-      {
-        "id": "awesome-mcp-servers-for-specific-roles",
-        "text": "Awesome MCP servers for specific roles",
-        "level": 2
-      },
-      {
-        "id": "developers",
-        "text": "Developers",
-        "level": 3
-      },
-      {
-        "id": "data-analysts",
-        "text": "Data analysts",
-        "level": 3
-      },
-      {
-        "id": "devops",
-        "text": "DevOps",
-        "level": 3
-      },
-      {
-        "id": "knowledge-workers",
-        "text": "Knowledge workers",
-        "level": 3
-      },
-      {
-        "id": "best-mcp-servers-for-different-clients",
-        "text": "Best MCP servers for different clients",
-        "level": 2
-      },
-      {
-        "id": "claude-desktop",
-        "text": "Claude Desktop",
-        "level": 3
-      },
-      {
-        "id": "cursor",
-        "text": "Cursor",
-        "level": 3
-      },
-      {
-        "id": "claude-code-vs-code-agents",
-        "text": "Claude Code / VS Code Agents",
-        "level": 3
-      },
-      {
-        "id": "conclusion",
-        "text": "Conclusion",
-        "level": 2
-      },
-      {
-        "id": "install-desktop-commander-mcp-1",
-        "text": "Install Desktop Commander MCP",
-        "level": 3
-      },
-      {
-        "id": "faq",
-        "text": "FAQ",
-        "level": 2
-      }
-    ],
-    "faq": [
-      {
-        "q": "Which MCP servers work with Claude?",
-        "a": "All MCP servers work with Claude Desktop through local configuration or one-click desktop extensions (.mcpb files). Claude on the web (claude.ai) requires a paid plan (Pro, Max, Team, or Enterprise) to connect to remote MCP servers through the Integrations feature. Some of the best Claude MCP servers include GitHub, Filesystem, Desktop Commander, Notion, Supabase, and Brave Search, depending on whether you're coding, researching, or writing."
-      },
-      {
-        "q": "What are the most popular MCP servers?",
-        "a": "According to the MCP servers' GitHub rankings (stars and community usage), here are the most popular ones: Playwright MCP Server GitHub MCP Server Filesystem MCP Server Notion MCP Server PostgreSQL MCP Server Brave Search MCP Server Slack MCP Server Google Drive MCP Server Docker MCP Server Supabase MCP Server"
-      },
-      {
-        "q": "Where can I find reviews of the best MCP server hosts?",
-        "a": "Find reviews of the best MCP server hosts on MCP server registries: MCP.so: Comprehensive server index with over 3,000 MCP servers and quality ratings. Smithery: Resource listing over 2,200 servers with automated installation guides. ClaudeMCP.com: Curated directory of the best and most popular Claude MCP servers. MCP Market: Top 100 MCP servers leaderboard ranked by GitHub stars. Official GitHub: The official MCP servers repository with community feedback. These platforms provide: Server descriptions and use cases Installation instructions Community ratings and reviews GitHub star counts and activity metrics Compatibility information For hosting provider reviews, check specialized sites like mcpevals.io and HostAdvice that evaluate MCP's hosting infrastructure."
-      },
-      {
-        "q": "Which MCP server providers offer free trials or money-back guarantees?",
-        "a": "Unlike traditional software, most MCP hosting providers don't offer money-back guarantees. However, most official MCP servers are open-source and free to use locally. The best risk-free option is to start with open-source servers hosted locally or use free remote endpoints before investing in hosting infrastructure."
       }
     ]
   },

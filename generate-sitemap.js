@@ -27,6 +27,30 @@ const BASE_URL = 'https://desktopcommander.app';
 const DOCS_DIR = path.join(__dirname, 'docs');
 const ROBOTS_PATH = path.join(__dirname, 'public/robots.txt');
 const JOBS_PATH = path.join(__dirname, 'src/data/jobs.json');
+const BLOG_POSTS_PATH = path.join(__dirname, 'astro-src/data/blog/posts.json');
+
+/**
+ * Blog lastmod comes from the post's own `modified` date in posts.json, not the
+ * file's mtime: every build rewrites all of docs/, so mtime would give every page
+ * the same date and Google would ignore it. /blog/ gets the newest post's date.
+ */
+function loadBlogLastmods() {
+  const map = new Map();
+  try {
+    const posts = JSON.parse(fs.readFileSync(BLOG_POSTS_PATH, 'utf8'));
+    let newest = '';
+    for (const p of posts) {
+      const d = String(p.content_updated || p.modified || p.date || '').slice(0, 10);
+      if (!p.slug || !/^\d{4}-\d{2}-\d{2}$/.test(d)) continue;
+      map.set(`/blog/${p.slug}/`, d);
+      if (d > newest) newest = d;
+    }
+    if (newest) map.set('/blog/', newest);
+  } catch (e) {
+    console.warn(`Blog lastmod: could not read posts.json (${e.message}); falling back to file dates`);
+  }
+  return map;
+}
 
 /** Parse `Disallow:` paths from robots.txt (global `User-agent: *` block). */
 function parseDisallowPaths(robotsText) {
@@ -101,6 +125,7 @@ function generate() {
   const disallow = parseDisallowPaths(robotsText);
   console.log(`robots.txt: ${disallow.size} Disallow paths loaded`);
 
+  const blogLastmods = loadBlogLastmods();
   const astroEntries = [];
   let astroScanned = 0, skippedDisallow = 0, skippedNoindex = 0, skipped404 = 0;
   for (const htmlPath of walkIndexHtml(DOCS_DIR)) {
@@ -113,7 +138,7 @@ function generate() {
     // SEO #14b: drop /library/ — duplicate of /library/prompts/ (canonical hub).
     if (urlPath === '/library/') { skippedDisallow++; continue; }
 
-    const lastmod = fs.statSync(htmlPath).mtime.toISOString().split('T')[0];
+    const lastmod = blogLastmods.get(urlPath) || fs.statSync(htmlPath).mtime.toISOString().split('T')[0];
     const { priority, changefreq } = priorityFor(urlPath);
     astroEntries.push({ loc: `${BASE_URL}${urlPath}`, lastmod, priority, changefreq });
   }

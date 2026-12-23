@@ -35,7 +35,7 @@ export function personNode(author?: Author) {
   if (!author) return undefined;
   const url = `${HOME}author/${author.login}/`;
   const node: Record<string, unknown> = { '@type': 'Person', '@id': `${url}#person`, name: author.display_name, url };
-  if (author.avatar_url) node.image = { '@type': 'ImageObject', url: author.avatar_url, width: 400, height: 400 };
+  if (author.avatar_url) node.image = { '@type': 'ImageObject', url: abs(author.avatar_url), width: 400, height: 400 };
   if (author.bio) node.description = author.bio;
   const sameAs = [author.linkedin, author.x_url, author.github].filter(Boolean);
   if (sameAs.length) node.sameAs = sameAs;
@@ -54,7 +54,14 @@ export function articleGraph(post: BlogPost, author?: Author) {
     dateModified: post.modified,
     mainEntityOfPage: permalink,
     author: personNode(author),
-    publisher: { '@type': 'Organization', name: site.name, url: HOME },
+    // Publisher = the company, matching the homepage Organization node (@id), with its logo inline.
+    publisher: {
+      '@type': 'Organization',
+      '@id': `${ORIGIN}/#organization`,
+      name: 'Desktop Commander',
+      url: `${ORIGIN}/`,
+      logo: { '@type': 'ImageObject', url: `${ORIGIN}/favicon-512x512.png`, width: 512, height: 512 },
+    },
     wordCount: wordCount(post.body),
   };
   if (post.featured_image) {
