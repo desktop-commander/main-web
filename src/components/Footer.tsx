@@ -30,6 +30,7 @@ const Footer = () => {
       links: [
         { label: 'Install', href: INSTALL_HREF },
         { label: 'MCP Server', href: '/mcp/' },
+        { label: 'Context Commander', href: '/context-commander/' },
         { label: 'Manage devices', href: 'https://mcp.desktopcommander.app/', external: true },
         { label: 'Status', href: 'https://status.desktopcommander.app/', external: true },
         { label: 'Prompt Library', href: '/library/prompts/' },
