@@ -3,8 +3,8 @@ import Layout from '../../layouts/Layout.astro';
 import { SITE_ORIGIN } from '../../data/schema';
 import '../../components/home/home.css';
 
-// The help article covers ChatGPT, Claude and other apps. Switch to the
-// ChatGPT directory link once Context Commander's listing URL is known.
+const CHATGPT_URL = 'https://chatgpt.com/plugins/plugin_asdk_app_6b17f7e2dae8819196dbe5c1809802cc';
+// Claude and other AI apps add it as a custom connector; the help article has the steps.
 const CONNECT_URL = '/help/context-commander/connect-context-commander/';
 
 const title = 'Context Commander — Pick up where you left off';
@@ -74,10 +74,10 @@ const steps = [
             <h1>Pick up where<br class="cc-desktop-break"/> <span>you left off.</span></h1>
             <p class="cc-lead">Your AI chat ends. Your project doesn’t. Save the decisions, progress and next steps that matter, then pick up in a new conversation — even in another compatible AI app.</p>
             <div class="cc-actions">
-              <a class="cc-button" href={CONNECT_URL}>Connect it to your AI app <span aria-hidden="true">→</span></a>
+              <a class="cc-button" href={CHATGPT_URL} target="_blank" rel="noopener noreferrer">Add to ChatGPT <span aria-hidden="true">→</span></a>
               <a href="#how-it-works" class="cc-text-link">See how it works <span aria-hidden="true">↓</span></a>
             </div>
-            <p class="cc-caption">Standalone MCP · No Desktop Commander installation or connected computer required.</p>
+            <p class="cc-caption">Part of Desktop Commander · Nothing to install · <a href={CONNECT_URL}>Claude and other AI apps</a></p>
           </div>
 
           <div class="cc-visual" data-cc-demo aria-label="Interactive illustration of cross-chat project memory">
@@ -169,7 +169,8 @@ const steps = [
         <div class="hx-container cc-final-inner">
           <h2>Keep moving, even when the chat ends.</h2>
           <p>Save the important parts of your work and resume when you're ready.</p>
-          <a class="cc-button" href={CONNECT_URL}>Connect it to your AI app <span aria-hidden="true">→</span></a>
+          <a class="cc-button" href={CHATGPT_URL} target="_blank" rel="noopener noreferrer">Add to ChatGPT <span aria-hidden="true">→</span></a>
+          <p class="cc-caption">Using Claude or another AI app? <a href={CONNECT_URL}>See how to connect it</a></p>
         </div>
       </section>
     </main>
@@ -196,6 +197,7 @@ const steps = [
   .cc-logo { display: block; flex: none; width: 40px; height: 40px; }
   .cc-memory-logo { width: 36px; height: 36px; }
   .cc-byline, .cc-caption { color: var(--hx-text-3); font-size: .875rem; }
+  .cc-caption a { color: var(--hx-text); }
   .cc-byline a { color: var(--hx-text-2); text-decoration: none; }
   .cc-byline a:hover { color: var(--hx-blue); }
   .cc-hero { position: relative; overflow: hidden; padding-block: clamp(70px, 11vw, 140px); }
