@@ -1,21 +1,26 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import { SITE_ORIGIN } from '../../data/schema';
 import '../../components/home/home.css';
 
-// Set to the verified app-directory URL once Context Commander is published.
-// No fallback to the Desktop Commander app or an unverified MCP endpoint.
-const configuredUrl = import.meta.env.PUBLIC_CONTEXT_COMMANDER_APP_URL;
-let connectUrl: string | undefined;
-if (configuredUrl) {
-  try {
-    const url = new URL(configuredUrl);
-    if (url.protocol === 'https:' && url.hostname === 'chatgpt.com') {
-      connectUrl = url.href;
-    }
-  } catch {
-    // A bad configuration keeps the pre-launch state.
-  }
-}
+const CHATGPT_URL = 'https://chatgpt.com/plugins/plugin_asdk_app_6b17f7e2dae8819196dbe5c1809802cc';
+// Claude and other AI apps add it as a custom connector; the help article has the steps.
+const CONNECT_URL = '/help/context-commander/connect-context-commander/';
+
+const title = 'Context Commander — Pick up where you left off';
+const description = 'Save ongoing projects, decisions, tasks and next steps, and resume your work across AI conversations.';
+
+const softwareSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  '@id': `${SITE_ORIGIN}/context-commander/#software`,
+  name: 'Context Commander',
+  url: `${SITE_ORIGIN}/context-commander/`,
+  description,
+  image: `${SITE_ORIGIN}/context-commander/logo.png`,
+  applicationCategory: 'BusinessApplication',
+  publisher: { '@id': `${SITE_ORIGIN}/#organization` },
+};
 
 const steps = [
   {
@@ -40,10 +45,9 @@ const steps = [
 ---
 
 <Layout
-  title="Context Commander — Pick up where you left off"
-  description="Save ongoing projects, decisions, tasks and next steps, and resume your work across AI conversations."
-  robots="noindex, nofollow, noai, noimageai"
-  googlebot="noindex, nofollow, noai"
+  title={title}
+  description={description}
+  jsonLd={softwareSchema}
   advertisingMeasurement={false}
   icons={{
     png32: '/context-commander/favicon-32x32.png',
@@ -58,7 +62,7 @@ const steps = [
           <img class="cc-logo" src="/context-commander/logo.png" alt="" width="40" height="40" />
           <span>Context Commander</span>
         </a>
-        <span class="cc-byline">By Desktop Commander</span>
+        <span class="cc-byline">By <a href="/">Desktop Commander</a></span>
       </div>
     </header>
 
@@ -70,14 +74,10 @@ const steps = [
             <h1>Pick up where<br class="cc-desktop-break"/> <span>you left off.</span></h1>
             <p class="cc-lead">Your AI chat ends. Your project doesn’t. Save the decisions, progress and next steps that matter, then pick up in a new conversation — even in another compatible AI app.</p>
             <div class="cc-actions">
-              {connectUrl ? (
-                <a class="cc-button" href={connectUrl}>Connect to ChatGPT <span aria-hidden="true">↗</span></a>
-              ) : (
-                <span class="cc-button cc-button-pending" aria-disabled="true">Coming soon</span>
-              )}
+              <a class="cc-button" href={CHATGPT_URL} target="_blank" rel="noopener noreferrer">Add to ChatGPT <span aria-hidden="true">→</span></a>
               <a href="#how-it-works" class="cc-text-link">See how it works <span aria-hidden="true">↓</span></a>
             </div>
-            <p class="cc-caption">Standalone MCP · No Desktop Commander installation or connected computer required.</p>
+            <p class="cc-caption">Part of Desktop Commander · Nothing to install · <a href={CONNECT_URL}>Claude and other AI apps</a></p>
           </div>
 
           <div class="cc-visual" data-cc-demo aria-label="Interactive illustration of cross-chat project memory">
@@ -142,6 +142,10 @@ const steps = [
           </div>
           <div class="cc-faq">
             <details>
+              <summary>Is it part of Desktop Commander?</summary>
+              <p>Yes. You sign in with your Desktop Commander account. You connect Context Commander to your AI app on its own, and connecting one never gives the app access to the other. It works without a computer.</p>
+            </details>
+            <details>
               <summary>Do I need Desktop Commander installed?</summary>
               <p>No. Context Commander is a separate hosted MCP for project memory. It does not require access to your computer or execute commands.</p>
             </details>
@@ -155,7 +159,7 @@ const steps = [
             </details>
             <details>
               <summary>Can I delete my saved context?</summary>
-              <p>Yes. Use the project deletion tool or contact support to request deletion or export. Contact <a href="mailto:support@desktopcommander.app">support</a> for details. The product-specific privacy policy will be available before launch.</p>
+              <p>Yes. Download or delete everything you saved from the Context Commander page of your <a href="https://mcp.desktopcommander.app/">Desktop Commander dashboard</a>. Deleting your Desktop Commander account deletes it too.</p>
             </details>
           </div>
         </div>
@@ -165,11 +169,8 @@ const steps = [
         <div class="hx-container cc-final-inner">
           <h2>Keep moving, even when the chat ends.</h2>
           <p>Save the important parts of your work and resume when you're ready.</p>
-          {connectUrl ? (
-            <a class="cc-button" href={connectUrl}>Connect to ChatGPT <span aria-hidden="true">↗</span></a>
-          ) : (
-            <span class="cc-button cc-button-pending" aria-disabled="true">Coming soon</span>
-          )}
+          <a class="cc-button" href={CHATGPT_URL} target="_blank" rel="noopener noreferrer">Add to ChatGPT <span aria-hidden="true">→</span></a>
+          <p class="cc-caption">Using Claude or another AI app? <a href={CONNECT_URL}>See how to connect it</a></p>
         </div>
       </section>
     </main>
@@ -178,9 +179,9 @@ const steps = [
       <div class="hx-container cc-footer-inner">
         <div><strong>Context Commander</strong><span> · Desktop Commander SIA</span></div>
         <nav aria-label="Context Commander legal and support">
-          <!-- Replace with the product policy once legal PR #7 is approved and published. -->
-          <a href="https://legal.desktopcommander.app/#/website_privacy_policy">Website privacy</a>
-          <a href="https://legal.desktopcommander.app/#/terms_of_service_2026_11_09">Terms</a>
+          <a href="https://legal.desktopcommander.app/context_privacy_policy.html">Privacy</a>
+          <a href="https://legal.desktopcommander.app/context_terms.html">Terms</a>
+          <a href="/help/context-commander/">Help</a>
           <a href="mailto:support@desktopcommander.app">Support</a>
         </nav>
       </div>
@@ -196,6 +197,9 @@ const steps = [
   .cc-logo { display: block; flex: none; width: 40px; height: 40px; }
   .cc-memory-logo { width: 36px; height: 36px; }
   .cc-byline, .cc-caption { color: var(--hx-text-3); font-size: .875rem; }
+  .cc-caption a { color: var(--hx-text); }
+  .cc-byline a { color: var(--hx-text-2); text-decoration: none; }
+  .cc-byline a:hover { color: var(--hx-blue); }
   .cc-hero { position: relative; overflow: hidden; padding-block: clamp(70px, 11vw, 140px); }
   .cc-hero-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,.9fr); align-items: center; gap: clamp(40px, 7vw, 100px); }
   .cc-kicker { display: inline-flex; gap: 9px; align-items: center; margin-bottom: 24px; font-size: .9rem; color: var(--hx-text-2); }
@@ -206,7 +210,6 @@ const steps = [
   .cc-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; margin: 32px 0 16px; }
   .cc-button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; padding: 0 23px; border-radius: 12px; background: var(--hx-blue); color: var(--hx-bg-deep); font-weight: 650; text-decoration: none; }
   a.cc-button:hover { background: var(--hx-blue-hi); }
-  .cc-button-pending { background: var(--hx-panel-hi); border: 1px solid var(--hx-line-hi); color: var(--hx-text-2); }
   .cc-text-link { color: var(--hx-text); text-decoration: none; font-size: .95rem; font-weight: 550; }
   .cc-text-link:hover { color: var(--hx-blue); }
   .cc-visual { position: relative; isolation: isolate; max-width: 490px; width: 100%; margin-inline: auto; }
