@@ -29,3 +29,21 @@ const dateStr = new Date(post.content_updated || post.date).toLocaleDateString('
     </div>
   </a>
 </article>
+<script is:inline>
+  // When the card's shape is close to the banner's (within 10%), fill it edge to edge
+  // instead of letting the blurred backdrop peek out as thin strips.
+  (function () {
+    function fit() {
+      document.querySelectorAll('.featured-post-image-wrapper').forEach(function (w) {
+        var img = w.querySelector('img');
+        if (!img || !img.naturalWidth || !w.clientHeight) return;
+        var box = w.clientWidth / w.clientHeight, pic = img.naturalWidth / img.naturalHeight;
+        w.classList.toggle('is-cover', Math.abs(box - pic) / pic < 0.1);
+      });
+    }
+    document.querySelectorAll('.featured-post-image').forEach(function (img) {
+      if (img.complete) fit(); else img.addEventListener('load', fit);
+    });
+    window.addEventListener('resize', fit);
+  })();
+</script>

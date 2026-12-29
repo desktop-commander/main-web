@@ -4796,6 +4796,8 @@ pre.wp-block-code, pre.wp-block-code code {
 }
 .side-toc-item.level-3 { display: none; }
 .side-toc-item.level-3.open { display: block; }
+/* Short pages (see showAllMax in floating-toc.js): all H3s stay visible */
+.side-toc.side-toc-all .side-toc-item.level-3 { display: block; }
 .side-toc-item.level-3 a { padding-left: 1.625rem; font-size: 0.78125rem; }
 .side-toc-share {
     display: inline-flex;
@@ -5087,6 +5089,8 @@ pre.wp-block-code, pre.wp-block-code code {
     transform: scale(1.1);
 }
 .featured-post-image { object-fit: contain; }
+.featured-post-image-wrapper.is-cover .featured-post-image { object-fit: cover; }
+.featured-post-image-wrapper.is-cover::before { display: none; }
 @media (max-width: 768px) {
     .featured-post-image { min-height: 0; max-height: none; height: auto; display: block; }
 }
@@ -5563,3 +5567,138 @@ pre.wp-block-code, pre.wp-block-code code {
 }
 .single-post-content aside.dc-also p.dc-also-text::first-letter { text-transform: uppercase; }
 .single-post-content aside.dc-also { border-left: 1px solid rgba(37, 99, 235, 0.18); }
+
+/* Draft-only: list of open items at the top of an unpublished revision (remove before publishing) */
+.single-post-content .dc-draft-notes {
+    margin: 0 0 2.5rem;
+    padding: 1.25rem 1.5rem;
+    background: #fffbeb;
+    border: 2px dashed #f59e0b;
+    border-radius: 12px;
+    color: #78350f;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+}
+.single-post-content .dc-draft-notes p { margin: 0 0 0.5rem !important; }
+.single-post-content .dc-draft-notes .dc-draft-notes-title { font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.8125rem; }
+.single-post-content .dc-draft-notes ul { margin: 0; padding-left: 1.25rem; }
+.single-post-content .dc-draft-notes li { margin: 0.375rem 0; }
+.single-post-content .dc-draft-notes code { background: rgba(245, 158, 11, 0.15); }
+
+/* Code example with its result beside it (small screenshots): code on the left,
+   the rendered result in a white card on the right; stacked on phones */
+.single-post-content .dc-code-result {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 20rem);
+    gap: 1rem;
+    align-items: stretch;
+    margin: 1.5rem 0 2rem;
+}
+.single-post-content .dc-code-result > .dc-code { margin: 0 !important; }
+.single-post-content .dc-code-result > .dc-code pre { height: 100%; }
+.single-post-content .dc-code-result-shot {
+    margin: 0 !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 1rem;
+    background: #fff;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    border-radius: 12px;
+}
+.single-post-content .dc-code-result-shot img {
+    display: block;
+    /* the width attribute sets the size, so every screenshot shows text at the same scale */
+    max-width: 100%;
+    height: auto;
+    border: none !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+}
+.single-post-content .dc-code-result-shot figcaption {
+    margin: 0 !important;
+    font-size: 0.75rem !important;
+    color: #64748b !important;
+    text-align: center;
+}
+/* Wide screenshots: result card under the code instead of beside it */
+.single-post-content .dc-code-result.dc-code-result-stack { grid-template-columns: 1fr; }
+.single-post-content .dc-code-result-stack > .dc-code pre { height: auto; }
+@media (max-width: 640px) {
+    .single-post-content .dc-code-result { grid-template-columns: 1fr; }
+}
+
+/* Callout types table: the last column shows each callout as it looks in Obsidian */
+.single-post-content figure.dc-table-callouts table td { vertical-align: middle; }
+.single-post-content figure.dc-table-callouts table td:first-child { width: 16%; }
+.single-post-content figure.dc-table-callouts table td:nth-child(3) { width: 14%; }
+.single-post-content figure.dc-table-callouts table td:last-child { width: 40%; padding-top: 0.625rem !important; padding-bottom: 0.625rem !important; }
+.single-post-content img.dc-callout-shot { display: block; max-width: 100%; height: auto; margin: 0 !important; border: none !important; box-shadow: none !important; }
+
+/* Two screenshots side by side (e.g. editing vs. reading view); stacked on phones */
+.single-post-content .dc-shot-pair { display: grid; grid-template-columns: 1fr; gap: 1rem; margin: 1.5rem 0 2rem; } /* one above the other, so both show text at the same size */
+.single-post-content .dc-shot-pair .dc-code-result-shot { justify-content: flex-start; }
+@media (max-width: 640px) { .single-post-content .dc-shot-pair { grid-template-columns: 1fr; } }
+
+/* Light mid-article CTA box (same look as the light boxes in Community stories),
+   so a mid-article box doesn't repeat the dark end-of-article box.
+   <div class="dc-app-cta story-cta-mid story-cta-light story-cta-btncol"> */
+.dc-app-cta.story-cta-mid.story-cta-light {
+    margin: 2rem 0 2.5rem;
+    padding: 1.75rem;
+    background: rgba(59, 130, 246, 0.06);
+    border: 1px solid rgba(59, 130, 246, 0.15);
+    border-radius: 16px;
+}
+.dc-app-cta.story-cta-light::before { display: none; }
+.single-post-content .story-cta-mid.story-cta-light .dc-app-cta-title {
+    margin: 0 0 0.375rem;
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--dc-text-primary) !important;
+}
+.single-post-content .story-cta-mid.story-cta-light .dc-app-cta-description {
+    margin: 0;
+    font-size: 0.9375rem;
+    color: #4b5563 !important;
+}
+.single-post-content .story-cta-mid.story-cta-light .dc-app-cta-btn { box-shadow: none; }
+.single-post-content .story-cta-mid.story-cta-light .dc-app-cta-btn.story-cta-btn-secondary {
+    background: #fff !important;
+    color: #2563eb !important;
+    border-color: rgba(37, 99, 235, 0.35);
+}
+.single-post-content .story-cta-mid.story-cta-light .dc-app-cta-btn.story-cta-btn-secondary:hover {
+    background: rgba(59, 130, 246, 0.08) !important;
+}
+
+/* Long "On this page" lists: fade the edge where more items are hidden */
+.side-toc.fade-bottom { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 48px), transparent); }
+.side-toc.fade-top { -webkit-mask-image: linear-gradient(to top, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(to top, #000 calc(100% - 48px), transparent); }
+.side-toc.fade-top.fade-bottom { -webkit-mask-image: linear-gradient(to bottom, transparent, #000 48px, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(to bottom, transparent, #000 48px, #000 calc(100% - 48px), transparent); }
+
+/* Editor's note inside an article, in italics, e.g. "Checked against Obsidian 1.16 in December 2026." */
+.single-post-content p.dc-checked-note {
+    font-style: italic;
+}
+
+/* List of example prompts, in the same style as a single example prompt (p.dc-try):
+   a blue line on the left, italic text */
+.single-post-content ul.dc-prompt-list {
+    list-style: none;
+    margin: 1rem 0 1.5rem;
+    padding: 0;
+}
+.single-post-content ul.dc-prompt-list li {
+    margin: 0 0 0.75rem;
+    padding-left: 0.875rem;
+    border-left: 3px solid #2563eb;
+    font-size: 0.9625rem;
+    font-style: italic;
+    color: #334155;
+}
+.single-post-content ul.dc-prompt-list li:last-child { margin-bottom: 0; }
+.single-post-content ul.dc-prompt-list li::before { content: none; }

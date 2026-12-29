@@ -13,6 +13,7 @@ export interface FaqItem { q: string; a: string }
 export interface BlogPost {
   id: number; slug: string; title: string; date: string; modified: string;
   excerpt?: string; // optional custom card text; used instead of the opening words of the body
+  seo_title?: string; // optional full <title> (used as is, no suffix added); defaults to '<title> | Desktop Commander Blog'
   content_updated?: string; // set when the post was meaningfully revised: shows "Updated <date>" in the byline
   author_login: string; author_id: number; author_name: string;
   categories: string[]; category_names: string[]; tags: string[];
@@ -34,10 +35,14 @@ for (const [p, html] of Object.entries(bodyModules)) {
   if (m) bodyBySlug[m[1]] = html as unknown as string;
 }
 
+// Newest first by the date readers see: the update date for meaningfully revised
+// posts (content_updated), otherwise the publish date. A revised post keeps its
+// original publish date and still moves to the top of the blog list.
+const listDate = (p: { date: string; content_updated?: string }) => new Date(p.content_updated || p.date).getTime();
 export const posts: BlogPost[] = (postsMeta as Omit<BlogPost, 'body'>[]).map((p) => ({
   ...p,
   body: bodyBySlug[p.slug] || '',
-}));
+})).sort((a, b) => listDate(b) - listDate(a));
 
 export interface BlogPage { id: number; slug: string; title: string; date: string; modified: string; meta_description: string; template: string }
 

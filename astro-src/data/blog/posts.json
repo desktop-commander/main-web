@@ -1,5 +1,271 @@
 [
   {
+    "id": 604,
+    "slug": "obsidian-markdown-cheatsheet-every-syntax-you-actually-need",
+    "title": "Obsidian Markdown cheat sheet: every syntax you actually need",
+    "date": "2026-02-03T11:04:40+02:00",
+    "modified": "2026-12-29T12:00:00+02:00",
+    "author_login": "rafaelpinheiro",
+    "author_id": 272016983,
+    "author_name": "Rafael Pinheiro",
+    "categories": [
+      "how-to",
+      "markdown",
+      "tutorials"
+    ],
+    "category_names": [
+      "How-to",
+      "Markdown",
+      "Tutorials"
+    ],
+    "tags": [],
+    "description": "Copy-paste Obsidian Markdown cheat sheet: formatting, links, callouts, tables, LaTeX, and Mermaid, with examples for every syntax you need.",
+    "description_source": "custom",
+    "featured_image": "/blog/media/2026/12/obsidian-markdown-cheatsheet-banner.jpg",
+    "featured_image_w": 2400,
+    "featured_image_h": 1260,
+    "toc": [
+      {
+        "id": "most-used-obsidian-markdown-quick-reference-guide",
+        "text": "Quick reference: most-used Obsidian Markdown",
+        "level": 2
+      },
+      {
+        "id": "obsidian-markdown-basics-text-formatting",
+        "text": "Obsidian Markdown basics: text formatting",
+        "level": 2
+      },
+      {
+        "id": "headings-in-obsidian-markdown",
+        "text": "Headings in Obsidian Markdown",
+        "level": 2
+      },
+      {
+        "id": "lists-ordered-and-unordered",
+        "text": "Lists: ordered and unordered",
+        "level": 2
+      },
+      {
+        "id": "highlight-colors",
+        "text": "Highlight colors",
+        "level": 2
+      },
+      {
+        "id": "underline-subscript-and-superscript",
+        "text": "Underline, subscript, and superscript",
+        "level": 2
+      },
+      {
+        "id": "line-breaks",
+        "text": "Line breaks",
+        "level": 2
+      },
+      {
+        "id": "show-markdown-symbols-as-plain-text",
+        "text": "Show Markdown symbols as plain text",
+        "level": 2
+      },
+      {
+        "id": "obsidian-markdown-links-the-core-feature",
+        "text": "Obsidian Markdown links: the core feature",
+        "level": 2
+      },
+      {
+        "id": "wikilinks-obsidian-default",
+        "text": "Wikilinks (Obsidian default)",
+        "level": 3
+      },
+      {
+        "id": "standard-markdown-links",
+        "text": "Standard Markdown links",
+        "level": 3
+      },
+      {
+        "id": "external-links",
+        "text": "External links",
+        "level": 3
+      },
+      {
+        "id": "linking-to-headings",
+        "text": "Linking to headings",
+        "level": 3
+      },
+      {
+        "id": "linking-to-blocks",
+        "text": "Linking to blocks",
+        "level": 3
+      },
+      {
+        "id": "what-brackets-mean-in-obsidian",
+        "text": "What brackets mean in Obsidian",
+        "level": 3
+      },
+      {
+        "id": "obsidian-markdown-embeds",
+        "text": "Obsidian Markdown embeds",
+        "level": 2
+      },
+      {
+        "id": "obsidian-callouts-visual-highlights",
+        "text": "Obsidian callouts: visual highlights",
+        "level": 2
+      },
+      {
+        "id": "available-callout-types",
+        "text": "Available callout types",
+        "level": 3
+      },
+      {
+        "id": "foldable-callouts",
+        "text": "Foldable callouts",
+        "level": 3
+      },
+      {
+        "id": "nested-callouts",
+        "text": "Nested callouts",
+        "level": 3
+      },
+      {
+        "id": "code-blocks-in-obsidian-markdown",
+        "text": "Code blocks in Obsidian Markdown",
+        "level": 2
+      },
+      {
+        "id": "tables-in-obsidian-markdown",
+        "text": "Tables in Obsidian Markdown",
+        "level": 2
+      },
+      {
+        "id": "links-and-images-inside-a-table",
+        "text": "Links and images inside a table",
+        "level": 3
+      },
+      {
+        "id": "task-lists-and-checkboxes",
+        "text": "Task lists and checkboxes",
+        "level": 2
+      },
+      {
+        "id": "blockquotes",
+        "text": "Blockquotes",
+        "level": 2
+      },
+      {
+        "id": "horizontal-rules",
+        "text": "Horizontal rules",
+        "level": 2
+      },
+      {
+        "id": "footnotes",
+        "text": "Footnotes",
+        "level": 2
+      },
+      {
+        "id": "comments-hidden-text",
+        "text": "Comments (hidden text)",
+        "level": 2
+      },
+      {
+        "id": "tags",
+        "text": "Tags",
+        "level": 2
+      },
+      {
+        "id": "yaml-frontmatter-properties",
+        "text": "YAML frontmatter (properties)",
+        "level": 2
+      },
+      {
+        "id": "math-notation-latex",
+        "text": "Math notation: Obsidian LaTeX cheat sheet",
+        "level": 2
+      },
+      {
+        "id": "common-latex-formulas",
+        "text": "Common LaTeX formulas",
+        "level": 3
+      },
+      {
+        "id": "math-symbols",
+        "text": "Math symbols",
+        "level": 3
+      },
+      {
+        "id": "equations-on-several-lines-and-matrices",
+        "text": "Equations on several lines and matrices",
+        "level": 3
+      },
+      {
+        "id": "diagrams-with-mermaid",
+        "text": "Diagrams with Mermaid",
+        "level": 2
+      },
+      {
+        "id": "useful-obsidian-commands-and-shortcuts",
+        "text": "Useful Obsidian commands and shortcuts",
+        "level": 2
+      },
+      {
+        "id": "a-complete-obsidian-markdown-example",
+        "text": "A complete Obsidian Markdown example",
+        "level": 2
+      },
+      {
+        "id": "obsidian-markdown-vs-standard-markdown-whats-different",
+        "text": "Obsidian Markdown vs. standard Markdown: what’s different",
+        "level": 2
+      },
+      {
+        "id": "why-isnt-my-obsidian-markdown-working",
+        "text": "Why isn’t my Obsidian Markdown working?",
+        "level": 2
+      },
+      {
+        "id": "fix-and-tidy-your-whole-vault-with-desktop-commander",
+        "text": "Fix and tidy your whole vault with Desktop Commander",
+        "level": 2
+      },
+      {
+        "id": "frequently-asked-questions",
+        "text": "Frequently asked questions",
+        "level": 2
+      }
+    ],
+    "faq": [
+      {
+        "q": "What Markdown flavor does Obsidian use?",
+        "a": "Obsidian combines CommonMark, GitHub Flavored Markdown, LaTeX, and its own extensions, such as wikilinks, callouts, and embeds. Most standard Markdown works as you’d expect."
+      },
+      {
+        "q": "Should I use wikilinks or standard Markdown links?",
+        "a": "Use wikilinks ([[Note]]) if your notes stay in Obsidian. They’re shorter to type and work well with its linking features. Choose standard Markdown links ([text](file.md)) if you also open your notes in other editors. You can set the default under Settings → Files and links."
+      },
+      {
+        "q": "How do I create a table quickly?",
+        "a": "Run Insert table from the command palette, then right-click the table to add rows and columns. You can also describe the table to an AI assistant and paste in the Markdown it writes."
+      },
+      {
+        "q": "Can I use HTML in Obsidian?",
+        "a": "Yes. Basic HTML tags cover things Markdown can’t do, like subscript (<sub>) or colored text. Two limits: Markdown inside block tags like <div> doesn’t render, and HTML makes notes harder to move to other apps."
+      },
+      {
+        "q": "Why aren’t my callouts showing?",
+        "a": "Check the first line. It must start with > [!note], with nothing before the > and an exclamation mark before the type. Then start every line of the callout with >, including blank lines and list items. Without it, the callout can end early."
+      },
+      {
+        "q": "Does Obsidian support subscript and superscript?",
+        "a": "Not with Markdown symbols. Use HTML tags, such as H<sub>2</sub>O and x<sup>2</sup>. For formulas, use LaTeX: $H_2O$ and $x^2$."
+      },
+      {
+        "q": "Can ChatGPT read my Obsidian vault?",
+        "a": "Yes, with Remote Desktop Commander, our cloud service that connects ChatGPT to your computer. Obsidian notes are plain Markdown files, so ChatGPT can read, search, and edit them. You’ll need a Desktop Commander account and a computer that’s on and online. You also run one setup command on that computer. Availability can depend on your ChatGPT plan. Set up Desktop Commander for ChatGPT. OpenAI processes the notes ChatGPT reads, so leave out anything private. Back up your vault first, and ask to see changes before they’re saved."
+      }
+    ],
+    "seo_title": "Obsidian Markdown cheat sheet: every syntax, with examples | Desktop Commander Blog",
+    "content_updated": "2026-12-29T12:00:00+02:00",
+    "excerpt": "Every Obsidian Markdown syntax in one place, from links and callouts to tables, math, and Mermaid, with copy-paste examples and how each one looks in Obsidian."
+  },
+  {
     "id": 325,
     "slug": "best-mcp-servers",
     "title": "The 20 best MCP servers for 2027",
@@ -2024,221 +2290,6 @@
       {
         "q": "How does Desktop Commander compare to Obsidian MCP for knowledge management?",
         "a": "They solve different problems. Desktop Commander works with any file on your computer — PDFs, code, Markdown, spreadsheets — and can create, move, and organize files. Obsidian MCP is specialized for Obsidian vaults, with tag-aware search and frontmatter editing. If your knowledge is all in Obsidian, use the Obsidian MCP. If it's spread across your filesystem, Desktop Commander is more versatile."
-      }
-    ]
-  },
-  {
-    "id": 604,
-    "slug": "obsidian-markdown-cheatsheet-every-syntax-you-actually-need",
-    "title": "Obsidian Markdown Cheatsheet: Every Syntax You Actually Need",
-    "date": "2026-02-03T11:04:40+02:00",
-    "modified": "2026-02-20T10:57:19+02:00",
-    "author_login": "rafaelpinheiro",
-    "author_id": 272016983,
-    "author_name": "Rafael Pinheiro",
-    "categories": [
-      "how-to",
-      "markdown",
-      "tutorials"
-    ],
-    "category_names": [
-      "How-to",
-      "Markdown",
-      "Tutorials"
-    ],
-    "tags": [],
-    "description": "Complete Obsidian Markdown cheatsheet with formatting, links, callouts, embeds, and tables. Copy-paste examples for all the syntax you'll use daily.",
-    "description_source": "custom",
-    "featured_image": "/blog/media/2026/02/Screenshot-2026-02-03-at-10.54.33.png",
-    "featured_image_w": 2664,
-    "featured_image_h": 1454,
-    "toc": [
-      {
-        "id": "key-takeaways",
-        "text": "Key Takeaways",
-        "level": 2
-      },
-      {
-        "id": "obsidian-markdown-basics-text-formatting",
-        "text": "Obsidian Markdown Basics: Text Formatting",
-        "level": 2
-      },
-      {
-        "id": "headings-in-obsidian-markdown",
-        "text": "Headings in Obsidian Markdown",
-        "level": 2
-      },
-      {
-        "id": "lists-ordered-and-unordered",
-        "text": "Lists: Ordered and Unordered",
-        "level": 2
-      },
-      {
-        "id": "obsidian-markdown-links-the-core-feature",
-        "text": "Obsidian Markdown Links: The Core Feature",
-        "level": 2
-      },
-      {
-        "id": "wikilinks-obsidian-default",
-        "text": "Wikilinks (Obsidian Default)",
-        "level": 3
-      },
-      {
-        "id": "standard-markdown-links",
-        "text": "Standard Markdown Links",
-        "level": 3
-      },
-      {
-        "id": "external-links",
-        "text": "External Links",
-        "level": 3
-      },
-      {
-        "id": "linking-to-headings",
-        "text": "Linking to Headings",
-        "level": 3
-      },
-      {
-        "id": "linking-to-blocks",
-        "text": "Linking to Blocks",
-        "level": 3
-      },
-      {
-        "id": "obsidian-markdown-embeds",
-        "text": "Obsidian Markdown Embeds",
-        "level": 2
-      },
-      {
-        "id": "obsidian-callouts-visual-highlights",
-        "text": "Obsidian Callouts: Visual Highlights",
-        "level": 2
-      },
-      {
-        "id": "available-callout-types",
-        "text": "Available Callout Types",
-        "level": 3
-      },
-      {
-        "id": "foldable-callouts",
-        "text": "Foldable Callouts",
-        "level": 3
-      },
-      {
-        "id": "code-blocks-in-obsidian-markdown",
-        "text": "Code Blocks in Obsidian Markdown",
-        "level": 2
-      },
-      {
-        "id": "tables-in-obsidian-markdown",
-        "text": "Tables in Obsidian Markdown",
-        "level": 2
-      },
-      {
-        "id": "task-lists-and-checkboxes",
-        "text": "Task Lists and Checkboxes",
-        "level": 2
-      },
-      {
-        "id": "blockquotes",
-        "text": "Blockquotes",
-        "level": 2
-      },
-      {
-        "id": "horizontal-rules",
-        "text": "Horizontal Rules",
-        "level": 2
-      },
-      {
-        "id": "footnotes",
-        "text": "Footnotes",
-        "level": 2
-      },
-      {
-        "id": "comments-hidden-text",
-        "text": "Comments (Hidden Text)",
-        "level": 2
-      },
-      {
-        "id": "tags",
-        "text": "Tags",
-        "level": 2
-      },
-      {
-        "id": "yaml-frontmatter-properties",
-        "text": "YAML Frontmatter (Properties)",
-        "level": 2
-      },
-      {
-        "id": "math-notation-latex",
-        "text": "Math Notation (LaTeX)",
-        "level": 2
-      },
-      {
-        "id": "diagrams-with-mermaid",
-        "text": "Diagrams with Mermaid",
-        "level": 2
-      },
-      {
-        "id": "obsidian-markdown-vs-standard-markdown-whats-different",
-        "text": "Obsidian Markdown vs Standard Markdown: What's Different",
-        "level": 2
-      },
-      {
-        "id": "managing-your-obsidian-vault-with-desktop-commander",
-        "text": "Managing Your Obsidian Vault with Desktop Commander",
-        "level": 2
-      },
-      {
-        "id": "try-desktop-commander-app",
-        "text": "Try Desktop Commander App",
-        "level": 3
-      },
-      {
-        "id": "most-used-obsidian-markdown-quick-reference-guide",
-        "text": "Most-Used Obsidian Markdown: Quick Reference Guide",
-        "level": 2
-      },
-      {
-        "id": "community-resources",
-        "text": "Community Resources",
-        "level": 2
-      },
-      {
-        "id": "frequently-asked-questions",
-        "text": "Frequently Asked Questions",
-        "level": 2
-      },
-      {
-        "id": "what-to-learn-next",
-        "text": "What to Learn Next",
-        "level": 2
-      },
-      {
-        "id": "try-desktop-commander-app-1",
-        "text": "Try Desktop Commander App",
-        "level": 3
-      }
-    ],
-    "faq": [
-      {
-        "q": "What Markdown flavor does Obsidian use?",
-        "a": "Obsidian combines CommonMark, GitHub Flavored Markdown, and its own extensions (wikilinks, callouts, embeds). Most standard Markdown works, plus Obsidian-specific features."
-      },
-      {
-        "q": "Should I use wikilinks or standard Markdown links?",
-        "a": "Wikilinks ([[Note]]) integrate better with Obsidian's backlinks and graph view. Standard Markdown links ([text](file.md)) offer better portability if you use other editors. You can configure your default in Settings."
-      },
-      {
-        "q": "How do I create a table quickly?",
-        "a": "Type the header row with pipes, then use Tab to auto-generate formatting. Or describe your table to an AI assistant and paste the generated Markdown."
-      },
-      {
-        "q": "Can I use HTML in Obsidian?",
-        "a": "Yes—basic HTML tags work for things Markdown doesn't support natively, like subscript (<sub>) or colored text. However, HTML reduces portability to other Markdown apps."
-      },
-      {
-        "q": "Why aren't my callouts showing?",
-        "a": "Make sure there's no space between > and [!type]. The syntax must be exactly > [!note] at the start of a line."
       }
     ]
   },

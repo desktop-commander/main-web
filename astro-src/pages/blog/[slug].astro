@@ -52,7 +52,7 @@ const socials = author
 const authorBio = author?.bio || 'Writer and contributor to Desktop Commander Blog.';
 ---
 <BlogLayout
-  title={`${post.title} | Desktop Commander Blog`}
+  title={post.seo_title || `${post.title} | Desktop Commander Blog`}
   description={post.description}
   canonical={permalink}
   ogTitle={post.title}
@@ -97,9 +97,11 @@ const authorBio = author?.bio || 'Writer and contributor to Desktop Commander Bl
             <span>By <span class="author-link">{post.author_name}</span></span>
           </a>
           <span class="byline-sep" aria-hidden="true">·</span>
-          {isUpdated
-            ? <span>Updated <time datetime={post.content_updated} title={`Published ${dateStr}`}>{modifiedStr}</time></span>
-            : <time datetime={post.date}>{dateStr}</time>}
+          {isUpdated && modifiedStr !== dateStr
+            ? <Fragment><span>Published <time datetime={post.date}>{dateStr}</time></span><span class="byline-sep" aria-hidden="true">·</span><span>Updated <time datetime={post.content_updated}>{modifiedStr}</time></span></Fragment>
+            : isUpdated
+              ? <span>Updated <time datetime={post.content_updated}>{modifiedStr}</time></span>
+              : <time datetime={post.date}>{dateStr}</time>}
         </div>
       </header>
 
