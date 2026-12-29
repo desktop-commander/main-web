@@ -5,6 +5,8 @@
  * to the text column. It stays in view while the reader scrolls, highlights
  * the section they're reading, and shows a section's H3s only while that
  * section is active, so long posts don't get a wall of links.
+ * Short pages (up to CONFIG.showAllMax headings, H2s and H3s together) show
+ * every H3 all the time instead, as long as the full list fits the window.
  * Shown on wide screens only (where the margin has room for it).
  */
 (function () {
@@ -12,6 +14,7 @@
 
     const CONFIG = {
         minHeadings: 3,
+        showAllMax: 12,      // up to this many headings: show all H3s, not just the active section's
         headingSelectors: 'h2, h3',
         contentSelector: '.single-post-content',
         minWidth: 1280,      // narrower screens have no room in the margin
@@ -39,6 +42,7 @@
         document.body.appendChild(toc);
         buildMobileTOC();
 
+        setShowAll();
         place();
         update();
 
@@ -49,7 +53,20 @@
             requestAnimationFrame(() => { place(); update(); ticking = false; });
         };
         window.addEventListener('scroll', onChange, { passive: true });
+        toc.addEventListener('scroll', setFades, { passive: true });
         window.addEventListener('resize', onChange);
+        window.addEventListener('resize', setShowAll);
+    }
+
+    // Short pages: show all H3s, unless the full list would be taller than the window
+    // (then fall back to showing only the active section's H3s).
+    function setShowAll() {
+        if (!toc) return;
+        const short = headings.length <= CONFIG.showAllMax;
+        toc.classList.toggle('side-toc-all', short);
+        if (short && toc.scrollHeight > window.innerHeight - CONFIG.topOffset - 24) {
+            toc.classList.remove('side-toc-all');
+        }
     }
 
     function buildTOC() {
@@ -179,6 +196,35 @@
                 li.classList.toggle('open', li.getAttribute('data-parent') === activeH2);
             }
         });
+        keepActiveInView(activeId);
+        setFades();
+    }
+
+    // Long contents lists scroll inside the sidebar: keep the current section in view
+    // as the reader scrolls the article (unless the pointer is over the list, so it
+    // never fights someone scrolling the list by hand).
+    let lastActive = null;
+    function keepActiveInView(activeId) {
+        if (activeId === lastActive || toc.matches(':hover')) return;
+        if (!activeId) { lastActive = null; toc.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+        lastActive = activeId;
+        if (toc.scrollHeight <= toc.clientHeight) return;
+        const li = toc.querySelector(`[data-target="${activeId}"]`);
+        if (!li) return;
+        const itemTop = li.offsetTop, itemBottom = itemTop + li.offsetHeight;
+        const viewTop = toc.scrollTop, viewBottom = viewTop + toc.clientHeight;
+        const margin = 64;
+        if (itemTop < viewTop + margin || itemBottom > viewBottom - margin) {
+            const target = itemTop - toc.clientHeight / 3;
+            toc.scrollTo({ top: Math.max(0, target), behavior: 'smooth' });
+        }
+    }
+
+    // Soft fade at the top or bottom edge when more of the list is hidden there.
+    function setFades() {
+        const more = toc.scrollHeight > toc.clientHeight + 2;
+        toc.classList.toggle('fade-top', more && toc.scrollTop > 2);
+        toc.classList.toggle('fade-bottom', more && toc.scrollTop + toc.clientHeight < toc.scrollHeight - 2);
     }
 
     if (document.readyState === 'loading') {
