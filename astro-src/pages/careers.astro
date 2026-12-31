@@ -6,7 +6,7 @@ import Footer from '../../src/components/Footer';
 import jobsData from '../../src/data/jobs.json';
 
 // Filter active jobs server-side
-const activeJobs = jobsData.jobs.filter(job => job.isActive);
+const activeJobs = jobsData.jobs.filter(job => job.isActive && !(job as { reviewOnly?: boolean }).reviewOnly);
 const hasJobs = activeJobs.length > 0;
 
 const formatDate = (dateString: string) => {

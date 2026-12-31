@@ -93,7 +93,8 @@ const postedDate = (job as { postedDate?: string }).postedDate;
 type Upcoming = { label: string; timing: string; notice: string };
 const upcoming =
   (job as { status?: string }).status === 'upcoming' ? (job as { upcoming?: Upcoming }).upcoming : undefined;
-const backHref = upcoming ? '/careers2/#upcoming' : '/careers/';
+const reviewOnly = (job as { reviewOnly?: boolean }).reviewOnly;
+const backHref = upcoming ? '/careers2/#upcoming' : reviewOnly ? '/careers2/' : '/careers/';
 const heroCta = upcoming ? apply?.cta ?? 'Express interest' : 'Apply for this Position';
 const pageTitle = upcoming ? `${job.title} (upcoming opportunity) - Desktop Commander` : `${job.title} - Desktop Commander`;
 
@@ -168,7 +169,7 @@ const jsonLd =
   title={pageTitle}
   description={metaDescription}
   jsonLd={jsonLd}
-  {...(upcoming ? { robots: 'noindex, follow, noai, noimageai', googlebot: 'noindex, follow, noai' } : {})}
+  {...((upcoming || reviewOnly) ? { robots: 'noindex, follow, noai, noimageai', googlebot: 'noindex, follow, noai' } : {})}
 >
   <!-- Load PostHog early to initialize analytics -->
   <PostHogInit client:load />

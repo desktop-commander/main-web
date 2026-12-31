@@ -240,7 +240,8 @@
         "basis": "gross",
         "display": "€4,500–6,500 gross per month"
       },
-      "postedDate": "2026-12-31"
+      "postedDate": "2026-12-31",
+      "reviewOnly": true
     }
   ]
 }
