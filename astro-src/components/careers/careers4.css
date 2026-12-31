@@ -1,0 +1,140 @@
+/* ==========================================================================
+   Careers review version 4 (/careers4/ and /careers4/jobs/<id>/). "hx-c4-" prefix.
+
+   Loaded after home.css, home-sections.css and careers.css, and only by the
+   V4 pages, so /careers2/ is not affected. Same plain rules as the homepage:
+   flat buttons, no patterned backgrounds, no decoration.
+   ========================================================================== */
+
+.hx-c4-hero__title {
+  font-size: clamp(2.5rem, 4.2vw + 1rem, 4.75rem);
+}
+
+/* What we build: the two products */
+.hx-c4-products {
+  display: grid;
+  gap: 14px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.hx-c4-product {
+  padding: clamp(20px, 2.4vw, 28px);
+}
+.hx-c4-product:hover::before,
+.hx-c4-product:hover::after {
+  opacity: 0;
+}
+.hx-c4-product h3,
+.hx-c4-point h3 {
+  font-size: 1.1875rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--hx-text);
+}
+.hx-c4-product p,
+.hx-c4-point p {
+  margin-top: 8px;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--hx-text-2);
+  text-wrap: pretty;
+}
+.hx-c4-facts {
+  margin-top: 8px;
+}
+
+/* Where we are: focus list uses h3 (careers.css styles h4) */
+.hx-c4-team .hx-cr-team__label {
+  max-width: 22ch;
+}
+.hx-c4-focus {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.hx-c4-focus .hx-cr-focus__item h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--hx-text);
+}
+
+/* How we work: four short blocks */
+.hx-c4-points {
+  display: grid;
+  gap: 16px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+@media (min-width: 760px) {
+  .hx-c4-points {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.hx-c4-point {
+  padding: clamp(22px, 2.6vw, 30px);
+}
+.hx-c4-point:hover::before,
+.hx-c4-point:hover::after {
+  opacity: 0;
+}
+
+/* Open roles: one line per card and the shared terms */
+.hx-c4-job__text {
+  max-width: 60ch;
+  margin-top: 8px;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--hx-text-2);
+}
+.hx-c4-terms {
+  max-width: 920px;
+  margin: 28px auto 0;
+  padding: 20px 0 0;
+  border-top: 1px solid var(--hx-line-hi);
+}
+.hx-c4-terms ul {
+  display: grid;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+@media (min-width: 760px) {
+  .hx-c4-terms ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+.hx-c4-terms li {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--hx-text);
+}
+
+/* Open application */
+.hx-c4-open {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: clamp(28px, 5vw, 56px);
+}
+.hx-c4-open:hover::before,
+.hx-c4-open:hover::after,
+.hx-c4-open:focus-within::after {
+  opacity: 0;
+}
+.hx-c4-open .hx-eyebrow {
+  margin-bottom: 16px;
+}
+.hx-c4-open .hx-sub {
+  max-width: 64ch;
+  margin-top: 14px;
+}
+
+@media (max-width: 560px) {
+  .hx-c4-open .hx-btn {
+    width: 100%;
+  }
+}

@@ -1,0 +1,300 @@
+---
+/**
+ * /careers4/ – review version 4 of the careers page (Dec. 31, 2026).
+ *
+ * Revises the /careers2/ concept after Lauris's review, in the voice of
+ * Janis's style guide: plain words, the team and the work first, a humble
+ * open application, concrete roles. Copy: astro-src/data/careers4.ts.
+ *
+ * Same building blocks as /careers2/ (Layout, Navigation, Footer, the homepage
+ * "hx-" design system and careers/careers.css), plus careers/careers4.css for
+ * what only this version has ("hx-c4-" prefix). careers2.astro and
+ * careers.css are not changed.
+ *
+ * Roles: every active role in src/data/jobs.json that has a V4 text in
+ * careers4.ts. The cards link to the review-only V4 job pages
+ * /careers4/jobs/<id>/ (pages/careers4/jobs/[id].astro), which show the
+ * revised text. The shared job data and /careers/jobs/<id>/ are untouched.
+ *
+ * Unlisted on purpose: noindex (so generate-sitemap.js leaves it out), not in
+ * the navigation, footer or llms.txt, and nothing on the site links to it.
+ * No JobPosting data on a list page.
+ */
+import Layout from '../layouts/Layout.astro';
+import Navigation from '../components/Navigation.astro';
+import PostHogInit from '../../src/components/PostHogInit';
+import Footer from '../../src/components/Footer';
+import Icon from '../components/home/Icon.astro';
+import jobsData from '../../src/data/jobs.json';
+import { STATS } from '../../src/components/home-mcp/links';
+import { SITE_ORIGIN } from '../data/schema';
+import {
+  careers4Meta as meta,
+  careers4Hero as hero,
+  careers4Product as product,
+  careers4Team as team,
+  careers4Work as work,
+  careers4Roles as roles,
+  careers4Open as open,
+  careers4Jobs,
+} from '../data/careers4';
+import '../components/home/home.css';
+import '../components/home/home-sections.css';
+import '../components/careers/careers.css';
+import '../components/careers/careers4.css';
+
+const jobs = jobsData.jobs
+  .filter((job) => job.isActive && careers4Jobs[job.id])
+  .map((job) => ({ job, v4: careers4Jobs[job.id] }));
+const applyUrl = jobs[0]?.job.applyUrl ?? 'https://tally.so/r/nplBvB';
+const words1 = hero.titleLine1.split(' ');
+const words2 = hero.titleLine2.split(' ');
+
+const pageUrl = new URL(Astro.url.pathname, Astro.site || SITE_ORIGIN).href;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  '@id': `${pageUrl}#webpage`,
+  url: pageUrl,
+  name: meta.title,
+  description: meta.description,
+  inLanguage: 'en',
+  about: { '@id': `${SITE_ORIGIN}/#organization` },
+  publisher: { '@id': `${SITE_ORIGIN}/#organization` },
+};
+---
+
+<Layout
+  title={meta.title}
+  description={meta.description}
+  robots="noindex, follow, noai, noimageai"
+  googlebot="noindex, follow, noai"
+  jsonLd={jsonLd}
+>
+  <link rel="preload" href="/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+
+  <!-- Same reveal-on-scroll setup as the homepage (see HomePage.astro). -->
+  <script is:inline>
+    document.documentElement.classList.add('hx-js');
+    window.__hxFallback = setTimeout(function () {
+      document.documentElement.classList.add('hx-noanim');
+    }, 3000);
+  </script>
+
+  <PostHogInit client:idle />
+
+  <div class="hx min-h-screen">
+    <Navigation />
+    <main>
+      <!-- 1. Hero: outcome headline, how in the lead, one CTA -->
+      <section class="hx-hero hx-cr-hero" aria-labelledby="careers-title">
+        <div class="hx-hero__glow" aria-hidden="true"></div>
+        <div class="hx-container">
+          <div class="hx-hero__top">
+            <span class="hx-eyebrow hx-enter" style="--d:40"><span class="hx-eyebrow__text">{hero.eyebrow}</span></span>
+            <h1 class="hx-h1 hx-cr-hero__title hx-c4-hero__title" id="careers-title">
+              <span class="hx-h1__line">
+                {
+                  words1.map((w, i) => (
+                    <>
+                      <span class="hx-w">
+                        <span style={`--i:${i}`}>{w}</span>
+                      </span>{' '}
+                    </>
+                  ))
+                }
+              </span>
+              <span class="hx-h1__line">
+                {
+                  words2.map((w, i) => (
+                    <>
+                      <span class="hx-w">
+                        <span class="hx-grad" style={`--i:${words1.length + 1 + i}`}>{w}</span>
+                      </span>{' '}
+                    </>
+                  ))
+                }
+              </span>
+            </h1>
+            <p class="hx-hero__lead hx-enter" style="--d:520">{hero.lead}</p>
+            <div class="hx-hero__cta hx-enter" style="--d:620">
+              <a class="hx-btn hx-btn--primary" href="#roles">
+                {hero.primary}
+                <Icon name="arrow-right" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. What we build -->
+      <section class="hx-section" aria-labelledby="product-title">
+        <div class="hx-rule" aria-hidden="true"></div>
+        <div class="hx-container hx-cr-split">
+          <header class="hx-head hx-head--left hx-cr-split__head" data-reveal>
+            <span class="hx-eyebrow"><span class="hx-eyebrow__text">{product.eyebrow}</span></span>
+            <h2 class="hx-h2 hx-cr-h2" id="product-title">{product.heading}</h2>
+            {product.paragraphs.map((p) => <p class="hx-sub">{p}</p>)}
+          </header>
+
+          <div class="hx-cr-split__body" data-reveal style="--d:120">
+            <ul class="hx-c4-products">
+              {
+                product.products.map((p) => (
+                  <li class="hx-card hx-c4-product">
+                    <h3>{p.name}</h3>
+                    <p>{p.text}</p>
+                  </li>
+                ))
+              }
+            </ul>
+            <dl class="hx-cr-facts hx-c4-facts">
+              <div>
+                <dt>Weekly npm downloads</dt>
+                <dd>{STATS.weeklyDownloads}</dd>
+              </div>
+              <div>
+                <dt>GitHub stars</dt>
+                <dd>{STATS.githubStars}</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Where we are -->
+      <section class="hx-section" aria-labelledby="team-title">
+        <div class="hx-rule" aria-hidden="true"></div>
+        <div class="hx-container">
+          <header class="hx-head" data-reveal>
+            <span class="hx-eyebrow"><span class="hx-eyebrow__text">{team.eyebrow}</span></span>
+            <h2 class="hx-h2 hx-cr-h2" id="team-title">{team.heading}</h2>
+            <p class="hx-sub">{team.sub}</p>
+          </header>
+
+          <div class="hx-cr-growth__grid">
+            <div class="hx-card hx-cr-team hx-c4-team" data-reveal>
+              <p class="hx-cr-team__value">{team.team.value}</p>
+              <p class="hx-cr-team__label">{team.team.label}</p>
+            </div>
+
+            <ul class="hx-cr-focus__list hx-c4-focus" data-reveal style="--d:120">
+              {
+                team.focus.map((item) => (
+                  <li class="hx-cr-focus__item">
+                    <h3>{item.title}</h3>
+                    <p>{item.text}</p>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. How we work -->
+      <section class="hx-section" aria-labelledby="work-title">
+        <div class="hx-rule" aria-hidden="true"></div>
+        <div class="hx-container">
+          <header class="hx-head" data-reveal>
+            <span class="hx-eyebrow"><span class="hx-eyebrow__text">{work.eyebrow}</span></span>
+            <h2 class="hx-h2 hx-cr-h2" id="work-title">{work.heading}</h2>
+            <p class="hx-sub">{work.sub}</p>
+          </header>
+
+          <ul class="hx-c4-points">
+            {
+              work.points.map((point, i) => (
+                <li class="hx-card hx-c4-point" data-reveal style={`--d:${i * 80}`}>
+                  <h3>{point.title}</h3>
+                  <p>{point.text}</p>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </section>
+
+      <!-- 5. Open roles (active jobs from jobs.json, V4 texts from careers4.ts) -->
+      <section class="hx-section hx-cr-positions" id="roles" aria-labelledby="roles-title">
+        <div class="hx-rule" aria-hidden="true"></div>
+        <div class="hx-container">
+          <header class="hx-head" data-reveal>
+            <span class="hx-eyebrow"><span class="hx-eyebrow__text">{roles.eyebrow}</span></span>
+            <h2 class="hx-h2 hx-cr-h2" id="roles-title">{roles.heading}</h2>
+            <p class="hx-sub">{roles.sub}</p>
+          </header>
+
+          {
+            jobs.length > 0 ? (
+              <>
+                <ul class="hx-cr-jobs">
+                  {jobs.map(({ job, v4 }, i) => (
+                    <li class="hx-card hx-cr-job" data-reveal style={`--d:${i * 90}`}>
+                      <div class="hx-cr-job__main">
+                        <h3 class="hx-cr-job__title">
+                          <a class="hx-cr-job__link" href={`/careers4/jobs/${job.id}/`}>
+                            {v4.title}
+                          </a>
+                        </h3>
+                        <p class="hx-c4-job__text">{v4.card}</p>
+                        <ul class="hx-cr-job__meta" aria-label="Role details">
+                          <li class="hx-chip">{job.department}</li>
+                          {'type' in job && job.type && <li class="hx-chip">{job.type}</li>}
+                          <li class="hx-chip">{job.location}</li>
+                          {'salary' in job && job.salary?.display && <li class="hx-chip">{job.salary.display}</li>}
+                        </ul>
+                      </div>
+                      <span class="hx-cr-job__go" aria-hidden="true">
+                        {roles.view}
+                        <Icon name="arrow-right" />
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div class="hx-c4-terms" data-reveal>
+                  <h3 class="hx-cr-label">{roles.terms.heading}</h3>
+                  <ul>
+                    {roles.terms.items.map((item) => <li>{item}</li>)}
+                  </ul>
+                </div>
+              </>
+            ) : (
+              <div class="hx-card hx-cr-empty" data-reveal>
+                <h3>{roles.emptyHeading}</h3>
+                <p>{roles.emptyText}</p>
+                <a class="hx-btn hx-btn--ghost" href="#open-application">{open.cta}</a>
+              </div>
+            )
+          }
+        </div>
+      </section>
+
+      <!-- 6. Open application: humble, one CTA -->
+      <section class="hx-section" id="open-application" aria-labelledby="open-title">
+        <div class="hx-rule" aria-hidden="true"></div>
+        <div class="hx-container">
+          <div class="hx-card hx-c4-open" data-reveal>
+            <span class="hx-eyebrow"><span class="hx-eyebrow__text">{open.eyebrow}</span></span>
+            <h2 class="hx-h2 hx-cr-h2" id="open-title">{open.heading}</h2>
+            {open.paragraphs.map((p) => <p class="hx-sub">{p}</p>)}
+            <div class="hx-cr-pitch__cta">
+              <a class="hx-btn hx-btn--primary" href={applyUrl} target="_blank" rel="noopener noreferrer">
+                <Icon name="square-pen" />
+                {open.cta}
+                <span class="hx-cr-sr"> (opens in a new tab)</span>
+              </a>
+              <p class="hx-cr-pitch__note">{open.formNote}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <Footer client:visible />
+  </div>
+</Layout>
+
+<script>
+  import '../components/home/scripts/main.ts';
+</script>

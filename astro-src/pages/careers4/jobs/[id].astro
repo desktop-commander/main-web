@@ -1,0 +1,147 @@
+---
+/**
+ * /careers4/jobs/<id>/ – review-only job pages for careers version 4 (Dec. 31, 2026).
+ *
+ * Same look as the live job page (pages/careers/jobs/[id].astro), but the text
+ * comes from the V4 rewrites in astro-src/data/careers4.ts. Employment terms
+ * (department, type, location, salary, apply URL) are read from
+ * src/data/jobs.json, so they stay identical to the live roles. The live job
+ * page and jobs.json are not changed by this file.
+ *
+ * Built only for active jobs that have a V4 text. Always noindex (so the
+ * sitemap generator skips them), no JobPosting data, and only /careers4/
+ * links here. The back link returns to /careers4/#roles.
+ */
+import Layout from '../../../layouts/Layout.astro';
+import PostHogInit from '../../../../src/components/PostHogInit';
+import Navigation from '../../../components/Navigation.astro';
+import Footer from '../../../../src/components/Footer';
+import jobsData from '../../../../src/data/jobs.json';
+import { careers4Jobs, type V4Job } from '../../../data/careers4';
+
+export async function getStaticPaths() {
+  return jobsData.jobs
+    .filter((job) => job.isActive && careers4Jobs[job.id])
+    .map((job) => ({ params: { id: job.id }, props: { job, v4: careers4Jobs[job.id] } }));
+}
+
+type Job = (typeof jobsData.jobs)[number];
+const { job, v4 } = Astro.props as { job: Job; v4: V4Job };
+const salary = (job as { salary?: { display: string } }).salary;
+const jobType = (job as { type?: string }).type;
+
+const check = `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-primary flex-shrink-0 mt-0.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+const chip =
+  'inline-flex items-center gap-1.5 rounded-md border px-3 py-1 text-xs font-semibold border-transparent bg-secondary text-secondary-foreground';
+const applyBtn =
+  'inline-flex items-center justify-center gap-2 rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring bg-primary text-primary-foreground hover:bg-primary/90 focus-visible:ring-offset-2 focus-visible:ring-offset-background h-11 px-8';
+---
+
+<Layout
+  title={`${v4.title} - Desktop Commander`}
+  description={v4.summary}
+  robots="noindex, follow, noai, noimageai"
+  googlebot="noindex, follow, noai"
+>
+  <PostHogInit client:load />
+
+  <div class="min-h-screen bg-background">
+    <Navigation />
+    <main class="pt-20">
+      <div class="relative bg-gradient-to-br from-primary/5 via-background to-background border-b">
+        <div class="container mx-auto px-4 py-12 max-w-4xl">
+          <a
+            href="/careers4/#roles"
+            class="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring hover:bg-accent hover:text-accent-foreground mb-6 -ml-2 text-muted-foreground h-10 px-4 py-2"
+          >
+            <svg class="h-4 w-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+            </svg>
+            Back to careers
+          </a>
+
+          <h1 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">{v4.title}</h1>
+          <p class="text-lg text-muted-foreground leading-relaxed max-w-2xl mb-6">{v4.summary}</p>
+
+          <ul class="flex flex-wrap gap-3 mb-6" aria-label="Role details">
+            <li class={chip}>{job.department}</li>
+            {jobType && <li class={chip}>{jobType}</li>}
+            <li class={chip}>{job.location}</li>
+            {salary && <li class={chip}>{salary.display}</li>}
+          </ul>
+
+          <a href={job.applyUrl} target="_blank" rel="noopener noreferrer" class={applyBtn}>
+            <span>{v4.apply.cta}</span>
+            <span class="sr-only"> (opens in a new tab)</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="container mx-auto px-4 py-12 max-w-4xl">
+        <div class="space-y-10">
+          {
+            v4.sections.map((section, i) => (
+              <>
+                {i > 0 && <hr class="border-border" />}
+                <section>
+                  <h2 class="text-2xl font-semibold mb-4">{section.heading}</h2>
+                  {section.paragraphs && (
+                    <div class:list={['text-muted-foreground space-y-4 text-base leading-relaxed', (section.items || section.groups) && 'mb-5']}>
+                      {section.paragraphs.map((p) => <p>{p}</p>)}
+                    </div>
+                  )}
+                  {section.items && (
+                    <ul class="space-y-3">
+                      {section.items.map((item) => (
+                        <li class="flex items-start gap-3">
+                          <Fragment set:html={check} />
+                          <span class="text-muted-foreground leading-relaxed">{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {section.groups && (
+                    <div class="space-y-6">
+                      {section.groups.map((group) => (
+                        <div>
+                          <h3 class="text-lg font-semibold mb-3">{group.heading}</h3>
+                          <ul class="space-y-3">
+                            {group.items.map((item) => (
+                              <li class="flex items-start gap-3">
+                                <Fragment set:html={check} />
+                                <span class="text-muted-foreground leading-relaxed">{item}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                  {section.note && <p class="mt-5 text-base leading-relaxed font-medium">{section.note}</p>}
+                </section>
+              </>
+            ))
+          }
+
+          <div class="pt-8">
+            <section class="rounded-lg border bg-card text-card-foreground shadow-sm p-8 text-center" aria-labelledby="apply-title">
+              <h2 class="text-2xl font-semibold mb-4" id="apply-title">{v4.apply.heading}</h2>
+              <div class="text-muted-foreground space-y-4 mb-6 max-w-2xl mx-auto leading-relaxed">
+                {v4.apply.paragraphs.map((p) => <p>{p}</p>)}
+              </div>
+              <a href={job.applyUrl} target="_blank" rel="noopener noreferrer" class={`${applyBtn} mx-auto`}>
+                <span>{v4.apply.cta}</span>
+                <span class="sr-only"> (opens in a new tab)</span>
+              </a>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+    <Footer client:visible />
+  </div>
+</Layout>
+
+<style is:global>
+  @import '../../../../src/index.css';
+</style>
