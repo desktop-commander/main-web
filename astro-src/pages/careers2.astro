@@ -1,0 +1,340 @@
+---
+/**
+ * /careers2/ — review version of the redesigned careers page (Phase 1, Dec 2026).
+ *
+ * Unlisted on purpose: noindex (so generate-sitemap.js leaves it out), not in
+ * the navigation, footer or llms.txt, and nothing on the site links to it.
+ * This page reads the same job data as /careers/ (src/data/jobs.json) and links
+ * to the existing detail pages /careers/jobs/<id>/, where the application flow
+ * (job.applyUrl) stays as it is. The vacancy text itself was rewritten in
+ * Phase 2 (Dec 2026) in jobs.json and rendered by careers/jobs/[id].astro.
+ *
+ * Promotion to /careers/ (only with founder approval): move this markup into
+ * careers.astro (or render it from there), drop the robots/googlebot noindex
+ * overrides, then delete this file. See the Phase 1 implementation report.
+ *
+ * Built like /welcome/: same Layout, Navigation, Footer and the homepage
+ * design system (home.css, home-sections.css; "hx-" classes). Careers-only
+ * styles: components/careers/careers.css ("hx-cr-" prefix).
+ * Copy: astro-src/data/careers.ts (founder-approved messaging).
+ *
+ * No JobPosting structured data here: that belongs on the individual job
+ * pages, not on a list page.
+ *
+ * Phase 3 (Dec 2026): every application and pitch button goes to the one Tally
+ * form (APPLY_FORM_URL), and upcoming roles (jobs.json `status: "upcoming"`,
+ * not active) are listed in their own section (#upcoming), apart from the
+ * roles we are hiring for now. /careers/ does not list upcoming roles.
+ */
+import Layout from '../layouts/Layout.astro';
+import Navigation from '../components/Navigation.astro';
+import PostHogInit from '../../src/components/PostHogInit';
+import Footer from '../../src/components/Footer';
+import Icon from '../components/home/Icon.astro';
+import jobsData from '../../src/data/jobs.json';
+import { STATS } from '../../src/components/home-mcp/links';
+import { SITE_ORIGIN } from '../data/schema';
+import {
+  APPLY_FORM_URL,
+  careersMeta as meta,
+  careersHero as hero,
+  careersMission as mission,
+  careersGrowth as growth,
+  careersPitch as pitch,
+  careersPositions as positions,
+  careersUpcoming as upcomingCopy,
+  careersFinal as final,
+} from '../data/careers';
+import '../components/home/home.css';
+import '../components/home/home-sections.css';
+import '../components/careers/careers.css';
+
+type Status = { status?: string; upcoming?: { label: string; timing: string } };
+const activeJobs = jobsData.jobs.filter((job) => job.isActive && (job as Status).status !== 'upcoming');
+const upcomingJobs = jobsData.jobs.filter((job) => (job as Status).status === 'upcoming');
+const words1 = hero.titleLine1.split(' ');
+const words2 = hero.titleLine2.split(' ');
+
+const pageUrl = new URL(Astro.url.pathname, Astro.site || SITE_ORIGIN).href;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  '@id': `${pageUrl}#webpage`,
+  url: pageUrl,
+  name: meta.title,
+  description: meta.description,
+  inLanguage: 'en',
+  about: { '@id': `${SITE_ORIGIN}/#organization` },
+  publisher: { '@id': `${SITE_ORIGIN}/#organization` },
+};
+---
+
+<Layout
+  title={meta.title}
+  description={meta.description}
+  robots="noindex, follow, noai, noimageai"
+  googlebot="noindex, follow, noai"
+  jsonLd={jsonLd}
+>
+  <link rel="preload" href="/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+
+  <!-- Same reveal-on-scroll setup as the homepage (see HomePage.astro). -->
+  <script is:inline>
+    document.documentElement.classList.add('hx-js');
+    window.__hxFallback = setTimeout(function () {
+      document.documentElement.classList.add('hx-noanim');
+    }, 3000);
+  </script>
+
+  <PostHogInit client:idle />
+
+  <div class="hx min-h-screen">
+    <Navigation />
+    <main>
+      <!-- 1. Hero -->
+      <section class="hx-hero hx-cr-hero" aria-labelledby="careers-title">
+        <div class="hx-hero__glow" aria-hidden="true"></div>
+        <div class="hx-container">
+          <div class="hx-hero__top">
+            <span class="hx-eyebrow hx-enter" style="--d:40"><span class="hx-eyebrow__text">{hero.eyebrow}</span></span>
+            <h1 class="hx-h1 hx-cr-hero__title" id="careers-title">
+              <span class="hx-h1__line">
+                {
+                  words1.map((w, i) => (
+                    <>
+                      <span class="hx-w">
+                        <span style={`--i:${i}`}>{w}</span>
+                      </span>{' '}
+                    </>
+                  ))
+                }
+              </span>
+              <span class="hx-h1__line">
+                {
+                  words2.map((w, i) => (
+                    <>
+                      <span class="hx-w">
+                        <span class="hx-grad" style={`--i:${words1.length + 1 + i}`}>{w}</span>
+                      </span>{' '}
+                    </>
+                  ))
+                }
+              </span>
+            </h1>
+            <p class="hx-hero__lead hx-enter" style="--d:520">{hero.lead}</p>
+            <div class="hx-hero__cta hx-enter" style="--d:620">
+              <a class="hx-btn hx-btn--primary" href="#positions">
+                {hero.primary}
+                <Icon name="arrow-right" />
+              </a>
+              <a class="hx-btn hx-btn--ghost" href="#pitch">{hero.secondary}</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. What we build -->
+      <section class="hx-section hx-cr-mission" aria-labelledby="mission-title">
+        <div class="hx-rule" aria-hidden="true"></div>
+        <div class="hx-container hx-cr-split">
+          <header class="hx-head hx-head--left hx-cr-split__head" data-reveal>
+            <span class="hx-eyebrow"><span class="hx-eyebrow__text">{mission.eyebrow}</span></span>
+            <h2 class="hx-h2 hx-cr-h2" id="mission-title">{mission.heading}</h2>
+            {mission.paragraphs.map((p) => <p class="hx-sub">{p}</p>)}
+          </header>
+
+          <div class="hx-cr-split__body" data-reveal style="--d:120">
+            <p class="hx-cr-label">{mission.usesLabel}</p>
+            <ul class="hx-cr-uses">
+              {mission.uses.map((use) => <li class="hx-chip hx-cr-uses__item">{use}</li>)}
+            </ul>
+            <p class="hx-cr-positioning">{mission.positioning}</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Growth -->
+      <section class="hx-section hx-cr-growth" aria-labelledby="growth-title">
+        <div class="hx-rule" aria-hidden="true"></div>
+        <div class="hx-container">
+          <header class="hx-head" data-reveal>
+            <span class="hx-eyebrow"><span class="hx-eyebrow__text">{growth.eyebrow}</span></span>
+            <h2 class="hx-h2 hx-cr-h2" id="growth-title">{growth.heading}</h2>
+            <p class="hx-sub">{growth.sub}</p>
+          </header>
+
+          <div class="hx-cr-growth__grid">
+            <div class="hx-card hx-cr-team" data-reveal>
+              <p class="hx-cr-team__value">{growth.team.value}</p>
+              <p class="hx-cr-team__label">{growth.team.label}</p>
+              <dl class="hx-cr-facts">
+                <div>
+                  <dt>Weekly npm downloads</dt>
+                  <dd>{STATS.weeklyDownloads}</dd>
+                </div>
+                <div>
+                  <dt>GitHub stars</dt>
+                  <dd>{STATS.githubStars}</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="hx-cr-focus" data-reveal style="--d:120">
+              <h3 class="hx-cr-label">{growth.focusLabel}</h3>
+              <ul class="hx-cr-focus__list">
+                {
+                  growth.focus.map((item) => (
+                    <li class="hx-cr-focus__item">
+                      <h4>{item.title}</h4>
+                      <p>{item.text}</p>
+                    </li>
+                  ))
+                }
+              </ul>
+            </div>
+          </div>
+
+          <p class="hx-cr-closing" data-reveal>{growth.closing}</p>
+        </div>
+      </section>
+
+      <!-- 4. Pitch us -->
+      <section class="hx-section hx-cr-pitch" id="pitch" aria-labelledby="pitch-title">
+        <div class="hx-rule" aria-hidden="true"></div>
+        <div class="hx-container">
+          <div class="hx-card hx-cr-pitch__card" data-reveal>
+            <div class="hx-cr-pitch__intro">
+              <span class="hx-eyebrow"><span class="hx-eyebrow__text">{pitch.eyebrow}</span></span>
+              <h2 class="hx-h2 hx-cr-h2" id="pitch-title">{pitch.heading}</h2>
+              {pitch.paragraphs.map((p) => <p class="hx-sub">{p}</p>)}
+            </div>
+
+            <div class="hx-cr-pitch__body">
+              <p class="hx-cr-pitch__lead">{pitch.promptsLead}</p>
+              <ol class="hx-cr-prompts">
+                {pitch.prompts.map((q) => <li>{q}</li>)}
+              </ol>
+              <p class="hx-cr-pitch__velocity">{pitch.velocity}</p>
+              <p class="hx-cr-pitch__maybe">{pitch.maybe}</p>
+              <div class="hx-cr-pitch__cta">
+                <a class="hx-btn hx-btn--primary" href={APPLY_FORM_URL} target="_blank" rel="noopener noreferrer">
+                  <Icon name="square-pen" />
+                  {pitch.cta}
+                  <span class="hx-cr-sr"> (opens in a new tab)</span>
+                </a>
+                <p class="hx-cr-pitch__note">{pitch.formNote}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Open positions (from src/data/jobs.json, linking to the existing job pages) -->
+      <section class="hx-section hx-cr-positions" id="positions" aria-labelledby="positions-title">
+        <div class="hx-rule" aria-hidden="true"></div>
+        <div class="hx-container">
+          <header class="hx-head" data-reveal>
+            <span class="hx-eyebrow"><span class="hx-eyebrow__text">{positions.eyebrow}</span></span>
+            <h2 class="hx-h2 hx-cr-h2" id="positions-title">{positions.heading}</h2>
+            <p class="hx-sub">{positions.sub}</p>
+          </header>
+
+          {
+            activeJobs.length > 0 ? (
+              <ul class="hx-cr-jobs">
+                {activeJobs.map((job, i) => (
+                  <li class="hx-card hx-cr-job" data-reveal style={`--d:${i * 90}`}>
+                    <div class="hx-cr-job__main">
+                      <h3 class="hx-cr-job__title">
+                        <a class="hx-cr-job__link" href={`/careers/jobs/${job.id}/`}>
+                          {job.title}
+                        </a>
+                      </h3>
+                      <ul class="hx-cr-job__meta" aria-label="Role details">
+                        <li class="hx-chip">{job.department}</li>
+                        <li class="hx-chip">{job.location}</li>
+                        {'type' in job && job.type && <li class="hx-chip">{job.type}</li>}
+                        {'salary' in job && job.salary?.display && <li class="hx-chip">{job.salary.display}</li>}
+                      </ul>
+                    </div>
+                    <span class="hx-cr-job__go" aria-hidden="true">
+                      {positions.view}
+                      <Icon name="arrow-right" />
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <div class="hx-card hx-cr-empty" data-reveal>
+                <h3>{positions.emptyHeading}</h3>
+                <p>{positions.emptyText}</p>
+                <a class="hx-btn hx-btn--ghost" href="#pitch">{final.cta}</a>
+              </div>
+            )
+          }
+        </div>
+      </section>
+
+      <!-- 6. Upcoming roles (jobs.json status "upcoming"): planned, not open yet -->
+      {
+        upcomingJobs.length > 0 && (
+          <section class="hx-section hx-cr-positions hx-cr-upcoming" id="upcoming" aria-labelledby="upcoming-title">
+            <div class="hx-rule" aria-hidden="true"></div>
+            <div class="hx-container">
+              <header class="hx-head" data-reveal>
+                <span class="hx-eyebrow"><span class="hx-eyebrow__text">{upcomingCopy.eyebrow}</span></span>
+                <h2 class="hx-h2 hx-cr-h2" id="upcoming-title">{upcomingCopy.heading}</h2>
+                <p class="hx-sub">{upcomingCopy.sub}</p>
+              </header>
+              <ul class="hx-cr-jobs">
+                {upcomingJobs.map((job, i) => (
+                  <li class="hx-card hx-cr-job hx-cr-job--upcoming" data-reveal style={`--d:${i * 90}`}>
+                    <div class="hx-cr-job__main">
+                      <p class="hx-cr-job__flag">{(job as Status).upcoming?.label ?? 'Upcoming opportunity'}</p>
+                      <h3 class="hx-cr-job__title">
+                        <a class="hx-cr-job__link" href={`/careers/jobs/${job.id}/`}>
+                          {job.title}
+                        </a>
+                      </h3>
+                      <ul class="hx-cr-job__meta" aria-label="Role details">
+                        {(job as Status).upcoming?.timing && <li class="hx-chip hx-chip--blue">{(job as Status).upcoming?.timing}</li>}
+                        <li class="hx-chip">{job.department}</li>
+                        <li class="hx-chip">{job.location}</li>
+                      </ul>
+                    </div>
+                    <span class="hx-cr-job__go" aria-hidden="true">
+                      {upcomingCopy.view}
+                      <Icon name="arrow-right" />
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )
+      }
+
+      <!-- 7. Closing band: heading, one line, two buttons (homepage rule: no decoration) -->
+      <section class="hx-section hx-final" aria-labelledby="final-title">
+        <div class="hx-rule" aria-hidden="true"></div>
+        <div class="hx-container hx-final__inner">
+          <h2 class="hx-h2" id="final-title" data-reveal>{final.heading}</h2>
+          <p class="hx-sub" data-reveal style="--d:80">{final.sub}</p>
+          <div class="hx-hero__cta" data-reveal style="--d:160">
+            <a class="hx-btn hx-btn--primary" href={APPLY_FORM_URL} target="_blank" rel="noopener noreferrer">
+              {final.cta}
+              <Icon name="arrow-right" />
+              <span class="hx-cr-sr"> (opens in a new tab)</span>
+            </a>
+            <a class="hx-btn hx-btn--ghost" href="#positions">{final.secondary}</a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <Footer client:visible />
+  </div>
+</Layout>
+
+<script>
+  import '../components/home/scripts/main.ts';
+</script>

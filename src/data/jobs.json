@@ -1,59 +1,246 @@
 {
+  "locationPolicy": {
+    "label": "Remote · European time zones",
+    "paragraphs": [
+      "We're a distributed team with our core in Riga, Latvia, and colleagues working remotely from other locations and countries. We embrace remote work and welcome candidates from across Europe. You don't need to relocate to Riga.",
+      "We value working together during shared Riga business hours. Experience has shown us that significantly different local time zones don't work well, even when candidates offer to adjust their hours. So we're looking for people based in Europe whose local time zone is within two hours of Riga's."
+    ]
+  },
   "jobs": [
     {
       "id": "senior-fullstack-ai-engineer-2025",
-      "title": "Senior Full Stack AI Engineer",
+      "title": "Senior Software Engineer — AI Products & Infrastructure",
       "department": "Engineering",
-      "location": "Remote (Latvia/Portugal based team)",
+      "location": "Remote · European time zones",
       "type": "Full-time",
-      "description": "Desktop Commander, an early stage startup is seeking a Senior AI Full Stack Engineer to develop AI applications that integrate with LLMs and the Model Context Protocol (MCP) ecosystem.\n\nYou'll work at the forefront of AI technology, creating intelligent applications that enable seamless human-AI collaboration. As the first technical hire outside the founding team, you'll have incredible upside and be expected to make a meaningful impact quickly.\n\nYou'll build and maintain AI applications using modern JavaScript/TypeScript, backed by our Google Cloud infrastructure. This role involves deep LLM integration, MCP implementations, and creating intuitive user experiences for AI-powered workflows.\n\nWe are looking for a driven, independent person who truly cares about delivering results, making an impact, and driving the company forward. Our team is based in Latvia and Portugal.\n\nIf you believe you are qualified but your skills don't perfectly match every item listed, we encourage you to apply anyway. We value potential, learning ability, and motivation as much as formal skill matches.",
+      "summary": "Join Desktop Commander as a Senior Software Engineer building AI products and infrastructure. Full-time, remote from European time zones within two hours of Riga, €4,500–6,500 gross per month.",
+      "salary": {
+        "currency": "EUR",
+        "min": 4500,
+        "max": 6500,
+        "period": "MONTH",
+        "basis": "gross",
+        "display": "€4,500–6,500 gross per month"
+      },
+      "description": "At Desktop Commander, we're building technology that allows people to do real work with AI. Our products connect AI assistants such as ChatGPT and Claude to computers, servers, files, applications, and tools, allowing them to go beyond conversation and actually accomplish things.\n\nWhat started as an open-source project for software developers has grown into products used for research, data analysis, content creation, software development, business automation, and much more.\n\nWe've reached product-market fit, we're growing, and we're entering 2027 as a team of 12 people, with an engineering team of at least six. We're improving our existing products, expanding into B2B and enterprise offerings, and exploring entirely new products and product lines.\n\nThere is no shortage of interesting problems to solve.",
+      "sections": [
+        {
+          "heading": "Help us build what AI can do",
+          "body": "description"
+        },
+        {
+          "heading": "What we build",
+          "items": [
+            "Full-stack TypeScript applications and user-facing product experiences",
+            "Scalable cloud infrastructure, distributed systems, and PostgreSQL",
+            "Cross-platform software that connects AI to computers",
+            "MCP servers and integrations with leading AI assistants and agents",
+            "Security, privacy, reliability, and enterprise capabilities",
+            "New products and experiments, including native Rust and other technologies",
+            "Internal tools and AI-powered automation"
+          ],
+          "note": "We don't expect expertise in everything."
+        },
+        {
+          "heading": "Own problems, not just implementations",
+          "paragraphs": [
+            "We want engineers who own problems, not just implementations: understanding the problem, discovering what users actually need, exploring possible solutions, making technical and product decisions, delivering working software, and learning from the results."
+          ],
+          "list": "responsibilities"
+        },
+        {
+          "heading": "Help us reinvent how software is built",
+          "paragraphs": [
+            "The way we build software is changing. So are we. Yesterday's engineering processes, tools, and practices aren't necessarily tomorrow's.",
+            "We continuously experiment with AI agents, new workflows, automation, and ways of organizing work, and we use our own products to build software and operate the company. You'll explore how AI changes engineering: how we can ship faster without compromising quality, tackle ambitious problems, and improve reliability while reducing repetitive manual work.",
+            "We don't have all the answers. We want your help shaping how we engineer, collaborate, and organize as we grow."
+          ]
+        },
+        {
+          "heading": "What we're looking for",
+          "list": "requirements",
+          "note": "We care more about what you've accomplished than about how well you match a checklist."
+        },
+        {
+          "heading": "Valuable but not mandatory",
+          "list": "niceToHave"
+        },
+        {
+          "heading": "Where and how we work",
+          "body": "locationPolicy"
+        },
+        {
+          "heading": "What we offer",
+          "list": "benefits"
+        }
+      ],
+      "apply": {
+        "heading": "Interested?",
+        "paragraphs": [
+          "Tell us what you could bring: what you've built, the problems you've solved, and the work you want to do next. Tell us what opportunities you see, what you would build, and how you would help us move faster, build better products, or become more successful.",
+          "Apply even if your experience doesn't perfectly match everything above."
+        ],
+        "cta": "Apply for this position"
+      },
       "responsibilities": [
-        "Build scalable AI assistant application integrating LLMs and MCP functionality",
-        "LLM Integration: Implement AI conversation flows, prompt management, streaming responses",
-        "Multi platform desktop architecture: Design Electron-based applications with secure IPC communication",
-        "MCP Integration: Develop integrations with MCP servers for enhanced AI capabilities",
-        "User Experience: Create intuitive interfaces for AI interactions and intelligent assistance",
-        "Provide technical support to customers, work with the user community and open source project"
+        "Talk to users, investigate data, experiment, and reconsider initial solutions",
+        "Move work forward independently, without every step being defined by a product or engineering manager",
+        "Collaborate with engineers, founders, and the wider team, with context, support, and autonomy",
+        "Care whether what you shipped made a difference"
       ],
       "requirements": [
-        "5+ years of software development with JavaScript/TypeScript and Node.js",
-        "Advanced TypeScript/NodeJS expertise",
-        "Experience with SQL databases and REST API development",
-        "Experience working with streaming APIs (e.g. SSE/WebSockets) for LLM responses, implementing end-to-end token streaming from LLM to backend and frontend with minimal latency",
-        "AI code generation and review experience",
-        "Building AI-powered features in production with LLM APIs (OpenAI, Anthropic, etc.) and understanding of how to translate machine intelligence into user value",
-        "Hands-on experience with prompt engineering and context management",
-        "AI Workflow automations: Experience and understanding of building workflow automations (experience with n8n will be a plus)",
-        "Client-server applications or API integrations experience",
-        "Familiarity with AI/ML concepts and LLM APIs",
-        "Understanding of async programming and event-driven architectures",
-        "Driven, independent person who truly cares about delivering results, making an impact, and driving the company forward"
+        "Strong engineering fundamentals and experience building production software",
+        "Depth in full-stack, backend, infrastructure, or systems programming",
+        "Experience with TypeScript, JavaScript, and Node.js, or the ability to learn them quickly",
+        "Independent ownership of ambiguous problems, from discovery to delivery",
+        "Product thinking and curiosity about users and outcomes",
+        "An active interest in AI-assisted engineering, and the ability to critically evaluate what agents produce",
+        "Sound judgment on architecture, security, testing, performance, and maintainability",
+        "Initiative, and clear communication in a distributed team"
       ],
       "niceToHave": [
-        "Model Context Protocol (MCP): MCP client implementation, tool calling, transport protocols (STDIO, SSE)",
-        "Cross-platform desktop development with Electron with IPC communication",
-        "Google Cloud Platform (GCP) experience",
-        "Docker and other containerization tools",
-        "Experience with internal process automation with n8n or similar tools",
-        "Developer Tools: Building SDKs, CLIs, or developer-facing applications",
-        "Knowledge about application security standards"
+        "MCP, AI agents, LLM integrations, and tool calling",
+        "TypeScript, React, Node.js, and PostgreSQL",
+        "Google Cloud Platform (GCP)",
+        "Distributed systems, real-time communication, and event-driven architecture",
+        "Native and cross-platform development with Rust",
+        "Security, privacy, observability, and reliability",
+        "Developer tools, APIs, SDKs, and open source",
+        "Automating engineering work with AI"
       ],
-      "bonusPoints": [
-        "Open Source Contributions: AI tools, LLM integrations, or MCP-related projects"
-      ],
+      "bonusPoints": [],
       "benefits": [
-        "You will be the first engineering hire besides the founding team, hence, the upside is as big as it can get",
-        "Transparent culture, where you will be exposed to working with investors and customers",
+        "€4,500–6,500 gross per month, depending on your experience and potential contribution",
         "Stock options after the trial period",
-        "Cutting-Edge AI Technology: Work with latest AI technologies and application development",
-        "Impactful Work: Build AI applications enhancing human productivity and collaboration",
-        "Learning Opportunities: Stay current with rapidly evolving AI/LLM landscape",
-        "Growth Path: Become a subject matter expert in AI client development and LLM integration",
-        "Competitive salary in line with market rates, your experience and impact - in the range of EUR 4500 to 6500 before taxes"
+        "A growing company that has reached product-market fit",
+        "Meaningful ownership and influence",
+        "Collaboration with experienced engineers and founders",
+        "A transparent culture, with exposure to customers, investors, and company strategy",
+        "Room to explore technologies and new products, and to shape how we work",
+        "Opportunities to grow your responsibilities and impact"
       ],
+      "jobPosting": {
+        "jobLocationType": "TELECOMMUTE",
+        "applicantCountries": []
+      },
       "applyUrl": "https://tally.so/r/nplBvB",
       "isActive": true,
       "postedDate": "2026-01-12"
+    },
+    {
+      "id": "security-software-engineer-ai-agents",
+      "title": "Security Software Engineer — AI Agents & Infrastructure",
+      "department": "Engineering",
+      "location": "Remote · European time zones",
+      "summary": "Join Desktop Commander as a Security Software Engineer making powerful AI agents safe to use. Full-time, remote from European time zones within two hours of Riga, €4,500–6,500 gross per month.",
+      "description": "At Desktop Commander, we build technology that allows AI assistants and agents to interact with computers, servers, files, applications, and tools to accomplish real work.\n\nAs agents become more capable, the security challenges become increasingly interesting and important. How do we give AI access to work environments without putting information, computers, and businesses at unnecessary risk? How do we protect users when agents encounter malicious instructions, untrusted information, or compromised systems? And how do we make powerful capabilities safe without making them frustrating to use?",
+      "sections": [
+        {
+          "heading": "Help us make powerful AI safe to use",
+          "body": "description"
+        },
+        {
+          "heading": "Do you enjoy figuring out how things can be broken?",
+          "paragraphs": [
+            "Some people naturally think about how a new product, feature, or technology could be exploited. They notice the assumptions others overlook, explore unintended use cases, and discover weaknesses. Then they want to understand why those weaknesses exist and find creative ways to defend against them.",
+            "For us, discovering vulnerabilities is only half of what makes this work interesting. The other half is building the mechanisms, architectures, and safeguards that prevent them."
+          ]
+        },
+        {
+          "heading": "What you could work on",
+          "list": "responsibilities",
+          "note": "You'll research emerging threats, experiment, and turn what you find into practical protection for our users."
+        },
+        {
+          "heading": "Build security into the product",
+          "paragraphs": [
+            "We want more than vulnerability reports and recommendations. You'll work alongside our engineers to design and implement solutions, influence architecture and product decisions, and independently identify problems and drive their solutions through implementation.",
+            "We want security to be one of our strengths, not a checklist."
+          ]
+        },
+        {
+          "heading": "What we're looking for",
+          "list": "requirements",
+          "note": "Prior AI security expertise isn't mandatory. We value how you think and how you approach unfamiliar challenges."
+        },
+        {
+          "heading": "Particularly valuable, but not mandatory",
+          "list": "niceToHave"
+        },
+        {
+          "heading": "Help shape how we approach security",
+          "paragraphs": [
+            "We've reached product-market fit, and we're entering 2027 as a team of 12. We're growing our existing products, pursuing new opportunities, and expanding into B2B and enterprise offerings.",
+            "You'll have the opportunity to influence how we approach security across our products, infrastructure, and engineering practices, and to help us move quickly while earning our users' trust."
+          ]
+        },
+        {
+          "heading": "Where and how we work",
+          "body": "locationPolicy"
+        },
+        {
+          "heading": "What we offer",
+          "list": "benefits"
+        }
+      ],
+      "apply": {
+        "heading": "Interested?",
+        "paragraphs": [
+          "Tell us how you think. Tell us about vulnerabilities you've discovered, systems you've secured, problems you've investigated, or tools you've built. Tell us what interests you about AI security, what you would investigate or improve, and what you would bring to Desktop Commander.",
+          "Tell us how you would help us build products people can trust with their computers and information."
+        ],
+        "cta": "Apply for this position"
+      },
+      "responsibilities": [
+        "Protecting users' computers, files, credentials, and sensitive information",
+        "Securing how agents interact with local and remote environments",
+        "Discovering and defending against vulnerabilities in MCP servers, agent integrations, and execution environments",
+        "Defending against emerging threats such as prompt injection and unintended agent behavior",
+        "Permission systems, access controls, isolation, and safeguards for sensitive operations",
+        "Securing cloud infrastructure, APIs, authentication, and data storage",
+        "Security reviews, threat modeling, and authorized adversarial testing",
+        "Vulnerability detection, monitoring, and incident response",
+        "Enterprise security capabilities",
+        "Helping our engineering team build secure software through tools, practices, and automation"
+      ],
+      "requirements": [
+        "A naturally curious, adversarial mindset",
+        "Strong software engineering and security fundamentals",
+        "Experience discovering, understanding, and mitigating vulnerabilities",
+        "The ability to translate security research into practical engineering",
+        "A solid understanding of security boundaries, authentication, authorization, and data protection",
+        "The ability to reason about complex systems and their unintended interactions",
+        "Initiative and end-to-end ownership",
+        "Clear, constructive communication",
+        "Curiosity about AI agents and emerging technologies"
+      ],
+      "niceToHave": [
+        "Offensive security, penetration testing, vulnerability research, or responsible disclosure",
+        "Application, cloud, infrastructure, or endpoint security",
+        "Sandboxing, process isolation, or operating system security",
+        "Distributed systems, APIs, or secure remote execution",
+        "AI agents, MCP, LLM integrations, or prompt injection defenses",
+        "TypeScript, Node.js, Rust, or other systems languages",
+        "Security automation, supply chain security, or secure development practices",
+        "Open-source security contributions, research, or personal projects"
+      ],
+      "bonusPoints": [],
+      "benefits": [
+        "€4,500–6,500 gross per month, depending on your experience and potential contribution",
+        "Stock options after the trial period"
+      ],
+      "applyUrl": "https://tally.so/r/nplBvB",
+      "isActive": true,
+      "type": "Full-time",
+      "salary": {
+        "currency": "EUR",
+        "min": 4500,
+        "max": 6500,
+        "period": "MONTH",
+        "basis": "gross",
+        "display": "€4,500–6,500 gross per month"
+      },
+      "postedDate": "2026-12-31"
     }
   ]
 }

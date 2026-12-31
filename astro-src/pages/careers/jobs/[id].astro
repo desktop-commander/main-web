@@ -4,6 +4,7 @@ import PostHogInit from '../../../../src/components/PostHogInit';
 import Navigation from '../../../components/Navigation.astro';
 import Footer from '../../../../src/components/Footer';
 import jobsData from '../../../../src/data/jobs.json';
+import { SITE_ORIGIN, organizationSchema } from '../../../data/schema';
 
 // Generate static paths for all jobs
 export async function getStaticPaths() {
@@ -39,11 +40,135 @@ const formatResponsibility = (text: string) => {
   }
   return { label: null, rest: text };
 };
+
+/*
+ * Vacancy body. A job with `sections` (Phase 2 format, Dec 2026) is rendered
+ * section by section, in order, under the headings given in the data. Each
+ * section can have:
+ *   body: "description"  -> job.description, split into paragraphs on blank lines
+ *   body: "locationPolicy" -> the shared "Where and how we work" text at the
+ *                           top of jobs.json (one wording for every role)
+ *   paragraphs: [...]    -> its own paragraphs
+ *   items: [...]         -> its own bullet list
+ *   list: "<key>"        -> a bullet list from that key of the job
+ *                           (responsibilities, requirements, niceToHave, benefits).
+ *                           Those keys stay at the top level because /careers/ and
+ *                           the legacy React JobListings read them.
+ *   note: "..."          -> a closing line after the list
+ * A job without `sections` renders the original fixed layout below.
+ */
+type Section = {
+  heading: string;
+  body?: 'description' | 'locationPolicy';
+  paragraphs?: string[];
+  items?: string[];
+  list?: 'responsibilities' | 'requirements' | 'niceToHave' | 'benefits';
+  note?: string;
+};
+const sections: Section[] = (job as { sections?: Section[] }).sections ?? [];
+const locationPolicy = (jobsData as { locationPolicy?: { paragraphs: string[] } }).locationPolicy;
+const sectionParagraphs = (s: Section) =>
+  s.body === 'description'
+    ? job.description.split('\n\n')
+    : s.body === 'locationPolicy'
+      ? locationPolicy?.paragraphs ?? []
+      : s.paragraphs ?? [];
+const sectionItems = (s: Section) => (s.list ? (job[s.list] as string[]) ?? [] : s.items ?? []);
+
+type Apply = { heading: string; paragraphs: string[]; cta: string };
+const apply = (job as { apply?: Apply }).apply;
+const salary = (job as { salary?: { currency: string; min: number; max: number; period: string; display: string } }).salary;
+const metaDescription = (job as { summary?: string }).summary ?? job.description;
+const jobType = (job as { type?: string }).type;
+const postedDate = (job as { postedDate?: string }).postedDate;
+
+/*
+ * Upcoming role (Phase 3, Dec 2026): a role we plan but are not hiring for yet
+ * (`status: "upcoming"`, `isActive: false`). It gets its own page so people can
+ * express interest, but it is noindex, has no JobPosting data, no posted date
+ * and no employment terms, and it is labelled as upcoming at the top. It is
+ * listed only on the /careers2/ review page (#upcoming), not on /careers/, so
+ * its back link goes there. At promotion, point it at /careers/#upcoming.
+ */
+type Upcoming = { label: string; timing: string; notice: string };
+const upcoming =
+  (job as { status?: string }).status === 'upcoming' ? (job as { upcoming?: Upcoming }).upcoming : undefined;
+const backHref = upcoming ? '/careers2/#upcoming' : '/careers/';
+const heroCta = upcoming ? apply?.cta ?? 'Express interest' : 'Apply for this Position';
+const pageTitle = upcoming ? `${job.title} (upcoming opportunity) - Desktop Commander` : `${job.title} - Desktop Commander`;
+
+/*
+ * JobPosting structured data, only for an active job in the sections format,
+ * and only from fields that are in the job data (no invented address, dates
+ * or validity). Remote applicant countries come from `jobPosting`.
+ *
+ * Phase 3 (Dec 2026): the location is now "people based in Europe whose time
+ * zone is within two hours of Riga", not a list of countries, and no country
+ * list has been confirmed. Google needs applicantLocationRequirements (at least
+ * one country) for a remote-only job, and a guessed list (such as the EU 27)
+ * would misstate who can apply. So the markup is only emitted once
+ * `jobPosting.applicantCountries` holds a confirmed, non-empty list; until
+ * then the job page has no JobPosting (as in production today).
+ */
+const pageUrl = new URL(`/careers/jobs/${job.id}/`, Astro.site || SITE_ORIGIN).href;
+const escapeHtml = (t: string) =>
+  t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const postingHtml = () =>
+  [
+    ...sections.map((s) => {
+      const ps = sectionParagraphs(s).map((p) => `<p>${escapeHtml(p)}</p>`).join('');
+      const items = sectionItems(s);
+      const list = items.length ? `<ul>${items.map((i) => `<li>${escapeHtml(i)}</li>`).join('')}</ul>` : '';
+      const note = s.note ? `<p>${escapeHtml(s.note)}</p>` : '';
+      return `<h2>${escapeHtml(s.heading)}</h2>${ps}${list}${note}`;
+    }),
+    apply
+      ? `<h2>${escapeHtml(apply.heading)}</h2>${apply.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('')}`
+      : '',
+  ].join('');
+const posting = (job as { jobPosting?: { jobLocationType?: string; applicantCountries?: string[] } }).jobPosting;
+const employmentTypes: Record<string, string> = { 'Full-time': 'FULL_TIME', 'Part-time': 'PART_TIME', Contract: 'CONTRACTOR' };
+const jsonLd =
+  job.isActive && !upcoming && sections.length > 0 && (posting?.applicantCountries?.length ?? 0) > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'JobPosting',
+        title: job.title,
+        description: postingHtml(),
+        url: pageUrl,
+        datePosted: job.postedDate,
+        identifier: { '@type': 'PropertyValue', name: organizationSchema.name, value: job.id },
+        hiringOrganization: {
+          '@type': 'Organization',
+          '@id': organizationSchema['@id'],
+          name: organizationSchema.name,
+          sameAs: organizationSchema.url,
+          logo: organizationSchema.logo.url,
+        },
+        ...(employmentTypes[job.type] ? { employmentType: employmentTypes[job.type] } : {}),
+        ...(posting?.jobLocationType ? { jobLocationType: posting.jobLocationType } : {}),
+        ...(posting?.applicantCountries?.length
+          ? { applicantLocationRequirements: posting.applicantCountries.map((name) => ({ '@type': 'Country', name })) }
+          : {}),
+        ...(salary
+          ? {
+              baseSalary: {
+                '@type': 'MonetaryAmount',
+                currency: salary.currency,
+                value: { '@type': 'QuantitativeValue', minValue: salary.min, maxValue: salary.max, unitText: salary.period },
+              },
+            }
+          : {}),
+        directApply: false,
+      }
+    : undefined;
 ---
 
-<Layout 
-  title={`${job.title} - Desktop Commander`}
-  description={job.description}
+<Layout
+  title={pageTitle}
+  description={metaDescription}
+  jsonLd={jsonLd}
+  {...(upcoming ? { robots: 'noindex, follow, noai, noimageai', googlebot: 'noindex, follow, noai' } : {})}
 >
   <!-- Load PostHog early to initialize analytics -->
   <PostHogInit client:load />
@@ -56,8 +181,8 @@ const formatResponsibility = (text: string) => {
       <div class="relative bg-gradient-to-br from-primary/5 via-background to-background border-b">
         <div class="container mx-auto px-4 py-12 max-w-4xl">
           <!-- Back Button -->
-          <a 
-            href="/careers/"
+          <a
+            href={backHref}
             class="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring hover:bg-accent hover:text-accent-foreground mb-6 -ml-2 text-muted-foreground h-10 px-4 py-2"
           >
             <svg class="h-4 w-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -68,6 +193,9 @@ const formatResponsibility = (text: string) => {
 
           <!-- Header -->
           <div>
+            {upcoming && (
+              <p class="mb-3 text-sm font-semibold uppercase tracking-wider text-primary">{upcoming.label}</p>
+            )}
             <h1 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">{job.title}</h1>
             
             <div class="flex flex-wrap gap-3 mb-6">
@@ -85,13 +213,34 @@ const formatResponsibility = (text: string) => {
                 </svg>
                 {job.location}
               </span>
+              {jobType && (
               <span class="inline-flex items-center gap-1.5 rounded-md border px-3 py-1 text-xs font-semibold transition-colors border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80">
                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <circle cx="12" cy="12" r="10"></circle>
                   <polyline points="12 6 12 12 16 14"></polyline>
                 </svg>
-                {job.type}
+                {jobType}
               </span>
+              )}
+              {upcoming && (
+              <span class="inline-flex items-center gap-1.5 rounded-md border px-3 py-1 text-xs font-semibold border-primary/40 bg-primary/10 text-foreground">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                {upcoming.timing}
+              </span>
+              )}
+              {salary && (
+                <span class="inline-flex items-center gap-1.5 rounded-md border px-3 py-1 text-xs font-semibold transition-colors border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="20" height="12" x="2" y="6" rx="2"></rect>
+                    <circle cx="12" cy="12" r="2"></circle>
+                  </svg>
+                  {salary.display}
+                </span>
+              )}
+              {postedDate && (
               <span class="inline-flex items-center gap-1.5 rounded-md border px-3 py-1 text-xs font-semibold transition-colors border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80">
                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <rect width="18" height="18" x="3" y="4" rx="2" ry="2"></rect>
@@ -99,22 +248,30 @@ const formatResponsibility = (text: string) => {
                   <line x1="8" x2="8" y1="2" y2="6"></line>
                   <line x1="3" x2="21" y1="10" y2="10"></line>
                 </svg>
-                Posted {formatDate(job.postedDate)}
+                Posted {formatDate(postedDate)}
               </span>
+              )}
             </div>
+
+            {upcoming && (
+              <p class="mb-6 max-w-2xl rounded-md border border-primary/40 bg-primary/10 px-4 py-3 text-sm leading-relaxed text-foreground">
+                <strong class="font-semibold">{upcoming.label}.</strong> {upcoming.notice}
+              </p>
+            )}
 
             <!-- Apply Button in Hero -->
             <a
               href={job.applyUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center justify-center gap-2 rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dc-button-primary h-11 px-8"
+              class="inline-flex items-center justify-center gap-2 rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring bg-primary text-primary-foreground hover:bg-primary/90 focus-visible:ring-offset-2 focus-visible:ring-offset-background h-11 px-8"
             >
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <rect width="20" height="16" x="2" y="4" rx="2"></rect>
                 <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
               </svg>
-              <span>Apply for this Position</span>
+              <span>{heroCta}</span>
+              <span class="sr-only"> (opens in a new tab)</span>
             </a>
           </div>
         </div>
@@ -122,8 +279,65 @@ const formatResponsibility = (text: string) => {
 
       <!-- Main Content -->
       <div class="container mx-auto px-4 py-12 max-w-4xl">
+        {sections.length > 0 ? (
         <div class="space-y-10">
-          <!-- Description -->
+          {sections.map((section, i) => {
+            const paragraphs = sectionParagraphs(section);
+            const items = sectionItems(section);
+            return (
+              <>
+                {i > 0 && <hr class="border-border" />}
+                <section>
+                  <h2 class="text-2xl font-semibold mb-4">{section.heading}</h2>
+                  {paragraphs.length > 0 && (
+                    <div class:list={['text-muted-foreground space-y-4 text-base leading-relaxed', items.length > 0 && 'mb-5']}>
+                      {paragraphs.map((p) => <p>{p}</p>)}
+                    </div>
+                  )}
+                  {items.length > 0 && (
+                    <ul class="space-y-3">
+                      {items.map((item) => (
+                        <li class="flex items-start gap-3">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-primary flex-shrink-0 mt-0.5" aria-hidden="true">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                          </svg>
+                          <span class="text-muted-foreground leading-relaxed">{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {section.note && <p class="mt-5 text-base leading-relaxed font-medium">{section.note}</p>}
+                </section>
+              </>
+            );
+          })}
+
+          {apply && (
+            <div class="pt-8">
+              <section class="rounded-lg border bg-card text-card-foreground shadow-sm p-8 text-center" aria-labelledby="apply-title">
+                <h2 class="text-2xl font-semibold mb-4" id="apply-title">{apply.heading}</h2>
+                <div class="text-muted-foreground space-y-4 mb-6 max-w-2xl mx-auto leading-relaxed">
+                  {apply.paragraphs.map((p) => <p>{p}</p>)}
+                </div>
+                <a
+                  href={job.applyUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center gap-2 rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring bg-primary text-primary-foreground hover:bg-primary/90 focus-visible:ring-offset-2 focus-visible:ring-offset-background h-11 px-8 mx-auto"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                  </svg>
+                  <span>{apply.cta}</span>
+                  <span class="sr-only"> (opens in a new tab)</span>
+                </a>
+              </section>
+            </div>
+          )}
+        </div>
+        ) : (
+        <div class="space-y-10">
           <article>
             <h2 class="text-2xl font-semibold mb-4">About the Role</h2>
             <div class="text-muted-foreground space-y-4 text-base leading-relaxed">
@@ -135,7 +349,6 @@ const formatResponsibility = (text: string) => {
 
           <hr class="border-border" />
 
-          <!-- Responsibilities -->
           <section>
             <h2 class="text-2xl font-semibold mb-4">What you'll do:</h2>
             <ul class="space-y-3">
@@ -158,7 +371,6 @@ const formatResponsibility = (text: string) => {
 
           <hr class="border-border" />
 
-          <!-- Requirements -->
           <section>
             <h2 class="text-2xl font-semibold mb-4">What we're looking for:</h2>
             <ul class="space-y-3">
@@ -211,7 +423,6 @@ const formatResponsibility = (text: string) => {
             </>
           )}
 
-          <!-- Final CTA -->
           <div class="pt-8">
             <div class="rounded-lg border bg-card text-card-foreground shadow-sm p-8 text-center">
               <h3 class="text-2xl font-semibold mb-4">Ready to Apply?</h3>
@@ -222,7 +433,7 @@ const formatResponsibility = (text: string) => {
                 href={job.applyUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center justify-center gap-2 rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dc-button-primary h-11 px-8 mx-auto"
+                class="inline-flex items-center justify-center gap-2 rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring bg-primary text-primary-foreground hover:bg-primary/90 focus-visible:ring-offset-2 focus-visible:ring-offset-background h-11 px-8 mx-auto"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <rect width="20" height="16" x="2" y="4" rx="2"></rect>
@@ -233,6 +444,7 @@ const formatResponsibility = (text: string) => {
             </div>
           </div>
         </div>
+        )}
       </div>
 
     </div>

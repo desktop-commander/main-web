@@ -1,0 +1,390 @@
+/* ==========================================================================
+   Careers page (review route /careers2/). "hx-cr-" prefix.
+
+   Sits on top of the homepage design system (home.css, home-sections.css):
+   tokens, type, buttons, chips, cards and the reveal motion come from there.
+   Kept plain like the homepage: flat buttons, no patterned backgrounds.
+   ========================================================================== */
+
+/* Hero */
+.hx-cr-hero {
+  padding-bottom: clamp(48px, 6vw, 88px);
+}
+.hx-cr-hero .hx-eyebrow {
+  margin-bottom: clamp(18px, 2vw, 26px);
+}
+.hx-cr-hero__title {
+  font-size: clamp(2.5rem, 4.6vw + 1rem, 5.25rem);
+  text-wrap: balance;
+}
+
+.hx-cr-h2 {
+  font-size: clamp(2rem, 2.8vw + 0.9rem, 3.25rem);
+}
+
+.hx-cr-label {
+  margin-bottom: 16px;
+  font-family: var(--hx-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--hx-text-3);
+}
+
+/* What we build: heading left, uses right */
+.hx-cr-split {
+  display: grid;
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+@media (min-width: 960px) {
+  .hx-cr-split {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+}
+.hx-cr-split__head {
+  margin-bottom: 0;
+}
+.hx-cr-split__head .hx-sub + .hx-sub {
+  margin-top: 14px;
+}
+.hx-cr-split__body {
+  padding-top: 8px;
+}
+@media (min-width: 960px) {
+  .hx-cr-split__body {
+    padding-top: 44px;
+  }
+}
+
+.hx-cr-uses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.hx-cr-uses__item {
+  padding: 9px 15px;
+  font-family: var(--hx-font);
+  font-size: 15px;
+  letter-spacing: -0.005em;
+  color: var(--hx-text);
+  white-space: normal;
+}
+.hx-cr-positioning {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--hx-line-hi);
+  font-size: clamp(1.0625rem, 0.4vw + 0.95rem, 1.25rem);
+  line-height: 1.55;
+  color: var(--hx-text);
+  text-wrap: pretty;
+}
+
+/* Growth: team card + what we are working on */
+.hx-cr-growth__grid {
+  display: grid;
+  gap: 20px;
+}
+@media (min-width: 900px) {
+  .hx-cr-growth__grid {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 24px;
+  }
+}
+
+.hx-cr-team {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(28px, 3.4vw, 44px);
+}
+.hx-cr-team__value {
+  font-size: clamp(4.5rem, 7vw + 1rem, 7.5rem);
+  font-weight: 600;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  color: var(--hx-text);
+}
+.hx-cr-team__label {
+  max-width: 30ch;
+  margin-top: 14px;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  color: var(--hx-text-2);
+  text-wrap: pretty;
+}
+.hx-cr-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: auto;
+  padding-top: 28px;
+}
+.hx-cr-facts > div {
+  padding-top: 16px;
+  border-top: 1px solid var(--hx-line-hi);
+}
+.hx-cr-facts dt {
+  font-size: 13.5px;
+  color: var(--hx-text-3);
+}
+.hx-cr-facts dd {
+  margin-top: 4px;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--hx-text);
+}
+
+.hx-cr-focus {
+  padding: clamp(4px, 1vw, 12px) 0;
+}
+.hx-cr-focus__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.hx-cr-focus__item {
+  padding: 20px 0;
+  border-top: 1px solid var(--hx-line-hi);
+}
+.hx-cr-focus__item:last-child {
+  border-bottom: 1px solid var(--hx-line-hi);
+}
+.hx-cr-focus__item h4 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--hx-text);
+}
+.hx-cr-focus__item p {
+  margin-top: 6px;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--hx-text-2);
+}
+
+.hx-cr-closing {
+  max-width: 760px;
+  margin: clamp(40px, 5vw, 64px) auto 0;
+  text-align: center;
+  font-size: clamp(1.125rem, 0.6vw + 1rem, 1.4375rem);
+  line-height: 1.45;
+  letter-spacing: -0.012em;
+  color: var(--hx-text);
+  text-wrap: balance;
+}
+
+/* Pitch us */
+.hx-cr-pitch__card {
+  display: grid;
+  gap: clamp(28px, 4vw, 56px);
+  padding: clamp(28px, 5vw, 64px);
+}
+@media (min-width: 960px) {
+  .hx-cr-pitch__card {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+/* the pitch card is not a link: no hover light */
+.hx-cr-pitch__card:hover::before,
+.hx-cr-pitch__card:hover::after,
+.hx-cr-pitch__card:focus-within::after {
+  opacity: 0;
+}
+.hx-cr-pitch__intro .hx-sub + .hx-sub {
+  margin-top: 14px;
+}
+.hx-cr-pitch__lead {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--hx-text);
+}
+.hx-cr-prompts {
+  counter-reset: cr-prompt;
+  list-style: none;
+  padding: 0;
+  margin: 18px 0 0;
+}
+.hx-cr-prompts li {
+  counter-increment: cr-prompt;
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 12px;
+  padding: 14px 0;
+  border-top: 1px solid var(--hx-line);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: var(--hx-text-2);
+}
+.hx-cr-prompts li::before {
+  content: counter(cr-prompt, decimal-leading-zero);
+  padding-top: 2px;
+  font-family: var(--hx-mono);
+  font-size: 13px;
+  color: var(--hx-blue);
+}
+.hx-cr-pitch__velocity {
+  margin-top: 22px;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--hx-text);
+  text-wrap: pretty;
+}
+.hx-cr-pitch__maybe {
+  margin-top: 10px;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--hx-text-2);
+}
+.hx-cr-pitch__cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: 26px;
+}
+.hx-cr-pitch__note {
+  font-size: 14px;
+  color: var(--hx-text-3);
+  overflow-wrap: anywhere;
+}
+
+/* Open positions */
+.hx-cr-jobs {
+  display: grid;
+  gap: 16px;
+  max-width: 920px;
+  margin: 0 auto;
+  list-style: none;
+  padding: 0;
+}
+.hx-cr-job {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 24px;
+  padding: clamp(22px, 3vw, 32px);
+}
+.hx-cr-job__main {
+  min-width: 0;
+}
+.hx-cr-job__title {
+  font-size: clamp(1.25rem, 0.8vw + 1rem, 1.625rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.hx-cr-job__link {
+  color: var(--hx-text);
+  text-decoration: none;
+}
+/* the whole card is the link's hit area */
+.hx-cr-job__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+.hx-cr-job__link:focus-visible {
+  outline: none;
+}
+.hx-cr-job:has(.hx-cr-job__link:focus-visible) {
+  outline: 2px solid var(--hx-blue-hi);
+  outline-offset: 3px;
+}
+.hx-cr-job:hover .hx-cr-job__link {
+  color: var(--hx-blue-hi);
+}
+.hx-cr-job__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+  list-style: none;
+  padding: 0;
+}
+.hx-cr-job__meta .hx-chip {
+  white-space: normal;
+}
+.hx-cr-job__go {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--hx-blue);
+  white-space: nowrap;
+}
+.hx-cr-job__go .hx-icon {
+  transition: transform 0.2s ease;
+}
+.hx-cr-job:hover .hx-cr-job__go .hx-icon {
+  transform: translateX(3px);
+}
+
+.hx-cr-empty {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: clamp(28px, 4vw, 48px);
+  text-align: center;
+}
+.hx-cr-empty h3 {
+  font-size: 1.375rem;
+  font-weight: 600;
+  color: var(--hx-text);
+}
+.hx-cr-empty p {
+  margin: 10px 0 22px;
+  color: var(--hx-text-2);
+}
+
+/* Upcoming roles: same card, marked as not open yet */
+.hx-cr-upcoming .hx-cr-job {
+  box-shadow:
+    inset 0 0 0 1px rgba(var(--hx-blue-rgb), 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 30px 60px -30px rgba(0, 0, 0, 0.6);
+}
+.hx-cr-job__flag {
+  margin-bottom: 10px;
+  font-family: var(--hx-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--hx-blue-hi);
+}
+
+/* Visually hidden text for screen readers (e.g. "opens in a new tab") */
+.hx-cr-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 560px) {
+  .hx-cr-hero .hx-hero__cta .hx-btn,
+  .hx-cr-pitch__cta .hx-btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hx-cr-job__go .hx-icon {
+    transition: none;
+  }
+}
