@@ -158,7 +158,7 @@ function generate() {
   // Active job postings from jobs.json.
   const jobsData = JSON.parse(fs.readFileSync(JOBS_PATH, 'utf8'));
   const jobEntries = jobsData.jobs
-    .filter((job) => job.isActive)
+    .filter((job) => job.isActive && !job.reviewOnly)
     .map((job) => ({ loc: `${BASE_URL}/careers/jobs/${job.id}/`, lastmod: today, priority: '0.7', changefreq: 'monthly' }));
 
   // Compose + dedup by loc (first write wins).
