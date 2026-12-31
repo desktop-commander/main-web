@@ -25,7 +25,7 @@ console.log(`Building with base path: ${base}`);
 // 14 -> 15 on 18 Dec 2026: the nav and blog listing rebuild brought back 4 names dropped on 11 Dec).
 // Client build: all JS and assets. Server build: only assetFileNames (that is
 // where Astro emits the CSS); its chunk naming must stay Astro's own.
-const HASHED = 'assets/[name].[hash:15]';
+const HASHED = 'assets/[name].[hash:16]';
 const assetNames = {
   name: 'dc-asset-names',
   hooks: {
